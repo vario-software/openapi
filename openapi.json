@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "OpenAPI definition",
-    "version": "2026.45.4"
+    "version": "2026.46.0"
   },
   "servers": [
     {
@@ -25,6 +25,10 @@
     {
       "name": "AccountType",
       "description": "the available Account Types"
+    },
+    {
+      "name": "AccountingGroup",
+      "description": "Accounting groups of accounts, used as criterion of the ledger assignment."
     },
     {
       "name": "Aktivitäten",
@@ -65,6 +69,10 @@
     {
       "name": "ArticleStorage",
       "description": "Stock & Storage information of product"
+    },
+    {
+      "name": "ArticleSubListing",
+      "description": "Sub-listings of article listings."
     },
     {
       "name": "ArticleSupplier",
@@ -181,6 +189,10 @@
     {
       "name": "Cost Center",
       "description": "Cost centers in the financial accounting."
+    },
+    {
+      "name": "CostDistributionSchemas",
+      "description": "Schemas to distribute additional purchase costs"
     },
     {
       "name": "CountryCode",
@@ -2953,15 +2965,6 @@
             "schema": {
               "type": "integer",
               "format": "int64"
-            }
-          },
-          {
-            "name": "token",
-            "in": "query",
-            "description": "token",
-            "required": true,
-            "schema": {
-              "type": "string"
             }
           }
         ],
@@ -11688,6 +11691,267 @@
         }
       }
     },
+    "/erp/finance/accounting-groups/{id}": {
+      "get": {
+        "tags": [
+          "AccountingGroup"
+        ],
+        "summary": "Find an existing Resource by identifier",
+        "operationId": "getById_42",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "an identifier",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/erp-finance-AccountingGroup"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource with given ID was not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/core-error-ApiError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "AccountingGroup"
+        ],
+        "summary": "Update existing Resource ",
+        "operationId": "update_44",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "an identifier",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/erp-finance-AccountingGroup"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/erp-finance-AccountingGroup"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource was not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/core-error-ApiError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Resource was not valid to process",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/core-error-ApiError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "AccountingGroup"
+        ],
+        "summary": "Delete an existing Resource",
+        "operationId": "delete_41",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "an identifier",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/core-api-OperationMessage"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource was not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/core-error-ApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "unable to delete Resource, due to constraints, existing references or internal state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/core-api-OperationMessage"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/erp/finance/accounting-groups/{id}/deactivate": {
+      "put": {
+        "tags": [
+          "AccountingGroup"
+        ],
+        "summary": "Deactivate an existing resource",
+        "operationId": "deactivate_19",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "identifier",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/erp-finance-AccountingGroup"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource was not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/core-error-ApiError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Resource was not valid to process",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/core-error-ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/erp/finance/accounting-groups/{id}/activate": {
+      "put": {
+        "tags": [
+          "AccountingGroup"
+        ],
+        "summary": "Activate an existing resource",
+        "operationId": "activate_19",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "identifier",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/erp-finance-AccountingGroup"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource was not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/core-error-ApiError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Resource was not valid to process",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/core-error-ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/erp/documents": {
       "put": {
         "tags": [
@@ -12774,7 +13038,7 @@
           "DocumentType"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_42",
+        "operationId": "getById_43",
         "parameters": [
           {
             "name": "id",
@@ -12815,7 +13079,7 @@
           "DocumentType"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_44",
+        "operationId": "update_45",
         "parameters": [
           {
             "name": "id",
@@ -12876,7 +13140,7 @@
           "DocumentType"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_41",
+        "operationId": "delete_42",
         "parameters": [
           {
             "name": "id",
@@ -13138,7 +13402,7 @@
           "DocumentType"
         ],
         "summary": "Deactivate an existing resource",
-        "operationId": "deactivate_19",
+        "operationId": "deactivate_20",
         "parameters": [
           {
             "name": "id",
@@ -13191,7 +13455,7 @@
           "DocumentType"
         ],
         "summary": "Activate an existing resource",
-        "operationId": "activate_19",
+        "operationId": "activate_20",
         "parameters": [
           {
             "name": "id",
@@ -13244,7 +13508,7 @@
           "DocumentTypeChain"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_43",
+        "operationId": "getById_44",
         "parameters": [
           {
             "name": "id",
@@ -13285,7 +13549,7 @@
           "DocumentTypeChain"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_45",
+        "operationId": "update_46",
         "parameters": [
           {
             "name": "id",
@@ -13346,7 +13610,7 @@
           "DocumentTypeChain"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_42",
+        "operationId": "delete_43",
         "parameters": [
           {
             "name": "id",
@@ -13399,7 +13663,7 @@
           "DeliveryTerm"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_44",
+        "operationId": "getById_45",
         "parameters": [
           {
             "name": "id",
@@ -13440,7 +13704,7 @@
           "DeliveryTerm"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_46",
+        "operationId": "update_47",
         "parameters": [
           {
             "name": "id",
@@ -13501,7 +13765,7 @@
           "DeliveryTerm"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_43",
+        "operationId": "delete_44",
         "parameters": [
           {
             "name": "id",
@@ -13554,7 +13818,7 @@
           "DeliveryTerm"
         ],
         "summary": "Deactivate an existing resource",
-        "operationId": "deactivate_20",
+        "operationId": "deactivate_21",
         "parameters": [
           {
             "name": "id",
@@ -13607,7 +13871,7 @@
           "DeliveryTerm"
         ],
         "summary": "Activate an existing resource",
-        "operationId": "activate_20",
+        "operationId": "activate_21",
         "parameters": [
           {
             "name": "id",
@@ -13660,7 +13924,7 @@
           "Versandkosten"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_45",
+        "operationId": "getById_46",
         "parameters": [
           {
             "name": "id",
@@ -13701,7 +13965,7 @@
           "Versandkosten"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_47",
+        "operationId": "update_48",
         "parameters": [
           {
             "name": "id",
@@ -13762,7 +14026,7 @@
           "Versandkosten"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_44",
+        "operationId": "delete_45",
         "parameters": [
           {
             "name": "id",
@@ -13856,7 +14120,7 @@
           "Typen von Aufgaben"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_46",
+        "operationId": "getById_47",
         "parameters": [
           {
             "name": "id",
@@ -13897,7 +14161,7 @@
           "Typen von Aufgaben"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_48",
+        "operationId": "update_49",
         "parameters": [
           {
             "name": "id",
@@ -13958,7 +14222,7 @@
           "Typen von Aufgaben"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_45",
+        "operationId": "delete_46",
         "parameters": [
           {
             "name": "id",
@@ -14011,7 +14275,7 @@
           "Typen von Aufgaben"
         ],
         "summary": "Deactivate an existing resource",
-        "operationId": "deactivate_21",
+        "operationId": "deactivate_22",
         "parameters": [
           {
             "name": "id",
@@ -14064,7 +14328,7 @@
           "Typen von Aufgaben"
         ],
         "summary": "Activate an existing resource",
-        "operationId": "activate_21",
+        "operationId": "activate_22",
         "parameters": [
           {
             "name": "id",
@@ -14117,7 +14381,7 @@
           "Aufgabenvorlagen"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_47",
+        "operationId": "getById_48",
         "parameters": [
           {
             "name": "id",
@@ -14158,7 +14422,7 @@
           "Aufgabenvorlagen"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_49",
+        "operationId": "update_50",
         "parameters": [
           {
             "name": "id",
@@ -14219,7 +14483,7 @@
           "Aufgabenvorlagen"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_46",
+        "operationId": "delete_47",
         "parameters": [
           {
             "name": "id",
@@ -14272,7 +14536,7 @@
           "Aufgabenvorlagen"
         ],
         "summary": "Deactivate an existing resource",
-        "operationId": "deactivate_22",
+        "operationId": "deactivate_23",
         "parameters": [
           {
             "name": "id",
@@ -14325,7 +14589,7 @@
           "Aufgabenvorlagen"
         ],
         "summary": "Activate an existing resource",
-        "operationId": "activate_22",
+        "operationId": "activate_23",
         "parameters": [
           {
             "name": "id",
@@ -14419,7 +14683,7 @@
           "Status zu Aufgaben"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_48",
+        "operationId": "getById_49",
         "parameters": [
           {
             "name": "id",
@@ -14460,7 +14724,7 @@
           "Status zu Aufgaben"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_50",
+        "operationId": "update_51",
         "parameters": [
           {
             "name": "id",
@@ -14521,7 +14785,7 @@
           "Status zu Aufgaben"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_47",
+        "operationId": "delete_48",
         "parameters": [
           {
             "name": "id",
@@ -14574,7 +14838,7 @@
           "Status zu Aufgaben"
         ],
         "summary": "Deactivate an existing resource",
-        "operationId": "deactivate_23",
+        "operationId": "deactivate_24",
         "parameters": [
           {
             "name": "id",
@@ -14627,7 +14891,7 @@
           "Status zu Aufgaben"
         ],
         "summary": "Activate an existing resource",
-        "operationId": "activate_23",
+        "operationId": "activate_24",
         "parameters": [
           {
             "name": "id",
@@ -14680,7 +14944,7 @@
           "Prioritäten zu Aufgaben"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_49",
+        "operationId": "getById_50",
         "parameters": [
           {
             "name": "id",
@@ -14721,7 +14985,7 @@
           "Prioritäten zu Aufgaben"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_51",
+        "operationId": "update_52",
         "parameters": [
           {
             "name": "id",
@@ -14782,7 +15046,7 @@
           "Prioritäten zu Aufgaben"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_48",
+        "operationId": "delete_49",
         "parameters": [
           {
             "name": "id",
@@ -14876,7 +15140,7 @@
           "Aufgaben-Formulare"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_50",
+        "operationId": "getById_51",
         "parameters": [
           {
             "name": "id",
@@ -14917,7 +15181,7 @@
           "Aufgaben-Formulare"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_52",
+        "operationId": "update_53",
         "parameters": [
           {
             "name": "id",
@@ -14978,7 +15242,7 @@
           "Aufgaben-Formulare"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_49",
+        "operationId": "delete_50",
         "parameters": [
           {
             "name": "id",
@@ -15118,7 +15382,7 @@
           "Typen von Projekten"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_51",
+        "operationId": "getById_52",
         "parameters": [
           {
             "name": "id",
@@ -15159,7 +15423,7 @@
           "Typen von Projekten"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_53",
+        "operationId": "update_54",
         "parameters": [
           {
             "name": "id",
@@ -15220,7 +15484,7 @@
           "Typen von Projekten"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_50",
+        "operationId": "delete_51",
         "parameters": [
           {
             "name": "id",
@@ -15273,7 +15537,7 @@
           "Typen von Projekten"
         ],
         "summary": "Deactivate an existing resource",
-        "operationId": "deactivate_24",
+        "operationId": "deactivate_25",
         "parameters": [
           {
             "name": "id",
@@ -15326,7 +15590,7 @@
           "Typen von Projekten"
         ],
         "summary": "Activate an existing resource",
-        "operationId": "activate_24",
+        "operationId": "activate_25",
         "parameters": [
           {
             "name": "id",
@@ -15420,7 +15684,7 @@
           "Status zu Projekten"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_52",
+        "operationId": "getById_53",
         "parameters": [
           {
             "name": "id",
@@ -15461,7 +15725,7 @@
           "Status zu Projekten"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_54",
+        "operationId": "update_55",
         "parameters": [
           {
             "name": "id",
@@ -15522,7 +15786,7 @@
           "Status zu Projekten"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_51",
+        "operationId": "delete_52",
         "parameters": [
           {
             "name": "id",
@@ -15575,7 +15839,7 @@
           "Status zu Projekten"
         ],
         "summary": "Deactivate an existing resource",
-        "operationId": "deactivate_25",
+        "operationId": "deactivate_26",
         "parameters": [
           {
             "name": "id",
@@ -15628,7 +15892,7 @@
           "Status zu Projekten"
         ],
         "summary": "Activate an existing resource",
-        "operationId": "activate_25",
+        "operationId": "activate_26",
         "parameters": [
           {
             "name": "id",
@@ -15681,7 +15945,7 @@
           "Priorität zu Projekten"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_53",
+        "operationId": "getById_54",
         "parameters": [
           {
             "name": "id",
@@ -15722,7 +15986,7 @@
           "Priorität zu Projekten"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_55",
+        "operationId": "update_56",
         "parameters": [
           {
             "name": "id",
@@ -15783,7 +16047,7 @@
           "Priorität zu Projekten"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_52",
+        "operationId": "delete_53",
         "parameters": [
           {
             "name": "id",
@@ -15918,7 +16182,7 @@
           "Projekt-Phasen"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_54",
+        "operationId": "getById_55",
         "parameters": [
           {
             "name": "id",
@@ -15959,7 +16223,7 @@
           "Projekt-Phasen"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_56",
+        "operationId": "update_57",
         "parameters": [
           {
             "name": "id",
@@ -16020,7 +16284,7 @@
           "Projekt-Phasen"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_53",
+        "operationId": "delete_54",
         "parameters": [
           {
             "name": "id",
@@ -16073,7 +16337,7 @@
           "Projekt-Phasen"
         ],
         "summary": "Deactivate an existing resource",
-        "operationId": "deactivate_26",
+        "operationId": "deactivate_27",
         "parameters": [
           {
             "name": "id",
@@ -16126,7 +16390,7 @@
           "Projekt-Phasen"
         ],
         "summary": "Activate an existing resource",
-        "operationId": "activate_26",
+        "operationId": "activate_27",
         "parameters": [
           {
             "name": "id",
@@ -16179,7 +16443,7 @@
           "Sichtbarkeit von CRM-Deals"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_55",
+        "operationId": "getById_56",
         "parameters": [
           {
             "name": "id",
@@ -16220,7 +16484,7 @@
           "Sichtbarkeit von CRM-Deals"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_57",
+        "operationId": "update_58",
         "parameters": [
           {
             "name": "id",
@@ -16281,7 +16545,7 @@
           "Sichtbarkeit von CRM-Deals"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_54",
+        "operationId": "delete_55",
         "parameters": [
           {
             "name": "id",
@@ -16334,7 +16598,7 @@
           "Typen von Deals"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_56",
+        "operationId": "getById_57",
         "parameters": [
           {
             "name": "id",
@@ -16375,7 +16639,7 @@
           "Typen von Deals"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_58",
+        "operationId": "update_59",
         "parameters": [
           {
             "name": "id",
@@ -16436,7 +16700,7 @@
           "Typen von Deals"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_55",
+        "operationId": "delete_56",
         "parameters": [
           {
             "name": "id",
@@ -16489,7 +16753,7 @@
           "Typen von Deals"
         ],
         "summary": "Deactivate an existing resource",
-        "operationId": "deactivate_27",
+        "operationId": "deactivate_28",
         "parameters": [
           {
             "name": "id",
@@ -16542,7 +16806,7 @@
           "Typen von Deals"
         ],
         "summary": "Activate an existing resource",
-        "operationId": "activate_27",
+        "operationId": "activate_28",
         "parameters": [
           {
             "name": "id",
@@ -16636,7 +16900,7 @@
           "Themen zu Deals"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_57",
+        "operationId": "getById_58",
         "parameters": [
           {
             "name": "id",
@@ -16677,7 +16941,7 @@
           "Themen zu Deals"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_59",
+        "operationId": "update_60",
         "parameters": [
           {
             "name": "id",
@@ -16738,7 +17002,7 @@
           "Themen zu Deals"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_56",
+        "operationId": "delete_57",
         "parameters": [
           {
             "name": "id",
@@ -16791,7 +17055,7 @@
           "Themen zu Deals"
         ],
         "summary": "Deactivate an existing resource",
-        "operationId": "deactivate_28",
+        "operationId": "deactivate_29",
         "parameters": [
           {
             "name": "id",
@@ -16844,7 +17108,7 @@
           "Themen zu Deals"
         ],
         "summary": "Activate an existing resource",
-        "operationId": "activate_28",
+        "operationId": "activate_29",
         "parameters": [
           {
             "name": "id",
@@ -16938,7 +17202,7 @@
           "Status zu Deals"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_58",
+        "operationId": "getById_59",
         "parameters": [
           {
             "name": "id",
@@ -16979,7 +17243,7 @@
           "Status zu Deals"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_60",
+        "operationId": "update_61",
         "parameters": [
           {
             "name": "id",
@@ -17040,7 +17304,7 @@
           "Status zu Deals"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_57",
+        "operationId": "delete_58",
         "parameters": [
           {
             "name": "id",
@@ -17093,7 +17357,7 @@
           "Status zu Deals"
         ],
         "summary": "Deactivate an existing resource",
-        "operationId": "deactivate_29",
+        "operationId": "deactivate_30",
         "parameters": [
           {
             "name": "id",
@@ -17146,7 +17410,7 @@
           "Status zu Deals"
         ],
         "summary": "Activate an existing resource",
-        "operationId": "activate_29",
+        "operationId": "activate_30",
         "parameters": [
           {
             "name": "id",
@@ -17240,7 +17504,7 @@
           "Prioritäten zu Deals"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_59",
+        "operationId": "getById_60",
         "parameters": [
           {
             "name": "id",
@@ -17281,7 +17545,7 @@
           "Prioritäten zu Deals"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_61",
+        "operationId": "update_62",
         "parameters": [
           {
             "name": "id",
@@ -17342,7 +17606,7 @@
           "Prioritäten zu Deals"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_58",
+        "operationId": "delete_59",
         "parameters": [
           {
             "name": "id",
@@ -17436,7 +17700,7 @@
           "Gesundheitsstatus zu Deals"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_60",
+        "operationId": "getById_61",
         "parameters": [
           {
             "name": "id",
@@ -17477,7 +17741,7 @@
           "Gesundheitsstatus zu Deals"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_62",
+        "operationId": "update_63",
         "parameters": [
           {
             "name": "id",
@@ -17538,7 +17802,7 @@
           "Gesundheitsstatus zu Deals"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_59",
+        "operationId": "delete_60",
         "parameters": [
           {
             "name": "id",
@@ -17591,7 +17855,7 @@
           "Gesundheitsstatus zu Deals"
         ],
         "summary": "Deactivate an existing resource",
-        "operationId": "deactivate_30",
+        "operationId": "deactivate_31",
         "parameters": [
           {
             "name": "id",
@@ -17644,7 +17908,7 @@
           "Gesundheitsstatus zu Deals"
         ],
         "summary": "Activate an existing resource",
-        "operationId": "activate_30",
+        "operationId": "activate_31",
         "parameters": [
           {
             "name": "id",
@@ -17738,7 +18002,7 @@
           "Abschlußgründe zu Deals"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_61",
+        "operationId": "getById_62",
         "parameters": [
           {
             "name": "id",
@@ -17779,7 +18043,7 @@
           "Abschlußgründe zu Deals"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_63",
+        "operationId": "update_64",
         "parameters": [
           {
             "name": "id",
@@ -17840,7 +18104,7 @@
           "Abschlußgründe zu Deals"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_60",
+        "operationId": "delete_61",
         "parameters": [
           {
             "name": "id",
@@ -17893,7 +18157,7 @@
           "Abschlußgründe zu Deals"
         ],
         "summary": "Deactivate an existing resource",
-        "operationId": "deactivate_31",
+        "operationId": "deactivate_32",
         "parameters": [
           {
             "name": "id",
@@ -17946,7 +18210,7 @@
           "Abschlußgründe zu Deals"
         ],
         "summary": "Activate an existing resource",
-        "operationId": "activate_31",
+        "operationId": "activate_32",
         "parameters": [
           {
             "name": "id",
@@ -18040,7 +18304,7 @@
           "Aktivitäten"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_62",
+        "operationId": "getById_63",
         "parameters": [
           {
             "name": "id",
@@ -18081,7 +18345,7 @@
           "Aktivitäten"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_64",
+        "operationId": "update_65",
         "parameters": [
           {
             "name": "id",
@@ -18142,7 +18406,7 @@
           "Aktivitäten"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_61",
+        "operationId": "delete_62",
         "parameters": [
           {
             "name": "id",
@@ -18195,7 +18459,7 @@
           "Aktivitätsarten"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_63",
+        "operationId": "getById_64",
         "parameters": [
           {
             "name": "id",
@@ -18236,7 +18500,7 @@
           "Aktivitätsarten"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_65",
+        "operationId": "update_66",
         "parameters": [
           {
             "name": "id",
@@ -18297,7 +18561,7 @@
           "Aktivitätsarten"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_62",
+        "operationId": "delete_63",
         "parameters": [
           {
             "name": "id",
@@ -18350,7 +18614,7 @@
           "Aktivitätsarten"
         ],
         "summary": "Deactivate an existing resource",
-        "operationId": "deactivate_32",
+        "operationId": "deactivate_33",
         "parameters": [
           {
             "name": "id",
@@ -18403,7 +18667,7 @@
           "Aktivitätsarten"
         ],
         "summary": "Activate an existing resource",
-        "operationId": "activate_32",
+        "operationId": "activate_33",
         "parameters": [
           {
             "name": "id",
@@ -18497,7 +18761,7 @@
           "Aktivitätstypen pro Benutzer"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_64",
+        "operationId": "getById_65",
         "parameters": [
           {
             "name": "id",
@@ -18538,7 +18802,7 @@
           "Aktivitätstypen pro Benutzer"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_66",
+        "operationId": "update_67",
         "parameters": [
           {
             "name": "id",
@@ -18599,7 +18863,7 @@
           "Aktivitätstypen pro Benutzer"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_63",
+        "operationId": "delete_64",
         "parameters": [
           {
             "name": "id",
@@ -18685,7 +18949,7 @@
           "Abrechnungsregeln zu Aktivitäten"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_65",
+        "operationId": "getById_66",
         "parameters": [
           {
             "name": "id",
@@ -18726,7 +18990,7 @@
           "Abrechnungsregeln zu Aktivitäten"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_67",
+        "operationId": "update_68",
         "parameters": [
           {
             "name": "id",
@@ -18787,7 +19051,7 @@
           "Abrechnungsregeln zu Aktivitäten"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_64",
+        "operationId": "delete_65",
         "parameters": [
           {
             "name": "id",
@@ -18834,13 +19098,274 @@
         }
       }
     },
+    "/erp/cost-distribution-schemas/{id}": {
+      "get": {
+        "tags": [
+          "CostDistributionSchemas"
+        ],
+        "summary": "Find an existing Resource by identifier",
+        "operationId": "getById_67",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "an identifier",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/erp-document-CostDistributionSchema"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource with given ID was not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/core-error-ApiError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "CostDistributionSchemas"
+        ],
+        "summary": "Update existing Resource ",
+        "operationId": "update_69",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "an identifier",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/erp-document-CostDistributionSchema"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/erp-document-CostDistributionSchema"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource was not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/core-error-ApiError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Resource was not valid to process",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/core-error-ApiError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "CostDistributionSchemas"
+        ],
+        "summary": "Delete an existing Resource",
+        "operationId": "delete_66",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "an identifier",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/core-api-OperationMessage"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource was not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/core-error-ApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "unable to delete Resource, due to constraints, existing references or internal state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/core-api-OperationMessage"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/erp/cost-distribution-schemas/{id}/deactivate": {
+      "put": {
+        "tags": [
+          "CostDistributionSchemas"
+        ],
+        "summary": "Deactivate an existing resource",
+        "operationId": "deactivate_34",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "identifier",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/erp-document-CostDistributionSchema"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource was not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/core-error-ApiError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Resource was not valid to process",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/core-error-ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/erp/cost-distribution-schemas/{id}/activate": {
+      "put": {
+        "tags": [
+          "CostDistributionSchemas"
+        ],
+        "summary": "Activate an existing resource",
+        "operationId": "activate_34",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "identifier",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/erp-document-CostDistributionSchema"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource was not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/core-error-ApiError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Resource was not valid to process",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/core-error-ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/erp/contact-types/{id}": {
       "get": {
         "tags": [
           "ContactType"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_66",
+        "operationId": "getById_68",
         "parameters": [
           {
             "name": "id",
@@ -18881,7 +19406,7 @@
           "ContactType"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_68",
+        "operationId": "update_70",
         "parameters": [
           {
             "name": "id",
@@ -18942,7 +19467,7 @@
           "ContactType"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_65",
+        "operationId": "delete_67",
         "parameters": [
           {
             "name": "id",
@@ -18995,7 +19520,7 @@
           "ContactType"
         ],
         "summary": "Deactivate an existing resource",
-        "operationId": "deactivate_33",
+        "operationId": "deactivate_35",
         "parameters": [
           {
             "name": "id",
@@ -19048,7 +19573,7 @@
           "ContactType"
         ],
         "summary": "Activate an existing resource",
-        "operationId": "activate_33",
+        "operationId": "activate_35",
         "parameters": [
           {
             "name": "id",
@@ -19142,7 +19667,7 @@
           "CommissionAssignment"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_67",
+        "operationId": "getById_69",
         "parameters": [
           {
             "name": "id",
@@ -19183,7 +19708,7 @@
           "CommissionAssignment"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_69",
+        "operationId": "update_71",
         "parameters": [
           {
             "name": "id",
@@ -19244,7 +19769,7 @@
           "CommissionAssignment"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_66",
+        "operationId": "delete_68",
         "parameters": [
           {
             "name": "id",
@@ -19297,7 +19822,7 @@
           "bundle schema"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_68",
+        "operationId": "getById_70",
         "parameters": [
           {
             "name": "id",
@@ -19338,7 +19863,7 @@
           "bundle schema"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_70",
+        "operationId": "update_72",
         "parameters": [
           {
             "name": "id",
@@ -19399,7 +19924,7 @@
           "bundle schema"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_67",
+        "operationId": "delete_69",
         "parameters": [
           {
             "name": "id",
@@ -19452,7 +19977,7 @@
           "Bank"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_69",
+        "operationId": "getById_71",
         "parameters": [
           {
             "name": "id",
@@ -19493,7 +20018,7 @@
           "Bank"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_71",
+        "operationId": "update_73",
         "parameters": [
           {
             "name": "id",
@@ -19554,7 +20079,7 @@
           "Bank"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_68",
+        "operationId": "delete_70",
         "parameters": [
           {
             "name": "id",
@@ -19607,7 +20132,7 @@
           "Bank"
         ],
         "summary": "Deactivate an existing resource",
-        "operationId": "deactivate_34",
+        "operationId": "deactivate_36",
         "parameters": [
           {
             "name": "id",
@@ -19660,7 +20185,7 @@
           "Bank"
         ],
         "summary": "Activate an existing resource",
-        "operationId": "activate_34",
+        "operationId": "activate_36",
         "parameters": [
           {
             "name": "id",
@@ -19713,7 +20238,7 @@
           "BankTransactions"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_70",
+        "operationId": "getById_72",
         "parameters": [
           {
             "name": "id",
@@ -19754,7 +20279,7 @@
           "BankTransactions"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_72",
+        "operationId": "update_74",
         "parameters": [
           {
             "name": "id",
@@ -19815,7 +20340,7 @@
           "BankTransactions"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_69",
+        "operationId": "delete_71",
         "parameters": [
           {
             "name": "id",
@@ -19960,7 +20485,7 @@
           "BankPayment"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_71",
+        "operationId": "getById_73",
         "parameters": [
           {
             "name": "id",
@@ -20001,7 +20526,7 @@
           "BankPayment"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_73",
+        "operationId": "update_75",
         "parameters": [
           {
             "name": "id",
@@ -20062,7 +20587,7 @@
           "BankPayment"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_70",
+        "operationId": "delete_72",
         "parameters": [
           {
             "name": "id",
@@ -20115,7 +20640,7 @@
           "BankingBackend"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_72",
+        "operationId": "getById_74",
         "parameters": [
           {
             "name": "id",
@@ -20156,7 +20681,7 @@
           "BankingBackend"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_74",
+        "operationId": "update_76",
         "parameters": [
           {
             "name": "id",
@@ -20217,7 +20742,7 @@
           "BankingBackend"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_71",
+        "operationId": "delete_73",
         "parameters": [
           {
             "name": "id",
@@ -20270,7 +20795,7 @@
           "BankingBackend"
         ],
         "summary": "Deactivate an existing resource",
-        "operationId": "deactivate_35",
+        "operationId": "deactivate_37",
         "parameters": [
           {
             "name": "id",
@@ -20323,7 +20848,7 @@
           "BankingBackend"
         ],
         "summary": "Activate an existing resource",
-        "operationId": "activate_35",
+        "operationId": "activate_37",
         "parameters": [
           {
             "name": "id",
@@ -20376,7 +20901,7 @@
           "BankAccount"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_73",
+        "operationId": "getById_75",
         "parameters": [
           {
             "name": "id",
@@ -20417,7 +20942,7 @@
           "BankAccount"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_75",
+        "operationId": "update_77",
         "parameters": [
           {
             "name": "id",
@@ -20478,7 +21003,7 @@
           "BankAccount"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_72",
+        "operationId": "delete_74",
         "parameters": [
           {
             "name": "id",
@@ -20531,7 +21056,7 @@
           "BankAccount"
         ],
         "summary": "Deactivate an existing resource",
-        "operationId": "deactivate_36",
+        "operationId": "deactivate_38",
         "parameters": [
           {
             "name": "id",
@@ -20584,7 +21109,7 @@
           "BankAccount"
         ],
         "summary": "Activate an existing resource",
-        "operationId": "activate_36",
+        "operationId": "activate_38",
         "parameters": [
           {
             "name": "id",
@@ -20748,7 +21273,7 @@
           "Asset"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_74",
+        "operationId": "getById_76",
         "parameters": [
           {
             "name": "id",
@@ -20789,7 +21314,7 @@
           "Asset"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_76",
+        "operationId": "update_78",
         "parameters": [
           {
             "name": "id",
@@ -20850,7 +21375,7 @@
           "Asset"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_73",
+        "operationId": "delete_75",
         "parameters": [
           {
             "name": "id",
@@ -20903,7 +21428,7 @@
           "Asset"
         ],
         "summary": "Deactivate an existing resource",
-        "operationId": "deactivate_37",
+        "operationId": "deactivate_39",
         "parameters": [
           {
             "name": "id",
@@ -20956,7 +21481,7 @@
           "Asset"
         ],
         "summary": "Activate an existing resource",
-        "operationId": "activate_37",
+        "operationId": "activate_39",
         "parameters": [
           {
             "name": "id",
@@ -21009,7 +21534,7 @@
           "Asset"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_75",
+        "operationId": "getById_77",
         "parameters": [
           {
             "name": "id",
@@ -21050,7 +21575,7 @@
           "Asset"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_77",
+        "operationId": "update_79",
         "parameters": [
           {
             "name": "id",
@@ -21111,7 +21636,7 @@
           "Asset"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_74",
+        "operationId": "delete_76",
         "parameters": [
           {
             "name": "id",
@@ -21164,7 +21689,7 @@
           "Asset"
         ],
         "summary": "Deactivate an existing resource",
-        "operationId": "deactivate_38",
+        "operationId": "deactivate_40",
         "parameters": [
           {
             "name": "id",
@@ -21217,7 +21742,7 @@
           "Asset"
         ],
         "summary": "Activate an existing resource",
-        "operationId": "activate_38",
+        "operationId": "activate_40",
         "parameters": [
           {
             "name": "id",
@@ -21310,7 +21835,7 @@
           "Article"
         ],
         "summary": "Update existing article",
-        "operationId": "update_78",
+        "operationId": "update_80",
         "parameters": [
           {
             "name": "id",
@@ -21864,7 +22389,7 @@
           "Article"
         ],
         "summary": "Deactivate an existing resource",
-        "operationId": "deactivate_39",
+        "operationId": "deactivate_41",
         "parameters": [
           {
             "name": "id",
@@ -22065,7 +22590,7 @@
           "Article"
         ],
         "summary": "Activate an existing resource",
-        "operationId": "activate_39",
+        "operationId": "activate_41",
         "parameters": [
           {
             "name": "id",
@@ -22475,7 +23000,7 @@
           "SerialNumber"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_76",
+        "operationId": "getById_78",
         "parameters": [
           {
             "name": "id",
@@ -22516,7 +23041,7 @@
           "SerialNumber"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_79",
+        "operationId": "update_81",
         "parameters": [
           {
             "name": "id",
@@ -22577,7 +23102,7 @@
           "SerialNumber"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_75",
+        "operationId": "delete_77",
         "parameters": [
           {
             "name": "id",
@@ -22672,7 +23197,7 @@
           "ArticleSupplier"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_77",
+        "operationId": "getById_79",
         "parameters": [
           {
             "name": "id",
@@ -22713,7 +23238,7 @@
           "ArticleSupplier"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_80",
+        "operationId": "update_82",
         "parameters": [
           {
             "name": "id",
@@ -22774,7 +23299,7 @@
           "ArticleSupplier"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_76",
+        "operationId": "delete_78",
         "parameters": [
           {
             "name": "id",
@@ -22827,7 +23352,7 @@
           "ArticleSupplier"
         ],
         "summary": "Deactivate an existing resource",
-        "operationId": "deactivate_40",
+        "operationId": "deactivate_42",
         "parameters": [
           {
             "name": "id",
@@ -22880,7 +23405,7 @@
           "ArticleSupplier"
         ],
         "summary": "Activate an existing resource",
-        "operationId": "activate_40",
+        "operationId": "activate_42",
         "parameters": [
           {
             "name": "id",
@@ -22927,13 +23452,247 @@
         }
       }
     },
+    "/erp/article-sub-listings/{id}": {
+      "get": {
+        "tags": [
+          "ArticleSubListing"
+        ],
+        "summary": "Read a sub-listing",
+        "operationId": "getById_80",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Sub-listing identifier.",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "languageCode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/erp-product-ArticleSubListing"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "ArticleSubListing"
+        ],
+        "summary": "Update an existing sub-listing",
+        "operationId": "update_83",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Sub-listing identifier.",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "languageCode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/erp-product-ArticleSubListing"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/erp-product-ArticleSubListing"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "ArticleSubListing"
+        ],
+        "summary": "Delete an existing Resource",
+        "operationId": "delete_79",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "an identifier",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/core-api-OperationMessage"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource was not found",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/core-error-ApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "unable to delete Resource, due to constraints, existing references or internal state",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/core-api-OperationMessage"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "ArticleSubListing"
+        ],
+        "summary": "Partial update of an existing sub-listing",
+        "operationId": "partialUpdate",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Sub-listing identifier.",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "languageCode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/erp-product-ArticleSubListing"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/erp/article-sub-listings/{id}/state": {
+      "put": {
+        "tags": [
+          "ArticleSubListing"
+        ],
+        "summary": "Update the listing state of a sub-listing",
+        "operationId": "updateListingState_1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Sub-listing identifier.",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Listing synchronization status.",
+              "enum": [
+                "DISABLED",
+                "NEED_SYNCHRONIZE",
+                "QUEUED_FOR_SYNCHRONIZE",
+                "SYNCHRONIZED",
+                "ERRONEOUS",
+                "NEED_DELETION",
+                "QUEUED_FOR_DELETION"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/erp/article-customers/{id}": {
       "get": {
         "tags": [
           "ArticleCustomer"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_78",
+        "operationId": "getById_81",
         "parameters": [
           {
             "name": "id",
@@ -22974,7 +23733,7 @@
           "ArticleCustomer"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_81",
+        "operationId": "update_84",
         "parameters": [
           {
             "name": "id",
@@ -23035,7 +23794,7 @@
           "ArticleCustomer"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_77",
+        "operationId": "delete_80",
         "parameters": [
           {
             "name": "id",
@@ -23088,7 +23847,7 @@
           "ArticleCustomer"
         ],
         "summary": "Deactivate an existing resource",
-        "operationId": "deactivate_41",
+        "operationId": "deactivate_43",
         "parameters": [
           {
             "name": "id",
@@ -23141,7 +23900,7 @@
           "ArticleCustomer"
         ],
         "summary": "Activate an existing resource",
-        "operationId": "activate_41",
+        "operationId": "activate_43",
         "parameters": [
           {
             "name": "id",
@@ -23194,7 +23953,7 @@
           "ArticleActor"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_79",
+        "operationId": "getById_82",
         "parameters": [
           {
             "name": "id",
@@ -23235,7 +23994,7 @@
           "ArticleActor"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_82",
+        "operationId": "update_85",
         "parameters": [
           {
             "name": "id",
@@ -23296,7 +24055,7 @@
           "ArticleActor"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_78",
+        "operationId": "delete_81",
         "parameters": [
           {
             "name": "id",
@@ -23349,7 +24108,7 @@
           "Article"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_80",
+        "operationId": "getById_83",
         "parameters": [
           {
             "name": "id",
@@ -23390,7 +24149,7 @@
           "Article"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_83",
+        "operationId": "update_86",
         "parameters": [
           {
             "name": "id",
@@ -23451,7 +24210,7 @@
           "Article"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_79",
+        "operationId": "delete_82",
         "parameters": [
           {
             "name": "id",
@@ -23629,7 +24388,7 @@
           "account"
         ],
         "summary": "Find an existing account listing by id",
-        "operationId": "getById_81",
+        "operationId": "getById_84",
         "parameters": [
           {
             "name": "id",
@@ -23680,7 +24439,7 @@
           "account"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_84",
+        "operationId": "update_87",
         "parameters": [
           {
             "name": "id",
@@ -23751,7 +24510,7 @@
           "account"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_80",
+        "operationId": "delete_83",
         "parameters": [
           {
             "name": "id",
@@ -23931,7 +24690,7 @@
           "SupplierGroup"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_82",
+        "operationId": "getById_85",
         "parameters": [
           {
             "name": "id",
@@ -23972,7 +24731,7 @@
           "SupplierGroup"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_85",
+        "operationId": "update_88",
         "parameters": [
           {
             "name": "id",
@@ -24033,7 +24792,7 @@
           "SupplierGroup"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_81",
+        "operationId": "delete_84",
         "parameters": [
           {
             "name": "id",
@@ -24086,7 +24845,7 @@
           "SupplierGroup"
         ],
         "summary": "Deactivate an existing resource",
-        "operationId": "deactivate_42",
+        "operationId": "deactivate_44",
         "parameters": [
           {
             "name": "id",
@@ -24139,7 +24898,7 @@
           "SupplierGroup"
         ],
         "summary": "Activate an existing resource",
-        "operationId": "activate_42",
+        "operationId": "activate_44",
         "parameters": [
           {
             "name": "id",
@@ -24192,7 +24951,7 @@
           "CustomerGroup"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_83",
+        "operationId": "getById_86",
         "parameters": [
           {
             "name": "id",
@@ -24233,7 +24992,7 @@
           "CustomerGroup"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_86",
+        "operationId": "update_89",
         "parameters": [
           {
             "name": "id",
@@ -24294,7 +25053,7 @@
           "CustomerGroup"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_82",
+        "operationId": "delete_85",
         "parameters": [
           {
             "name": "id",
@@ -24347,7 +25106,7 @@
           "CustomerGroup"
         ],
         "summary": "Deactivate an existing resource",
-        "operationId": "deactivate_43",
+        "operationId": "deactivate_45",
         "parameters": [
           {
             "name": "id",
@@ -24400,7 +25159,7 @@
           "CustomerGroup"
         ],
         "summary": "Activate an existing resource",
-        "operationId": "activate_43",
+        "operationId": "activate_45",
         "parameters": [
           {
             "name": "id",
@@ -24452,7 +25211,7 @@
         "tags": [
           "Wiki"
         ],
-        "operationId": "getById_84",
+        "operationId": "getById_87",
         "parameters": [
           {
             "name": "id",
@@ -24481,7 +25240,7 @@
         "tags": [
           "Wiki"
         ],
-        "operationId": "update_87",
+        "operationId": "update_90",
         "parameters": [
           {
             "name": "id",
@@ -24520,7 +25279,7 @@
         "tags": [
           "Wiki"
         ],
-        "operationId": "delete_83",
+        "operationId": "delete_86",
         "parameters": [
           {
             "name": "id",
@@ -24730,7 +25489,7 @@
           "Documents"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_85",
+        "operationId": "getById_88",
         "parameters": [
           {
             "name": "id",
@@ -24771,7 +25530,7 @@
           "Documents"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_88",
+        "operationId": "update_91",
         "parameters": [
           {
             "name": "id",
@@ -25264,7 +26023,7 @@
           "Document Types"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_86",
+        "operationId": "getById_89",
         "parameters": [
           {
             "name": "id",
@@ -25305,7 +26064,7 @@
           "Document Types"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_89",
+        "operationId": "update_92",
         "parameters": [
           {
             "name": "id",
@@ -25366,7 +26125,7 @@
           "Document Types"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_84",
+        "operationId": "delete_87",
         "parameters": [
           {
             "name": "id",
@@ -25419,7 +26178,7 @@
           "Attributions"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_87",
+        "operationId": "getById_90",
         "parameters": [
           {
             "name": "id",
@@ -25460,7 +26219,7 @@
           "Attributions"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_90",
+        "operationId": "update_93",
         "parameters": [
           {
             "name": "id",
@@ -25521,7 +26280,7 @@
           "Attributions"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_85",
+        "operationId": "delete_88",
         "parameters": [
           {
             "name": "id",
@@ -25600,7 +26359,7 @@
           "Carrier"
         ],
         "summary": "Deactivate an existing resource",
-        "operationId": "deactivate_44",
+        "operationId": "deactivate_46",
         "parameters": [
           {
             "name": "id",
@@ -25653,7 +26412,7 @@
           "Carrier"
         ],
         "summary": "Activate an existing resource",
-        "operationId": "activate_44",
+        "operationId": "activate_46",
         "parameters": [
           {
             "name": "id",
@@ -25706,7 +26465,7 @@
           "Carrier"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_88",
+        "operationId": "getById_91",
         "parameters": [
           {
             "name": "id",
@@ -25747,7 +26506,7 @@
           "Carrier"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_91",
+        "operationId": "update_94",
         "parameters": [
           {
             "name": "id",
@@ -25808,7 +26567,7 @@
           "Carrier"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_86",
+        "operationId": "delete_89",
         "parameters": [
           {
             "name": "id",
@@ -25909,7 +26668,7 @@
           "Carrier"
         ],
         "summary": "Deactivate an existing resource",
-        "operationId": "deactivate_45",
+        "operationId": "deactivate_47",
         "parameters": [
           {
             "name": "id",
@@ -25962,7 +26721,7 @@
           "Carrier"
         ],
         "summary": "Activate an existing resource",
-        "operationId": "activate_45",
+        "operationId": "activate_47",
         "parameters": [
           {
             "name": "id",
@@ -26015,7 +26774,7 @@
           "Carrier"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_89",
+        "operationId": "getById_92",
         "parameters": [
           {
             "name": "id",
@@ -26056,7 +26815,7 @@
           "Carrier"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_92",
+        "operationId": "update_95",
         "parameters": [
           {
             "name": "id",
@@ -26117,7 +26876,7 @@
           "Carrier"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_87",
+        "operationId": "delete_90",
         "parameters": [
           {
             "name": "id",
@@ -26170,7 +26929,7 @@
           "VoucherType"
         ],
         "summary": "Deactivate an existing resource",
-        "operationId": "deactivate_46",
+        "operationId": "deactivate_48",
         "parameters": [
           {
             "name": "id",
@@ -26223,7 +26982,7 @@
           "VoucherType"
         ],
         "summary": "Activate an existing resource",
-        "operationId": "activate_46",
+        "operationId": "activate_48",
         "parameters": [
           {
             "name": "id",
@@ -26276,7 +27035,7 @@
           "VoucherType"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_90",
+        "operationId": "getById_93",
         "parameters": [
           {
             "name": "id",
@@ -26317,7 +27076,7 @@
           "VoucherType"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_93",
+        "operationId": "update_96",
         "parameters": [
           {
             "name": "id",
@@ -26378,7 +27137,7 @@
           "VoucherType"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_88",
+        "operationId": "delete_91",
         "parameters": [
           {
             "name": "id",
@@ -26493,7 +27252,7 @@
           "Scenario"
         ],
         "summary": "Find an existing Instance by identifier",
-        "operationId": "getById_91",
+        "operationId": "getById_94",
         "parameters": [
           {
             "name": "id",
@@ -26533,7 +27292,7 @@
           "Scenario"
         ],
         "summary": "Update a Instance",
-        "operationId": "update_94",
+        "operationId": "update_97",
         "parameters": [
           {
             "name": "id",
@@ -26628,7 +27387,7 @@
           "Scenario"
         ],
         "summary": "Find an existing Instance by identifier",
-        "operationId": "getById_92",
+        "operationId": "getById_95",
         "parameters": [
           {
             "name": "id",
@@ -26668,7 +27427,7 @@
           "Scenario"
         ],
         "summary": "Update a Instance",
-        "operationId": "update_95",
+        "operationId": "update_98",
         "parameters": [
           {
             "name": "id",
@@ -26763,7 +27522,7 @@
           "Scenario"
         ],
         "summary": "Find an existing Instance by identifier",
-        "operationId": "getById_93",
+        "operationId": "getById_96",
         "parameters": [
           {
             "name": "id",
@@ -26803,7 +27562,7 @@
           "Scenario"
         ],
         "summary": "Update a Instance",
-        "operationId": "update_96",
+        "operationId": "update_99",
         "parameters": [
           {
             "name": "id",
@@ -27191,7 +27950,7 @@
           "SalesChannel"
         ],
         "summary": "Deactivate an existing resource",
-        "operationId": "deactivate_47",
+        "operationId": "deactivate_49",
         "parameters": [
           {
             "name": "id",
@@ -27244,7 +28003,7 @@
           "SalesChannel"
         ],
         "summary": "Activate an existing resource",
-        "operationId": "activate_47",
+        "operationId": "activate_49",
         "parameters": [
           {
             "name": "id",
@@ -27297,7 +28056,7 @@
           "SalesChannel"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_94",
+        "operationId": "getById_97",
         "parameters": [
           {
             "name": "id",
@@ -27338,7 +28097,7 @@
           "SalesChannel"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_97",
+        "operationId": "update_100",
         "parameters": [
           {
             "name": "id",
@@ -27399,7 +28158,7 @@
           "SalesChannel"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_89",
+        "operationId": "delete_92",
         "parameters": [
           {
             "name": "id",
@@ -27452,7 +28211,7 @@
           "SalesChannel"
         ],
         "summary": "Deactivate an existing resource",
-        "operationId": "deactivate_48",
+        "operationId": "deactivate_50",
         "parameters": [
           {
             "name": "id",
@@ -27505,7 +28264,7 @@
           "SalesChannel"
         ],
         "summary": "Activate an existing resource",
-        "operationId": "activate_48",
+        "operationId": "activate_50",
         "parameters": [
           {
             "name": "id",
@@ -27558,7 +28317,7 @@
           "SalesChannel"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_95",
+        "operationId": "getById_98",
         "parameters": [
           {
             "name": "id",
@@ -27599,7 +28358,7 @@
           "SalesChannel"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_98",
+        "operationId": "update_101",
         "parameters": [
           {
             "name": "id",
@@ -27660,7 +28419,7 @@
           "SalesChannel"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_90",
+        "operationId": "delete_93",
         "parameters": [
           {
             "name": "id",
@@ -27713,7 +28472,7 @@
           "PosPaymentRule"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_96",
+        "operationId": "getById_99",
         "parameters": [
           {
             "name": "id",
@@ -27754,7 +28513,7 @@
           "PosPaymentRule"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_99",
+        "operationId": "update_102",
         "parameters": [
           {
             "name": "id",
@@ -27815,7 +28574,7 @@
           "PosPaymentRule"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_91",
+        "operationId": "delete_94",
         "parameters": [
           {
             "name": "id",
@@ -27932,7 +28691,7 @@
           "PosPaymentMethod"
         ],
         "summary": "Deactivate an existing resource",
-        "operationId": "deactivate_49",
+        "operationId": "deactivate_51",
         "parameters": [
           {
             "name": "id",
@@ -27985,7 +28744,7 @@
           "PosPaymentMethod"
         ],
         "summary": "Activate an existing resource",
-        "operationId": "activate_49",
+        "operationId": "activate_51",
         "parameters": [
           {
             "name": "id",
@@ -28038,7 +28797,7 @@
           "PosPaymentMethod"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_97",
+        "operationId": "getById_100",
         "parameters": [
           {
             "name": "id",
@@ -28079,7 +28838,7 @@
           "PosPaymentMethod"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_100",
+        "operationId": "update_103",
         "parameters": [
           {
             "name": "id",
@@ -28140,7 +28899,7 @@
           "PosPaymentMethod"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_92",
+        "operationId": "delete_95",
         "parameters": [
           {
             "name": "id",
@@ -28278,7 +29037,7 @@
           "PosPaymentConsumer"
         ],
         "summary": "Deactivate an existing resource",
-        "operationId": "deactivate_50",
+        "operationId": "deactivate_52",
         "parameters": [
           {
             "name": "id",
@@ -28331,7 +29090,7 @@
           "PosPaymentConsumer"
         ],
         "summary": "Activate an existing resource",
-        "operationId": "activate_50",
+        "operationId": "activate_52",
         "parameters": [
           {
             "name": "id",
@@ -28384,7 +29143,7 @@
           "PosPaymentConsumer"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_98",
+        "operationId": "getById_101",
         "parameters": [
           {
             "name": "id",
@@ -28425,7 +29184,7 @@
           "PosPaymentConsumer"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_101",
+        "operationId": "update_104",
         "parameters": [
           {
             "name": "id",
@@ -28486,7 +29245,7 @@
           "PosPaymentConsumer"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_93",
+        "operationId": "delete_96",
         "parameters": [
           {
             "name": "id",
@@ -28539,7 +29298,7 @@
           "PosPaymentBackend"
         ],
         "summary": "Deactivate an existing resource",
-        "operationId": "deactivate_51",
+        "operationId": "deactivate_53",
         "parameters": [
           {
             "name": "id",
@@ -28592,7 +29351,7 @@
           "PosPaymentBackend"
         ],
         "summary": "Activate an existing resource",
-        "operationId": "activate_51",
+        "operationId": "activate_53",
         "parameters": [
           {
             "name": "id",
@@ -28645,7 +29404,7 @@
           "PosPaymentBackend"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_99",
+        "operationId": "getById_102",
         "parameters": [
           {
             "name": "id",
@@ -28686,7 +29445,7 @@
           "PosPaymentBackend"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_102",
+        "operationId": "update_105",
         "parameters": [
           {
             "name": "id",
@@ -28747,7 +29506,7 @@
           "PosPaymentBackend"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_94",
+        "operationId": "delete_97",
         "parameters": [
           {
             "name": "id",
@@ -28800,7 +29559,7 @@
           "FinanceBookingBackend"
         ],
         "summary": "Deactivate an existing resource",
-        "operationId": "deactivate_52",
+        "operationId": "deactivate_54",
         "parameters": [
           {
             "name": "id",
@@ -28853,7 +29612,7 @@
           "FinanceBookingBackend"
         ],
         "summary": "Activate an existing resource",
-        "operationId": "activate_52",
+        "operationId": "activate_54",
         "parameters": [
           {
             "name": "id",
@@ -28906,7 +29665,7 @@
           "FinanceBookingBackend"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_100",
+        "operationId": "getById_103",
         "parameters": [
           {
             "name": "id",
@@ -28947,7 +29706,7 @@
           "FinanceBookingBackend"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_103",
+        "operationId": "update_106",
         "parameters": [
           {
             "name": "id",
@@ -29008,7 +29767,7 @@
           "FinanceBookingBackend"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_95",
+        "operationId": "delete_98",
         "parameters": [
           {
             "name": "id",
@@ -29061,7 +29820,7 @@
           "DeliveryMethod"
         ],
         "summary": "Deactivate an existing resource",
-        "operationId": "deactivate_53",
+        "operationId": "deactivate_55",
         "parameters": [
           {
             "name": "id",
@@ -29114,7 +29873,7 @@
           "DeliveryMethod"
         ],
         "summary": "Activate an existing resource",
-        "operationId": "activate_53",
+        "operationId": "activate_55",
         "parameters": [
           {
             "name": "id",
@@ -29167,7 +29926,7 @@
           "DeliveryMethod"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_101",
+        "operationId": "getById_104",
         "parameters": [
           {
             "name": "id",
@@ -29208,7 +29967,7 @@
           "DeliveryMethod"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_104",
+        "operationId": "update_107",
         "parameters": [
           {
             "name": "id",
@@ -29269,7 +30028,7 @@
           "DeliveryMethod"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_96",
+        "operationId": "delete_99",
         "parameters": [
           {
             "name": "id",
@@ -29531,7 +30290,7 @@
           "Aufgaben"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_102",
+        "operationId": "getById_105",
         "parameters": [
           {
             "name": "id",
@@ -29572,7 +30331,7 @@
           "Aufgaben"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_105",
+        "operationId": "update_108",
         "parameters": [
           {
             "name": "id",
@@ -29633,7 +30392,7 @@
           "Aufgaben"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_97",
+        "operationId": "delete_100",
         "parameters": [
           {
             "name": "id",
@@ -29684,7 +30443,7 @@
           "Aufgaben"
         ],
         "summary": "Patch existing Resource ",
-        "operationId": "partialUpdate",
+        "operationId": "partialUpdate_1",
         "parameters": [
           {
             "name": "id",
@@ -30132,7 +30891,7 @@
           "Projekte"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_103",
+        "operationId": "getById_106",
         "parameters": [
           {
             "name": "id",
@@ -30173,7 +30932,7 @@
           "Projekte"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_106",
+        "operationId": "update_109",
         "parameters": [
           {
             "name": "id",
@@ -30234,7 +30993,7 @@
           "Projekte"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_98",
+        "operationId": "delete_101",
         "parameters": [
           {
             "name": "id",
@@ -30285,7 +31044,7 @@
           "Projekte"
         ],
         "summary": "Patch existing Resource ",
-        "operationId": "partialUpdate_1",
+        "operationId": "partialUpdate_2",
         "parameters": [
           {
             "name": "id",
@@ -30733,7 +31492,7 @@
           "Deals"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_104",
+        "operationId": "getById_107",
         "parameters": [
           {
             "name": "id",
@@ -30774,7 +31533,7 @@
           "Deals"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_107",
+        "operationId": "update_110",
         "parameters": [
           {
             "name": "id",
@@ -30835,7 +31594,7 @@
           "Deals"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_99",
+        "operationId": "delete_102",
         "parameters": [
           {
             "name": "id",
@@ -30886,7 +31645,7 @@
           "Deals"
         ],
         "summary": "Patch existing Resource ",
-        "operationId": "partialUpdate_2",
+        "operationId": "partialUpdate_3",
         "parameters": [
           {
             "name": "id",
@@ -31654,7 +32413,7 @@
           "account"
         ],
         "summary": "Deactivate an existing resource",
-        "operationId": "deactivate_54",
+        "operationId": "deactivate_56",
         "parameters": [
           {
             "name": "id",
@@ -32112,7 +32871,7 @@
           "account"
         ],
         "summary": "Activate an existing resource",
-        "operationId": "activate_54",
+        "operationId": "activate_56",
         "parameters": [
           {
             "name": "id",
@@ -32165,7 +32924,7 @@
           "account"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_105",
+        "operationId": "getById_108",
         "parameters": [
           {
             "name": "id",
@@ -32206,7 +32965,7 @@
           "account"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_108",
+        "operationId": "update_111",
         "parameters": [
           {
             "name": "id",
@@ -32267,7 +33026,7 @@
           "account"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_100",
+        "operationId": "delete_103",
         "parameters": [
           {
             "name": "id",
@@ -32318,7 +33077,7 @@
           "account"
         ],
         "summary": "Partial-Data-Update an Account",
-        "operationId": "partialUpdate_3",
+        "operationId": "partialUpdate_4",
         "parameters": [
           {
             "name": "id",
@@ -32370,7 +33129,7 @@
           "salutation"
         ],
         "summary": "Deactivate an existing resource",
-        "operationId": "deactivate_55",
+        "operationId": "deactivate_57",
         "parameters": [
           {
             "name": "id",
@@ -32423,7 +33182,7 @@
           "salutation"
         ],
         "summary": "Activate an existing resource",
-        "operationId": "activate_55",
+        "operationId": "activate_57",
         "parameters": [
           {
             "name": "id",
@@ -32476,7 +33235,7 @@
           "salutation"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_106",
+        "operationId": "getById_109",
         "parameters": [
           {
             "name": "id",
@@ -32517,7 +33276,7 @@
           "salutation"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_109",
+        "operationId": "update_112",
         "parameters": [
           {
             "name": "id",
@@ -32578,7 +33337,7 @@
           "salutation"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_101",
+        "operationId": "delete_104",
         "parameters": [
           {
             "name": "id",
@@ -32631,7 +33390,7 @@
           "Logs"
         ],
         "summary": "Find an existing Instance by identifier",
-        "operationId": "getById_107",
+        "operationId": "getById_110",
         "parameters": [
           {
             "name": "id",
@@ -32671,7 +33430,7 @@
           "Logs"
         ],
         "summary": "Update a Instance",
-        "operationId": "update_110",
+        "operationId": "update_113",
         "parameters": [
           {
             "name": "id",
@@ -32723,7 +33482,7 @@
           "AppScriptingProxy"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_108",
+        "operationId": "getById_111",
         "parameters": [
           {
             "name": "id",
@@ -32764,7 +33523,7 @@
           "AppScriptingProxy"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_111",
+        "operationId": "update_114",
         "parameters": [
           {
             "name": "id",
@@ -32825,7 +33584,7 @@
           "AppScriptingProxy"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_102",
+        "operationId": "delete_105",
         "parameters": [
           {
             "name": "id",
@@ -32878,7 +33637,7 @@
           "AppMessage"
         ],
         "summary": "Find an existing Instance by identifier",
-        "operationId": "getById_109",
+        "operationId": "getById_112",
         "parameters": [
           {
             "name": "id",
@@ -32918,7 +33677,7 @@
           "AppMessage"
         ],
         "summary": "Update a Instance",
-        "operationId": "update_112",
+        "operationId": "update_115",
         "parameters": [
           {
             "name": "id",
@@ -33037,7 +33796,7 @@
           "Secret Storage"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_110",
+        "operationId": "getById_113",
         "parameters": [
           {
             "name": "id",
@@ -33078,7 +33837,7 @@
           "Secret Storage"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_113",
+        "operationId": "update_116",
         "parameters": [
           {
             "name": "id",
@@ -33139,7 +33898,7 @@
           "Secret Storage"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_103",
+        "operationId": "delete_106",
         "parameters": [
           {
             "name": "id",
@@ -33277,7 +34036,7 @@
           "Output-Consumer"
         ],
         "summary": "Deactivate an existing resource",
-        "operationId": "deactivate_56",
+        "operationId": "deactivate_58",
         "parameters": [
           {
             "name": "id",
@@ -33330,7 +34089,7 @@
           "Output-Consumer"
         ],
         "summary": "Activate an existing resource",
-        "operationId": "activate_56",
+        "operationId": "activate_58",
         "parameters": [
           {
             "name": "id",
@@ -33383,7 +34142,7 @@
           "Output-Consumer"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_111",
+        "operationId": "getById_114",
         "parameters": [
           {
             "name": "id",
@@ -33424,7 +34183,7 @@
           "Output-Consumer"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_114",
+        "operationId": "update_117",
         "parameters": [
           {
             "name": "id",
@@ -33485,7 +34244,7 @@
           "Output-Consumer"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_104",
+        "operationId": "delete_107",
         "parameters": [
           {
             "name": "id",
@@ -33538,7 +34297,7 @@
           "Output-Rule"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_112",
+        "operationId": "getById_115",
         "parameters": [
           {
             "name": "id",
@@ -33579,7 +34338,7 @@
           "Output-Rule"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_115",
+        "operationId": "update_118",
         "parameters": [
           {
             "name": "id",
@@ -33640,7 +34399,7 @@
           "Output-Rule"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_105",
+        "operationId": "delete_108",
         "parameters": [
           {
             "name": "id",
@@ -33693,7 +34452,7 @@
           "TextEnumeration"
         ],
         "summary": "Deactivate an existing resource",
-        "operationId": "deactivate_57",
+        "operationId": "deactivate_59",
         "parameters": [
           {
             "name": "id",
@@ -33746,7 +34505,7 @@
           "TextEnumeration"
         ],
         "summary": "Activate an existing resource",
-        "operationId": "activate_57",
+        "operationId": "activate_59",
         "parameters": [
           {
             "name": "id",
@@ -33799,7 +34558,7 @@
           "TextEnumeration"
         ],
         "summary": "Find an existing Instance by identifier",
-        "operationId": "getById_113",
+        "operationId": "getById_116",
         "parameters": [
           {
             "name": "id",
@@ -33839,7 +34598,7 @@
           "TextEnumeration"
         ],
         "summary": "Update a Instance",
-        "operationId": "update_116",
+        "operationId": "update_119",
         "parameters": [
           {
             "name": "id",
@@ -33934,7 +34693,7 @@
           "TextEnumeration-Groups"
         ],
         "summary": "Find an existing Instance by identifier",
-        "operationId": "getById_114",
+        "operationId": "getById_117",
         "parameters": [
           {
             "name": "id",
@@ -33974,7 +34733,7 @@
           "TextEnumeration-Groups"
         ],
         "summary": "Update a Instance",
-        "operationId": "update_117",
+        "operationId": "update_120",
         "parameters": [
           {
             "name": "id",
@@ -34069,7 +34828,7 @@
           "EavGroup"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_115",
+        "operationId": "getById_118",
         "parameters": [
           {
             "name": "id",
@@ -34110,7 +34869,7 @@
           "EavGroup"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_118",
+        "operationId": "update_121",
         "parameters": [
           {
             "name": "id",
@@ -34171,7 +34930,7 @@
           "EavGroup"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_106",
+        "operationId": "delete_109",
         "parameters": [
           {
             "name": "id",
@@ -34224,7 +34983,7 @@
           "Workflow"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_116",
+        "operationId": "getById_119",
         "parameters": [
           {
             "name": "id",
@@ -34265,7 +35024,7 @@
           "Workflow"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_119",
+        "operationId": "update_122",
         "parameters": [
           {
             "name": "id",
@@ -34326,7 +35085,7 @@
           "Workflow"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_107",
+        "operationId": "delete_110",
         "parameters": [
           {
             "name": "id",
@@ -34668,7 +35427,7 @@
         "tags": [
           "Workflow"
         ],
-        "operationId": "deactivate_58",
+        "operationId": "deactivate_60",
         "parameters": [
           {
             "name": "id",
@@ -34750,7 +35509,7 @@
         "tags": [
           "Workflow"
         ],
-        "operationId": "activate_58",
+        "operationId": "activate_60",
         "parameters": [
           {
             "name": "id",
@@ -34943,7 +35702,7 @@
           "VariantSchema"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_117",
+        "operationId": "getById_120",
         "parameters": [
           {
             "name": "id",
@@ -34984,7 +35743,7 @@
           "VariantSchema"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_120",
+        "operationId": "update_123",
         "parameters": [
           {
             "name": "id",
@@ -35045,7 +35804,7 @@
           "VariantSchema"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_108",
+        "operationId": "delete_111",
         "parameters": [
           {
             "name": "id",
@@ -35098,7 +35857,7 @@
           "VariantSchema"
         ],
         "summary": "Deactivate an existing resource",
-        "operationId": "deactivate_59",
+        "operationId": "deactivate_61",
         "parameters": [
           {
             "name": "id",
@@ -35151,7 +35910,7 @@
           "VariantSchema"
         ],
         "summary": "Activate an existing resource",
-        "operationId": "activate_59",
+        "operationId": "activate_61",
         "parameters": [
           {
             "name": "id",
@@ -35204,7 +35963,7 @@
           "VariantAttribute"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_118",
+        "operationId": "getById_121",
         "parameters": [
           {
             "name": "id",
@@ -35245,7 +36004,7 @@
           "VariantAttribute"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_121",
+        "operationId": "update_124",
         "parameters": [
           {
             "name": "id",
@@ -35306,7 +36065,7 @@
           "VariantAttribute"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_109",
+        "operationId": "delete_112",
         "parameters": [
           {
             "name": "id",
@@ -35359,7 +36118,7 @@
           "VariantAttribute"
         ],
         "summary": "Deactivate an existing resource",
-        "operationId": "deactivate_60",
+        "operationId": "deactivate_62",
         "parameters": [
           {
             "name": "id",
@@ -35412,7 +36171,7 @@
           "VariantAttribute"
         ],
         "summary": "Activate an existing resource",
-        "operationId": "activate_60",
+        "operationId": "activate_62",
         "parameters": [
           {
             "name": "id",
@@ -36042,7 +36801,7 @@
           "User"
         ],
         "summary": "Deactivate an existing resource",
-        "operationId": "deactivate_61",
+        "operationId": "deactivate_63",
         "parameters": [
           {
             "name": "id",
@@ -36179,7 +36938,7 @@
           "User"
         ],
         "summary": "Activate an existing resource",
-        "operationId": "activate_61",
+        "operationId": "activate_63",
         "parameters": [
           {
             "name": "id",
@@ -36232,7 +36991,7 @@
           "Role"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_119",
+        "operationId": "getById_122",
         "parameters": [
           {
             "name": "id",
@@ -36273,7 +37032,7 @@
           "Role"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_122",
+        "operationId": "update_125",
         "parameters": [
           {
             "name": "id",
@@ -36334,7 +37093,7 @@
           "Role"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_110",
+        "operationId": "delete_113",
         "parameters": [
           {
             "name": "id",
@@ -36387,7 +37146,7 @@
           "Role"
         ],
         "summary": "Deactivate an existing resource",
-        "operationId": "deactivate_62",
+        "operationId": "deactivate_64",
         "parameters": [
           {
             "name": "id",
@@ -36440,7 +37199,7 @@
           "Role"
         ],
         "summary": "Activate an existing resource",
-        "operationId": "activate_62",
+        "operationId": "activate_64",
         "parameters": [
           {
             "name": "id",
@@ -36780,7 +37539,7 @@
           "Group"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_120",
+        "operationId": "getById_123",
         "parameters": [
           {
             "name": "id",
@@ -36821,7 +37580,7 @@
           "Group"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_123",
+        "operationId": "update_126",
         "parameters": [
           {
             "name": "id",
@@ -36882,7 +37641,7 @@
           "Group"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_111",
+        "operationId": "delete_114",
         "parameters": [
           {
             "name": "id",
@@ -36935,7 +37694,7 @@
           "Group"
         ],
         "summary": "Deactivate an existing resource",
-        "operationId": "deactivate_63",
+        "operationId": "deactivate_65",
         "parameters": [
           {
             "name": "id",
@@ -36988,7 +37747,7 @@
           "Group"
         ],
         "summary": "Activate an existing resource",
-        "operationId": "activate_63",
+        "operationId": "activate_65",
         "parameters": [
           {
             "name": "id",
@@ -37041,7 +37800,7 @@
           "UnitType"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_121",
+        "operationId": "getById_124",
         "parameters": [
           {
             "name": "id",
@@ -37082,7 +37841,7 @@
           "UnitType"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_124",
+        "operationId": "update_127",
         "parameters": [
           {
             "name": "id",
@@ -37143,7 +37902,7 @@
           "UnitType"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_112",
+        "operationId": "delete_115",
         "parameters": [
           {
             "name": "id",
@@ -37196,7 +37955,7 @@
           "UnitTypeRatio"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_122",
+        "operationId": "getById_125",
         "parameters": [
           {
             "name": "id",
@@ -37237,7 +37996,7 @@
           "UnitTypeRatio"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_125",
+        "operationId": "update_128",
         "parameters": [
           {
             "name": "id",
@@ -37298,7 +38057,7 @@
           "UnitTypeRatio"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_113",
+        "operationId": "delete_116",
         "parameters": [
           {
             "name": "id",
@@ -37351,7 +38110,7 @@
           "Ui-Einstellungen"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_123",
+        "operationId": "getById_126",
         "parameters": [
           {
             "name": "id",
@@ -37392,7 +38151,7 @@
           "Ui-Einstellungen"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_126",
+        "operationId": "update_129",
         "parameters": [
           {
             "name": "id",
@@ -37453,7 +38212,7 @@
           "Ui-Einstellungen"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_114",
+        "operationId": "delete_117",
         "parameters": [
           {
             "name": "id",
@@ -37506,7 +38265,7 @@
           "Text"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_124",
+        "operationId": "getById_127",
         "parameters": [
           {
             "name": "id",
@@ -37547,7 +38306,7 @@
           "Text"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_127",
+        "operationId": "update_130",
         "parameters": [
           {
             "name": "id",
@@ -37608,7 +38367,7 @@
           "Text"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_115",
+        "operationId": "delete_118",
         "parameters": [
           {
             "name": "id",
@@ -37661,7 +38420,7 @@
           "query-base-holder-preset-resource"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_125",
+        "operationId": "getById_128",
         "parameters": [
           {
             "name": "id",
@@ -37702,7 +38461,7 @@
           "query-base-holder-preset-resource"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_128",
+        "operationId": "update_131",
         "parameters": [
           {
             "name": "id",
@@ -37765,7 +38524,7 @@
           "Task"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_126",
+        "operationId": "getById_129",
         "parameters": [
           {
             "name": "id",
@@ -37806,7 +38565,7 @@
           "Task"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_129",
+        "operationId": "update_132",
         "parameters": [
           {
             "name": "id",
@@ -37867,7 +38626,7 @@
           "Task"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_116",
+        "operationId": "delete_119",
         "parameters": [
           {
             "name": "id",
@@ -37972,7 +38731,7 @@
           "Tags"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_127",
+        "operationId": "getById_130",
         "parameters": [
           {
             "name": "id",
@@ -38013,7 +38772,7 @@
           "Tags"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_130",
+        "operationId": "update_133",
         "parameters": [
           {
             "name": "id",
@@ -38074,7 +38833,7 @@
           "Tags"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_117",
+        "operationId": "delete_120",
         "parameters": [
           {
             "name": "id",
@@ -38127,7 +38886,7 @@
           "Sequencer"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_128",
+        "operationId": "getById_131",
         "parameters": [
           {
             "name": "id",
@@ -38168,7 +38927,7 @@
           "Sequencer"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_131",
+        "operationId": "update_134",
         "parameters": [
           {
             "name": "id",
@@ -38229,7 +38988,7 @@
           "Sequencer"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_118",
+        "operationId": "delete_121",
         "parameters": [
           {
             "name": "id",
@@ -38282,7 +39041,7 @@
           "FreeSequencer"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_129",
+        "operationId": "getById_132",
         "parameters": [
           {
             "name": "id",
@@ -38323,7 +39082,7 @@
           "FreeSequencer"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_132",
+        "operationId": "update_135",
         "parameters": [
           {
             "name": "id",
@@ -38384,7 +39143,7 @@
           "FreeSequencer"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_119",
+        "operationId": "delete_122",
         "parameters": [
           {
             "name": "id",
@@ -38437,7 +39196,7 @@
           "FreeSequencer"
         ],
         "summary": "Deactivate an existing resource",
-        "operationId": "deactivate_64",
+        "operationId": "deactivate_66",
         "parameters": [
           {
             "name": "id",
@@ -38490,7 +39249,7 @@
           "FreeSequencer"
         ],
         "summary": "Activate an existing resource",
-        "operationId": "activate_64",
+        "operationId": "activate_66",
         "parameters": [
           {
             "name": "id",
@@ -38543,7 +39302,7 @@
           "Skript-Modul"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_130",
+        "operationId": "getById_133",
         "parameters": [
           {
             "name": "id",
@@ -38584,7 +39343,7 @@
           "Skript-Modul"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_133",
+        "operationId": "update_136",
         "parameters": [
           {
             "name": "id",
@@ -38645,7 +39404,7 @@
           "Skript-Modul"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_120",
+        "operationId": "delete_123",
         "parameters": [
           {
             "name": "id",
@@ -38802,7 +39561,7 @@
           "Skript-Modul-Gruppe"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_131",
+        "operationId": "getById_134",
         "parameters": [
           {
             "name": "id",
@@ -38843,7 +39602,7 @@
           "Skript-Modul-Gruppe"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_134",
+        "operationId": "update_137",
         "parameters": [
           {
             "name": "id",
@@ -38904,7 +39663,7 @@
           "Skript-Modul-Gruppe"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_121",
+        "operationId": "delete_124",
         "parameters": [
           {
             "name": "id",
@@ -38984,7 +39743,7 @@
         "tags": [
           "Parameter"
         ],
-        "operationId": "update_135",
+        "operationId": "update_138",
         "parameters": [
           {
             "name": "key",
@@ -39022,7 +39781,7 @@
         "tags": [
           "Parameter"
         ],
-        "operationId": "delete_122",
+        "operationId": "delete_125",
         "parameters": [
           {
             "name": "key",
@@ -39053,7 +39812,7 @@
           "Output-Module"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_132",
+        "operationId": "getById_135",
         "parameters": [
           {
             "name": "id",
@@ -39094,7 +39853,7 @@
           "Output-Module"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_136",
+        "operationId": "update_139",
         "parameters": [
           {
             "name": "id",
@@ -39155,7 +39914,7 @@
           "Output-Module"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_123",
+        "operationId": "delete_126",
         "parameters": [
           {
             "name": "id",
@@ -39208,7 +39967,7 @@
           "Output-Module"
         ],
         "summary": "Deactivate an existing resource",
-        "operationId": "deactivate_65",
+        "operationId": "deactivate_67",
         "parameters": [
           {
             "name": "id",
@@ -39261,7 +40020,7 @@
           "Output-Module"
         ],
         "summary": "Activate an existing resource",
-        "operationId": "activate_65",
+        "operationId": "activate_67",
         "parameters": [
           {
             "name": "id",
@@ -39314,7 +40073,7 @@
           "Output-Module"
         ],
         "summary": "Update Localisation",
-        "operationId": "update_137",
+        "operationId": "update_140",
         "parameters": [
           {
             "name": "moduleKey",
@@ -39653,7 +40412,7 @@
           "location-resource"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_133",
+        "operationId": "getById_136",
         "parameters": [
           {
             "name": "id",
@@ -39694,7 +40453,7 @@
           "location-resource"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_138",
+        "operationId": "update_141",
         "parameters": [
           {
             "name": "id",
@@ -39755,7 +40514,7 @@
           "location-resource"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_124",
+        "operationId": "delete_127",
         "parameters": [
           {
             "name": "id",
@@ -39882,7 +40641,7 @@
           "LanguageCode"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_134",
+        "operationId": "getById_137",
         "parameters": [
           {
             "name": "id",
@@ -39923,7 +40682,7 @@
           "LanguageCode"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_139",
+        "operationId": "update_142",
         "parameters": [
           {
             "name": "id",
@@ -39986,7 +40745,7 @@
           "LanguageCode"
         ],
         "summary": "Deactivate an existing resource",
-        "operationId": "deactivate_66",
+        "operationId": "deactivate_68",
         "parameters": [
           {
             "name": "id",
@@ -40039,7 +40798,7 @@
           "LanguageCode"
         ],
         "summary": "Activate an existing resource",
-        "operationId": "activate_66",
+        "operationId": "activate_68",
         "parameters": [
           {
             "name": "id",
@@ -40092,7 +40851,7 @@
           "eingeplante Importe"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_135",
+        "operationId": "getById_138",
         "parameters": [
           {
             "name": "id",
@@ -40133,7 +40892,7 @@
           "eingeplante Importe"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_140",
+        "operationId": "update_143",
         "parameters": [
           {
             "name": "id",
@@ -40190,7 +40949,7 @@
           "eingeplante Importe"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_125",
+        "operationId": "delete_128",
         "parameters": [
           {
             "name": "id",
@@ -40243,7 +41002,7 @@
           "ImportRun"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_136",
+        "operationId": "getById_139",
         "parameters": [
           {
             "name": "id",
@@ -40284,7 +41043,7 @@
           "ImportRun"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_141",
+        "operationId": "update_144",
         "parameters": [
           {
             "name": "id",
@@ -40580,7 +41339,7 @@
           "MultiPartImport"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_137",
+        "operationId": "getById_140",
         "parameters": [
           {
             "name": "id",
@@ -40660,7 +41419,7 @@
           "MultiPartImport"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_126",
+        "operationId": "delete_129",
         "parameters": [
           {
             "name": "id",
@@ -40785,7 +41544,7 @@
           "ImportRuleSet"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_138",
+        "operationId": "getById_141",
         "parameters": [
           {
             "name": "id",
@@ -40826,7 +41585,7 @@
           "ImportRuleSet"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_142",
+        "operationId": "update_145",
         "parameters": [
           {
             "name": "id",
@@ -40887,7 +41646,7 @@
           "ImportRuleSet"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_127",
+        "operationId": "delete_130",
         "parameters": [
           {
             "name": "id",
@@ -40940,7 +41699,7 @@
           "CustomsMeasure"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_139",
+        "operationId": "getById_142",
         "parameters": [
           {
             "name": "id",
@@ -40981,7 +41740,7 @@
           "CustomsMeasure"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_143",
+        "operationId": "update_146",
         "parameters": [
           {
             "name": "id",
@@ -41042,7 +41801,7 @@
           "CustomsMeasure"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_128",
+        "operationId": "delete_131",
         "parameters": [
           {
             "name": "id",
@@ -41095,7 +41854,7 @@
           "CustomsMeasure"
         ],
         "summary": "Deactivate an existing resource",
-        "operationId": "deactivate_67",
+        "operationId": "deactivate_69",
         "parameters": [
           {
             "name": "id",
@@ -41148,7 +41907,7 @@
           "CustomsMeasure"
         ],
         "summary": "Activate an existing resource",
-        "operationId": "activate_67",
+        "operationId": "activate_69",
         "parameters": [
           {
             "name": "id",
@@ -41201,7 +41960,7 @@
           "CurrencyCode"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_140",
+        "operationId": "getById_143",
         "parameters": [
           {
             "name": "id",
@@ -41242,7 +42001,7 @@
           "CurrencyCode"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_144",
+        "operationId": "update_147",
         "parameters": [
           {
             "name": "id",
@@ -41303,7 +42062,7 @@
           "CurrencyCode"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_129",
+        "operationId": "delete_132",
         "parameters": [
           {
             "name": "id",
@@ -41356,7 +42115,7 @@
           "CurrencyCode"
         ],
         "summary": "Deactivate an existing resource",
-        "operationId": "deactivate_68",
+        "operationId": "deactivate_70",
         "parameters": [
           {
             "name": "id",
@@ -41409,7 +42168,7 @@
           "CurrencyCode"
         ],
         "summary": "Activate an existing resource",
-        "operationId": "activate_68",
+        "operationId": "activate_70",
         "parameters": [
           {
             "name": "id",
@@ -41462,7 +42221,7 @@
           "CurrencyExchangeRate"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_141",
+        "operationId": "getById_144",
         "parameters": [
           {
             "name": "id",
@@ -41503,7 +42262,7 @@
           "CurrencyExchangeRate"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_145",
+        "operationId": "update_148",
         "parameters": [
           {
             "name": "id",
@@ -41564,7 +42323,7 @@
           "CurrencyExchangeRate"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_130",
+        "operationId": "delete_133",
         "parameters": [
           {
             "name": "id",
@@ -41617,7 +42376,7 @@
           "CreateTemplates"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_142",
+        "operationId": "getById_145",
         "parameters": [
           {
             "name": "id",
@@ -41658,7 +42417,7 @@
           "CreateTemplates"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_146",
+        "operationId": "update_149",
         "parameters": [
           {
             "name": "id",
@@ -41719,7 +42478,7 @@
           "CreateTemplates"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_131",
+        "operationId": "delete_134",
         "parameters": [
           {
             "name": "id",
@@ -41772,7 +42531,7 @@
           "CreateTemplateGroups"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_143",
+        "operationId": "getById_146",
         "parameters": [
           {
             "name": "id",
@@ -41813,7 +42572,7 @@
           "CreateTemplateGroups"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_147",
+        "operationId": "update_150",
         "parameters": [
           {
             "name": "id",
@@ -41874,7 +42633,7 @@
           "CreateTemplateGroups"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_132",
+        "operationId": "delete_135",
         "parameters": [
           {
             "name": "id",
@@ -41927,7 +42686,7 @@
           "CountryRegion"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_144",
+        "operationId": "getById_147",
         "parameters": [
           {
             "name": "id",
@@ -41968,7 +42727,7 @@
           "CountryRegion"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_148",
+        "operationId": "update_151",
         "parameters": [
           {
             "name": "id",
@@ -42029,7 +42788,7 @@
           "CountryRegion"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_133",
+        "operationId": "delete_136",
         "parameters": [
           {
             "name": "id",
@@ -42082,7 +42841,7 @@
           "CountryRegion"
         ],
         "summary": "Deactivate an existing resource",
-        "operationId": "deactivate_69",
+        "operationId": "deactivate_71",
         "parameters": [
           {
             "name": "id",
@@ -42135,7 +42894,7 @@
           "CountryRegion"
         ],
         "summary": "Activate an existing resource",
-        "operationId": "activate_69",
+        "operationId": "activate_71",
         "parameters": [
           {
             "name": "id",
@@ -42188,7 +42947,7 @@
           "CountryCode"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_145",
+        "operationId": "getById_148",
         "parameters": [
           {
             "name": "id",
@@ -42229,7 +42988,7 @@
           "CountryCode"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_149",
+        "operationId": "update_152",
         "parameters": [
           {
             "name": "id",
@@ -42292,7 +43051,7 @@
           "CountryCode"
         ],
         "summary": "Deactivate an existing resource",
-        "operationId": "deactivate_70",
+        "operationId": "deactivate_72",
         "parameters": [
           {
             "name": "id",
@@ -42345,7 +43104,7 @@
           "CountryCode"
         ],
         "summary": "Activate an existing resource",
-        "operationId": "activate_70",
+        "operationId": "activate_72",
         "parameters": [
           {
             "name": "id",
@@ -42398,7 +43157,7 @@
           "HTTP Whitelist"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_146",
+        "operationId": "getById_149",
         "parameters": [
           {
             "name": "id",
@@ -42439,7 +43198,7 @@
           "HTTP Whitelist"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_150",
+        "operationId": "update_153",
         "parameters": [
           {
             "name": "id",
@@ -42500,7 +43259,7 @@
           "HTTP Whitelist"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_134",
+        "operationId": "delete_137",
         "parameters": [
           {
             "name": "id",
@@ -42553,7 +43312,7 @@
           "HTTP Whitelist"
         ],
         "summary": "Deactivate an existing resource",
-        "operationId": "deactivate_71",
+        "operationId": "deactivate_73",
         "parameters": [
           {
             "name": "id",
@@ -42606,7 +43365,7 @@
           "HTTP Whitelist"
         ],
         "summary": "Activate an existing resource",
-        "operationId": "activate_71",
+        "operationId": "activate_73",
         "parameters": [
           {
             "name": "id",
@@ -43080,7 +43839,7 @@
           "CommodityCode"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_147",
+        "operationId": "getById_150",
         "parameters": [
           {
             "name": "id",
@@ -43121,7 +43880,7 @@
           "CommodityCode"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_151",
+        "operationId": "update_154",
         "parameters": [
           {
             "name": "id",
@@ -43182,7 +43941,7 @@
           "CommodityCode"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_135",
+        "operationId": "delete_138",
         "parameters": [
           {
             "name": "id",
@@ -43235,7 +43994,7 @@
           "CommodityCode"
         ],
         "summary": "Deactivate an existing resource",
-        "operationId": "deactivate_72",
+        "operationId": "deactivate_74",
         "parameters": [
           {
             "name": "id",
@@ -43288,7 +44047,7 @@
           "CommodityCode"
         ],
         "summary": "Activate an existing resource",
-        "operationId": "activate_72",
+        "operationId": "activate_74",
         "parameters": [
           {
             "name": "id",
@@ -43341,7 +44100,7 @@
           "Category"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_148",
+        "operationId": "getById_151",
         "parameters": [
           {
             "name": "id",
@@ -43382,7 +44141,7 @@
           "Category"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_152",
+        "operationId": "update_155",
         "parameters": [
           {
             "name": "id",
@@ -43443,7 +44202,7 @@
           "Category"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_136",
+        "operationId": "delete_139",
         "parameters": [
           {
             "name": "id",
@@ -43496,7 +44255,7 @@
           "Category"
         ],
         "summary": "Deactivate an existing resource",
-        "operationId": "deactivate_73",
+        "operationId": "deactivate_75",
         "parameters": [
           {
             "name": "id",
@@ -43549,7 +44308,7 @@
           "Category"
         ],
         "summary": "Activate an existing resource",
-        "operationId": "activate_73",
+        "operationId": "activate_75",
         "parameters": [
           {
             "name": "id",
@@ -43602,7 +44361,7 @@
           "CategoryTree"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_149",
+        "operationId": "getById_152",
         "parameters": [
           {
             "name": "id",
@@ -43643,7 +44402,7 @@
           "CategoryTree"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_153",
+        "operationId": "update_156",
         "parameters": [
           {
             "name": "id",
@@ -43704,7 +44463,7 @@
           "CategoryTree"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_137",
+        "operationId": "delete_140",
         "parameters": [
           {
             "name": "id",
@@ -43757,7 +44516,7 @@
           "CategoryTree"
         ],
         "summary": "Deactivate an existing resource",
-        "operationId": "deactivate_74",
+        "operationId": "deactivate_76",
         "parameters": [
           {
             "name": "id",
@@ -43810,7 +44569,7 @@
           "CategoryTree"
         ],
         "summary": "Activate an existing resource",
-        "operationId": "activate_74",
+        "operationId": "activate_76",
         "parameters": [
           {
             "name": "id",
@@ -43894,7 +44653,7 @@
           "BankingUser"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_150",
+        "operationId": "getById_153",
         "parameters": [
           {
             "name": "id",
@@ -43935,7 +44694,7 @@
           "BankingUser"
         ],
         "summary": "Update existing Resource ",
-        "operationId": "update_154",
+        "operationId": "update_157",
         "parameters": [
           {
             "name": "id",
@@ -43996,7 +44755,7 @@
           "BankingUser"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_138",
+        "operationId": "delete_141",
         "parameters": [
           {
             "name": "id",
@@ -48889,6 +49648,47 @@
         }
       }
     },
+    "/erp/finance/accounting-groups": {
+      "post": {
+        "tags": [
+          "AccountingGroup"
+        ],
+        "summary": "Create new Resource",
+        "operationId": "create_40",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/erp-finance-AccountingGroup"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/erp-finance-AccountingGroup"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Resource was not valid to process",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/core-error-ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/erp/fabrication/{fabricationOrderId}/revert/{lineId}": {
       "get": {
         "tags": [
@@ -50318,7 +51118,7 @@
           "DocumentType"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_40",
+        "operationId": "create_41",
         "requestBody": {
           "content": {
             "application/json": {
@@ -50434,7 +51234,7 @@
           "DocumentTypeChain"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_41",
+        "operationId": "create_42",
         "requestBody": {
           "content": {
             "application/json": {
@@ -50475,7 +51275,7 @@
           "DeliveryTerm"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_42",
+        "operationId": "create_43",
         "requestBody": {
           "content": {
             "application/json": {
@@ -50516,7 +51316,7 @@
           "Versandkosten"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_43",
+        "operationId": "create_44",
         "requestBody": {
           "content": {
             "application/json": {
@@ -50578,7 +51378,7 @@
           "Typen von Aufgaben"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_44",
+        "operationId": "create_45",
         "requestBody": {
           "content": {
             "application/json": {
@@ -50619,7 +51419,7 @@
           "Aufgabenvorlagen"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_45",
+        "operationId": "create_46",
         "requestBody": {
           "content": {
             "application/json": {
@@ -50681,7 +51481,7 @@
           "Status zu Aufgaben"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_46",
+        "operationId": "create_47",
         "requestBody": {
           "content": {
             "application/json": {
@@ -50743,7 +51543,7 @@
           "Prioritäten zu Aufgaben"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_47",
+        "operationId": "create_48",
         "requestBody": {
           "content": {
             "application/json": {
@@ -50784,7 +51584,7 @@
           "Aufgaben-Formulare"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_48",
+        "operationId": "create_49",
         "requestBody": {
           "content": {
             "application/json": {
@@ -50846,7 +51646,7 @@
           "Typen von Projekten"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_49",
+        "operationId": "create_50",
         "requestBody": {
           "content": {
             "application/json": {
@@ -50908,7 +51708,7 @@
           "Status zu Projekten"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_50",
+        "operationId": "create_51",
         "requestBody": {
           "content": {
             "application/json": {
@@ -50970,7 +51770,7 @@
           "Priorität zu Projekten"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_51",
+        "operationId": "create_52",
         "requestBody": {
           "content": {
             "application/json": {
@@ -51011,7 +51811,7 @@
           "Projekt-Phasen"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_52",
+        "operationId": "create_53",
         "requestBody": {
           "content": {
             "application/json": {
@@ -51052,7 +51852,7 @@
           "Sichtbarkeit von CRM-Deals"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_53",
+        "operationId": "create_54",
         "requestBody": {
           "content": {
             "application/json": {
@@ -51147,7 +51947,7 @@
           "Typen von Deals"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_54",
+        "operationId": "create_55",
         "requestBody": {
           "content": {
             "application/json": {
@@ -51188,7 +51988,7 @@
           "Themen zu Deals"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_55",
+        "operationId": "create_56",
         "requestBody": {
           "content": {
             "application/json": {
@@ -51250,7 +52050,7 @@
           "Status zu Deals"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_56",
+        "operationId": "create_57",
         "requestBody": {
           "content": {
             "application/json": {
@@ -51312,7 +52112,7 @@
           "Prioritäten zu Deals"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_57",
+        "operationId": "create_58",
         "requestBody": {
           "content": {
             "application/json": {
@@ -51353,7 +52153,7 @@
           "Gesundheitsstatus zu Deals"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_58",
+        "operationId": "create_59",
         "requestBody": {
           "content": {
             "application/json": {
@@ -51394,7 +52194,7 @@
           "Abschlußgründe zu Deals"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_59",
+        "operationId": "create_60",
         "requestBody": {
           "content": {
             "application/json": {
@@ -51435,7 +52235,7 @@
           "Aktivitäten"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_60",
+        "operationId": "create_61",
         "requestBody": {
           "content": {
             "application/json": {
@@ -51476,7 +52276,7 @@
           "Aktivitätsarten"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_61",
+        "operationId": "create_62",
         "requestBody": {
           "content": {
             "application/json": {
@@ -51517,7 +52317,7 @@
           "Aktivitätstypen pro Benutzer"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_62",
+        "operationId": "create_63",
         "requestBody": {
           "content": {
             "application/json": {
@@ -51618,7 +52418,7 @@
           "Abrechnungsregeln zu Aktivitäten"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_63",
+        "operationId": "create_64",
         "requestBody": {
           "content": {
             "application/json": {
@@ -51653,13 +52453,54 @@
         }
       }
     },
+    "/erp/cost-distribution-schemas": {
+      "post": {
+        "tags": [
+          "CostDistributionSchemas"
+        ],
+        "summary": "Create new Resource",
+        "operationId": "create_65",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/erp-document-CostDistributionSchema"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/erp-document-CostDistributionSchema"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Resource was not valid to process",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/core-error-ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/erp/contact-types": {
       "post": {
         "tags": [
           "ContactType"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_64",
+        "operationId": "create_66",
         "requestBody": {
           "content": {
             "application/json": {
@@ -51794,7 +52635,7 @@
           "CommissionAssignment"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_65",
+        "operationId": "create_67",
         "requestBody": {
           "content": {
             "application/json": {
@@ -51835,7 +52676,7 @@
           "bundle schema"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_66",
+        "operationId": "create_68",
         "requestBody": {
           "content": {
             "application/json": {
@@ -51876,7 +52717,7 @@
           "Bank"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_67",
+        "operationId": "create_69",
         "requestBody": {
           "content": {
             "application/json": {
@@ -52147,7 +52988,7 @@
           "BankTransactions"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_68",
+        "operationId": "create_70",
         "requestBody": {
           "content": {
             "application/json": {
@@ -52570,7 +53411,7 @@
           "BankPayment"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_69",
+        "operationId": "create_71",
         "requestBody": {
           "content": {
             "application/json": {
@@ -52891,7 +53732,7 @@
           "BankingBackend"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_70",
+        "operationId": "create_72",
         "requestBody": {
           "content": {
             "application/json": {
@@ -52932,7 +53773,7 @@
           "BankAccount"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_71",
+        "operationId": "create_73",
         "requestBody": {
           "content": {
             "application/json": {
@@ -53075,7 +53916,7 @@
           "Asset"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_72",
+        "operationId": "create_74",
         "requestBody": {
           "content": {
             "application/json": {
@@ -53147,7 +53988,7 @@
           "Asset"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_73",
+        "operationId": "create_75",
         "requestBody": {
           "content": {
             "application/json": {
@@ -53188,7 +54029,7 @@
           "Article"
         ],
         "summary": "Create a new article (optionally with a product)",
-        "operationId": "create_74",
+        "operationId": "create_76",
         "parameters": [
           {
             "name": "languageCode",
@@ -53762,7 +54603,7 @@
           "SerialNumber"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_75",
+        "operationId": "create_77",
         "requestBody": {
           "content": {
             "application/json": {
@@ -53871,7 +54712,7 @@
           "ArticleSupplier"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_76",
+        "operationId": "create_78",
         "requestBody": {
           "content": {
             "application/json": {
@@ -53906,13 +54747,96 @@
         }
       }
     },
+    "/erp/article-sub-listings": {
+      "get": {
+        "tags": [
+          "ArticleSubListing"
+        ],
+        "summary": "Read all sub-listings of an article listing",
+        "operationId": "getAllByListing",
+        "parameters": [
+          {
+            "name": "listingId",
+            "in": "query",
+            "description": "Article listing identifier.",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "languageCode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/erp-product-ArticleSubListing"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "ArticleSubListing"
+        ],
+        "summary": "Create a sub-listing",
+        "operationId": "create_79",
+        "parameters": [
+          {
+            "name": "languageCode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/erp-product-ArticleSubListing"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/erp-product-ArticleSubListing"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/erp/article-customers": {
       "post": {
         "tags": [
           "ArticleCustomer"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_77",
+        "operationId": "create_80",
         "requestBody": {
           "content": {
             "application/json": {
@@ -53953,7 +54877,7 @@
           "ArticleActor"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_78",
+        "operationId": "create_81",
         "requestBody": {
           "content": {
             "application/json": {
@@ -53994,7 +54918,7 @@
           "Article"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_79",
+        "operationId": "create_82",
         "requestBody": {
           "content": {
             "application/json": {
@@ -54077,7 +55001,7 @@
           "account"
         ],
         "summary": "Create new account listing",
-        "operationId": "create_80",
+        "operationId": "create_83",
         "parameters": [
           {
             "name": "accountId",
@@ -54130,7 +55054,7 @@
           "SupplierGroup"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_81",
+        "operationId": "create_84",
         "requestBody": {
           "content": {
             "application/json": {
@@ -54171,7 +55095,7 @@
           "CustomerGroup"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_82",
+        "operationId": "create_85",
         "requestBody": {
           "content": {
             "application/json": {
@@ -54251,7 +55175,7 @@
         "tags": [
           "Wiki"
         ],
-        "operationId": "create_83",
+        "operationId": "create_86",
         "requestBody": {
           "content": {
             "application/json": {
@@ -54356,7 +55280,7 @@
           "Documents"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_84",
+        "operationId": "create_87",
         "requestBody": {
           "content": {
             "application/json": {
@@ -54853,7 +55777,7 @@
           "Document Types"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_85",
+        "operationId": "create_88",
         "requestBody": {
           "content": {
             "application/json": {
@@ -54977,7 +55901,7 @@
           "Attributions"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_86",
+        "operationId": "create_89",
         "requestBody": {
           "content": {
             "application/json": {
@@ -55018,7 +55942,7 @@
           "Carrier"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_87",
+        "operationId": "create_90",
         "requestBody": {
           "content": {
             "application/json": {
@@ -55059,7 +55983,7 @@
           "Carrier"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_88",
+        "operationId": "create_91",
         "requestBody": {
           "content": {
             "application/json": {
@@ -55231,7 +56155,7 @@
           "Voucher"
         ],
         "summary": "Nimmt einem Gutschein die Freigabe",
-        "operationId": "deactivate_75",
+        "operationId": "deactivate_77",
         "parameters": [
           {
             "name": "id",
@@ -55303,7 +56227,7 @@
           "Voucher"
         ],
         "summary": "Gibt einen Gutschein zur Nutzung frei",
-        "operationId": "activate_75",
+        "operationId": "activate_77",
         "parameters": [
           {
             "name": "id",
@@ -55335,7 +56259,7 @@
           "Voucher"
         ],
         "summary": "Legt einen Gutschein an, vergibt Nummer, Gültigkeit und Code und stellt ein mitgegebenes Guthaben aus",
-        "operationId": "create_89",
+        "operationId": "create_92",
         "requestBody": {
           "content": {
             "application/json": {
@@ -55366,7 +56290,7 @@
           "VoucherType"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_90",
+        "operationId": "create_93",
         "requestBody": {
           "content": {
             "application/json": {
@@ -55438,7 +56362,7 @@
           "Scenario"
         ],
         "summary": "Create a Instance",
-        "operationId": "create_91",
+        "operationId": "create_94",
         "requestBody": {
           "content": {
             "application/json": {
@@ -55479,7 +56403,7 @@
           "Scenario"
         ],
         "summary": "Create a Instance",
-        "operationId": "create_92",
+        "operationId": "create_95",
         "requestBody": {
           "content": {
             "application/json": {
@@ -55520,7 +56444,7 @@
           "Scenario"
         ],
         "summary": "Create a Instance",
-        "operationId": "create_93",
+        "operationId": "create_96",
         "requestBody": {
           "content": {
             "application/json": {
@@ -55642,7 +56566,7 @@
           "SalesChannel"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_94",
+        "operationId": "create_97",
         "requestBody": {
           "content": {
             "application/json": {
@@ -55683,7 +56607,7 @@
           "SalesChannel"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_95",
+        "operationId": "create_98",
         "requestBody": {
           "content": {
             "application/json": {
@@ -55724,7 +56648,7 @@
           "PosPaymentRule"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_96",
+        "operationId": "create_99",
         "requestBody": {
           "content": {
             "application/json": {
@@ -55765,7 +56689,7 @@
           "PosPaymentMethod"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_97",
+        "operationId": "create_100",
         "requestBody": {
           "content": {
             "application/json": {
@@ -55838,7 +56762,7 @@
           "PosPaymentConsumer"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_98",
+        "operationId": "create_101",
         "requestBody": {
           "content": {
             "application/json": {
@@ -55879,7 +56803,7 @@
           "PosPaymentBackend"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_99",
+        "operationId": "create_102",
         "requestBody": {
           "content": {
             "application/json": {
@@ -56140,7 +57064,7 @@
           "FinanceBookingBackend"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_100",
+        "operationId": "create_103",
         "requestBody": {
           "content": {
             "application/json": {
@@ -56181,7 +57105,7 @@
           "DeliveryMethod"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_101",
+        "operationId": "create_104",
         "requestBody": {
           "content": {
             "application/json": {
@@ -57363,7 +58287,7 @@
           "salutation"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_102",
+        "operationId": "create_105",
         "requestBody": {
           "content": {
             "application/json": {
@@ -57404,7 +58328,7 @@
           "Logs"
         ],
         "summary": "Create a Instance",
-        "operationId": "create_103",
+        "operationId": "create_106",
         "requestBody": {
           "content": {
             "application/json": {
@@ -57443,7 +58367,7 @@
           "Logs"
         ],
         "summary": "deletes log entries, optionally only those before a point in time and/or of the given levels",
-        "operationId": "delete_139",
+        "operationId": "delete_142",
         "parameters": [
           {
             "name": "before",
@@ -57554,7 +58478,7 @@
           "AppScriptingProxy"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_104",
+        "operationId": "create_107",
         "requestBody": {
           "content": {
             "application/json": {
@@ -57663,7 +58587,7 @@
           "AppMessage"
         ],
         "summary": "Create a Instance",
-        "operationId": "create_105",
+        "operationId": "create_108",
         "requestBody": {
           "content": {
             "application/json": {
@@ -57704,7 +58628,7 @@
           "Secret Storage"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_106",
+        "operationId": "create_109",
         "requestBody": {
           "content": {
             "application/json": {
@@ -57834,7 +58758,7 @@
           "Output-Rule"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_107",
+        "operationId": "create_110",
         "requestBody": {
           "content": {
             "application/json": {
@@ -57875,7 +58799,7 @@
           "Output-Consumer"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_108",
+        "operationId": "create_111",
         "requestBody": {
           "content": {
             "application/json": {
@@ -57916,7 +58840,7 @@
           "TextEnumeration"
         ],
         "summary": "Create a Instance",
-        "operationId": "create_109",
+        "operationId": "create_112",
         "requestBody": {
           "content": {
             "application/json": {
@@ -57957,7 +58881,7 @@
           "TextEnumeration-Groups"
         ],
         "summary": "Create a Instance",
-        "operationId": "create_110",
+        "operationId": "create_113",
         "requestBody": {
           "content": {
             "application/json": {
@@ -58034,7 +58958,7 @@
           "EavGroup"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_111",
+        "operationId": "create_114",
         "requestBody": {
           "content": {
             "application/json": {
@@ -58075,7 +58999,7 @@
           "Workflow"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_112",
+        "operationId": "create_115",
         "requestBody": {
           "content": {
             "application/json": {
@@ -58339,7 +59263,7 @@
           "VariantSchema"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_113",
+        "operationId": "create_116",
         "requestBody": {
           "content": {
             "application/json": {
@@ -58380,7 +59304,7 @@
           "VariantAttribute"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_114",
+        "operationId": "create_117",
         "requestBody": {
           "content": {
             "application/json": {
@@ -58668,7 +59592,7 @@
           "Role"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_115",
+        "operationId": "create_118",
         "requestBody": {
           "content": {
             "application/json": {
@@ -58892,7 +59816,7 @@
           "Group"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_116",
+        "operationId": "create_119",
         "requestBody": {
           "content": {
             "application/json": {
@@ -58933,7 +59857,7 @@
           "UnitType"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_117",
+        "operationId": "create_120",
         "requestBody": {
           "content": {
             "application/json": {
@@ -58974,7 +59898,7 @@
           "UnitTypeRatio"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_118",
+        "operationId": "create_121",
         "requestBody": {
           "content": {
             "application/json": {
@@ -59051,7 +59975,7 @@
           "Ui-Einstellungen"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_119",
+        "operationId": "create_122",
         "requestBody": {
           "content": {
             "application/json": {
@@ -59092,7 +60016,7 @@
           "Text"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_120",
+        "operationId": "create_123",
         "requestBody": {
           "content": {
             "application/json": {
@@ -59133,7 +60057,7 @@
           "Task"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_121",
+        "operationId": "create_124",
         "requestBody": {
           "content": {
             "application/json": {
@@ -59261,7 +60185,7 @@
           "Tags"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_122",
+        "operationId": "create_125",
         "requestBody": {
           "content": {
             "application/json": {
@@ -59342,7 +60266,7 @@
           "FreeSequencer"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_123",
+        "operationId": "create_126",
         "requestBody": {
           "content": {
             "application/json": {
@@ -59383,7 +60307,7 @@
           "Skript-Modul"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_124",
+        "operationId": "create_127",
         "requestBody": {
           "content": {
             "application/json": {
@@ -59454,7 +60378,7 @@
           "Skript-Modul-Gruppe"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_125",
+        "operationId": "create_128",
         "requestBody": {
           "content": {
             "application/json": {
@@ -59508,7 +60432,7 @@
           "Output-Module"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_126",
+        "operationId": "create_129",
         "requestBody": {
           "content": {
             "application/json": {
@@ -59748,7 +60672,7 @@
           "location-resource"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_127",
+        "operationId": "create_130",
         "requestBody": {
           "content": {
             "application/json": {
@@ -59789,7 +60713,7 @@
           "LanguageCode"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_128",
+        "operationId": "create_131",
         "requestBody": {
           "content": {
             "application/json": {
@@ -59920,7 +60844,7 @@
           "eingeplante Importe"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_129",
+        "operationId": "create_132",
         "requestBody": {
           "content": {
             "application/json": {
@@ -59961,7 +60885,7 @@
           "ImportRun"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_130",
+        "operationId": "create_133",
         "requestBody": {
           "content": {
             "application/json": {
@@ -60148,7 +61072,7 @@
           "ImportRuleSet"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_131",
+        "operationId": "create_134",
         "requestBody": {
           "content": {
             "application/json": {
@@ -60189,7 +61113,7 @@
           "CustomsMeasure"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_132",
+        "operationId": "create_135",
         "requestBody": {
           "content": {
             "application/json": {
@@ -60230,7 +61154,7 @@
           "CurrencyCode"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_133",
+        "operationId": "create_136",
         "requestBody": {
           "content": {
             "application/json": {
@@ -60271,7 +61195,7 @@
           "CurrencyExchangeRate"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_134",
+        "operationId": "create_137",
         "requestBody": {
           "content": {
             "application/json": {
@@ -60333,7 +61257,7 @@
           "CreateTemplates"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_135",
+        "operationId": "create_138",
         "requestBody": {
           "content": {
             "application/json": {
@@ -60395,7 +61319,7 @@
           "CreateTemplateGroups"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_136",
+        "operationId": "create_139",
         "requestBody": {
           "content": {
             "application/json": {
@@ -60436,7 +61360,7 @@
           "CountryRegion"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_137",
+        "operationId": "create_140",
         "requestBody": {
           "content": {
             "application/json": {
@@ -60477,7 +61401,7 @@
           "CountryCode"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_138",
+        "operationId": "create_141",
         "requestBody": {
           "content": {
             "application/json": {
@@ -60518,7 +61442,7 @@
           "HTTP Whitelist"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_139",
+        "operationId": "create_142",
         "requestBody": {
           "content": {
             "application/json": {
@@ -60964,7 +61888,7 @@
           "CommodityCode"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_140",
+        "operationId": "create_143",
         "requestBody": {
           "content": {
             "application/json": {
@@ -61089,7 +62013,7 @@
           "CategoryTree"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_141",
+        "operationId": "create_144",
         "requestBody": {
           "content": {
             "application/json": {
@@ -61283,7 +62207,7 @@
           "AppSettings"
         ],
         "summary": "create/update settings",
-        "operationId": "update_155",
+        "operationId": "update_158",
         "parameters": [
           {
             "name": "appIdentifier",
@@ -61333,7 +62257,7 @@
           "AppSettings"
         ],
         "summary": "deletes a settings entry",
-        "operationId": "delete_140",
+        "operationId": "delete_143",
         "parameters": [
           {
             "name": "appIdentifier",
@@ -61385,7 +62309,7 @@
           "BankingUser"
         ],
         "summary": "Create new Resource",
-        "operationId": "create_142",
+        "operationId": "create_145",
         "requestBody": {
           "content": {
             "application/json": {
@@ -61543,7 +62467,7 @@
           "Document"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_151",
+        "operationId": "getById_154",
         "parameters": [
           {
             "name": "id",
@@ -61945,7 +62869,7 @@
         "tags": [
           "Picklisten"
         ],
-        "operationId": "getById_152",
+        "operationId": "getById_155",
         "parameters": [
           {
             "name": "id",
@@ -62137,6 +63061,15 @@
             }
           },
           {
+            "name": "presigned",
+            "in": "query",
+            "description": "redirect (303) to a presigned url instead of streaming the file",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
             "name": "If-None-Match",
             "in": "header",
             "required": false,
@@ -62165,6 +63098,16 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "Server is temporarily overloaded, retry after the given delay",
+            "content": {
+              "application/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/core-error-ApiError"
+                }
+              }
+            }
           }
         }
       }
@@ -62190,15 +63133,6 @@
             "name": "storageHandle",
             "in": "query",
             "description": "storageHandle",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "token",
-            "in": "query",
-            "description": "token",
             "required": true,
             "schema": {
               "type": "string"
@@ -63883,7 +64817,7 @@
           "Bestellvorschlag-zu-Bestellungen-Lauf"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_153",
+        "operationId": "getById_156",
         "parameters": [
           {
             "name": "id",
@@ -64099,7 +65033,7 @@
           "OpenItem"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_154",
+        "operationId": "getById_157",
         "parameters": [
           {
             "name": "id",
@@ -64224,7 +65158,7 @@
           "MatchingRules"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_155",
+        "operationId": "getById_158",
         "parameters": [
           {
             "name": "id",
@@ -64287,7 +65221,7 @@
           "ManualEntry"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_156",
+        "operationId": "getById_159",
         "parameters": [
           {
             "name": "id",
@@ -64361,7 +65295,7 @@
           "DunningRun"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_157",
+        "operationId": "getById_160",
         "parameters": [
           {
             "name": "id",
@@ -64402,7 +65336,7 @@
           "DunningRun"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_141",
+        "operationId": "delete_144",
         "parameters": [
           {
             "name": "id",
@@ -64861,6 +65795,48 @@
                   "items": {
                     "$ref": "#/components/schemas/erp-document-DocumentLine"
                   }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/erp/documents/{id}/output-preview": {
+      "get": {
+        "tags": [
+          "Document"
+        ],
+        "summary": "Dry run of the document output: resolves output type, consumer, matching rule and recipients without producing a file or creating an output entry",
+        "operationId": "getOutputPreview",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "document identifier",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "outputType",
+            "in": "query",
+            "description": "requested output type, e.g. MAIL",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/common-output-OutputPreview"
                 }
               }
             }
@@ -65636,7 +66612,7 @@
           "CRM Abrechnungslauf"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_158",
+        "operationId": "getById_161",
         "parameters": [
           {
             "name": "id",
@@ -65820,7 +66796,7 @@
         "tags": [
           "CommissionRun"
         ],
-        "operationId": "getById_159",
+        "operationId": "getById_162",
         "parameters": [
           {
             "name": "id",
@@ -65998,7 +66974,7 @@
           "BankPaymentRun"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_160",
+        "operationId": "getById_163",
         "parameters": [
           {
             "name": "id",
@@ -66891,7 +67867,7 @@
           "account"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_161",
+        "operationId": "getById_164",
         "parameters": [
           {
             "name": "id",
@@ -67786,7 +68762,7 @@
         "tags": [
           "FinanceBooking"
         ],
-        "operationId": "getById_162",
+        "operationId": "getById_165",
         "parameters": [
           {
             "name": "id",
@@ -69087,7 +70063,7 @@
           "Output-Queue"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_163",
+        "operationId": "getById_166",
         "parameters": [
           {
             "name": "id",
@@ -69422,7 +70398,7 @@
         "tags": [
           "WorkflowInstance"
         ],
-        "operationId": "getById_164",
+        "operationId": "getById_167",
         "parameters": [
           {
             "name": "id",
@@ -70907,7 +71883,7 @@
           "Output-Module"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_165",
+        "operationId": "getById_168",
         "parameters": [
           {
             "name": "id",
@@ -72879,7 +73855,7 @@
           "BankingWebform"
         ],
         "summary": "Delete an existing Resource",
-        "operationId": "delete_142",
+        "operationId": "delete_145",
         "parameters": [
           {
             "name": "id",
@@ -73458,7 +74434,7 @@
           },
           "trackingId": {
             "type": "string",
-            "description": "Internal tracking number for this Error",
+            "description": "Internal tracking number for this Error, only present if the call was recorded",
             "readOnly": true
           },
           "timeOfOccurence": {
@@ -73495,8 +74471,7 @@
           "decisions",
           "errors",
           "instance",
-          "timeOfOccurence",
-          "trackingId"
+          "timeOfOccurence"
         ]
       },
       "core-error-ApiError.Errors": {
@@ -79826,6 +80801,15 @@
           "businessTransactionRef": {
             "$ref": "#/components/schemas/core-api-ApiObjectReference"
           },
+          "accountingGroupRef": {
+            "$ref": "#/components/schemas/core-api-ApiObjectReference"
+          },
+          "active": {
+            "type": "boolean",
+            "default": true,
+            "description": "Is this ledger assignment used by the ledger determination? False if its accounting group is deactivated.",
+            "readOnly": true
+          },
           "suppressBookings": {
             "type": "boolean",
             "default": false,
@@ -80215,6 +81199,43 @@
           }
         }
       },
+      "erp-finance-AccountingGroup": {
+        "description": "Accounting group of an account, used as criterion of the ledger assignment.",
+        "properties": {
+          "version": {
+            "type": "string",
+            "description": "Version Identifier for this Object (for PUT)"
+          },
+          "info": {
+            "$ref": "#/components/schemas/core-api-MetaInfo"
+          },
+          "id": {
+            "type": "string",
+            "description": "Unique identifier of the Object"
+          },
+          "label": {
+            "type": "string",
+            "description": "Label.",
+            "maxLength": 255,
+            "minLength": 0
+          },
+          "description": {
+            "type": "string",
+            "description": "Description.",
+            "maxLength": 255,
+            "minLength": 0
+          },
+          "active": {
+            "type": "boolean",
+            "default": true,
+            "description": "Active.",
+            "readOnly": true
+          }
+        },
+        "required": [
+          "label"
+        ]
+      },
       "erp-document-Document": {
         "description": "document to update",
         "properties": {
@@ -80542,6 +81563,12 @@
             "type": "string",
             "format": "date",
             "description": "Agreed deposit date.",
+            "readOnly": true
+          },
+          "prepaymentByDepositInvoice": {
+            "type": "boolean",
+            "default": false,
+            "description": "Prepayment applies because a deposit invoice was created for this order. The payment term of the order remains unchanged.",
             "readOnly": true
           },
           "deliveryTermRef": {
@@ -81486,6 +82513,16 @@
           "taxSchemaRef": {
             "$ref": "#/components/schemas/core-api-ApiObjectReference"
           },
+          "costDistributionSchemaRef": {
+            "$ref": "#/components/schemas/core-api-ApiObjectReference"
+          },
+          "costDistributions": {
+            "type": "array",
+            "description": "Distribution of the amount of this line onto other purchase lines. Lines assigned here receive the costs, otherwise they are distributed onto the lines of this document.",
+            "items": {
+              "$ref": "#/components/schemas/erp-document-DocumentLineCostDistribution"
+            }
+          },
           "taxes": {
             "type": "array",
             "description": "Taxes.",
@@ -82163,6 +83200,79 @@
         },
         "required": [
           "quantity"
+        ]
+      },
+      "erp-document-DocumentLineCostDistribution": {
+        "description": "Share of a cost line that is distributed onto a purchase line.",
+        "properties": {
+          "version": {
+            "type": "string",
+            "description": "Version Identifier for this Object (for PUT)"
+          },
+          "info": {
+            "$ref": "#/components/schemas/core-api-MetaInfo"
+          },
+          "id": {
+            "type": "string",
+            "description": "Unique identifier of the Object"
+          },
+          "targetLineRef": {
+            "$ref": "#/components/schemas/core-api-ApiObjectReference"
+          },
+          "targetDocumentRef": {
+            "$ref": "#/components/schemas/core-api-ApiObjectReference"
+          },
+          "targetArticleNumber": {
+            "type": "string",
+            "description": "Article number of the purchase line the costs are distributed onto.",
+            "readOnly": true
+          },
+          "targetArticleName": {
+            "type": "string",
+            "description": "Article name of the purchase line the costs are distributed onto.",
+            "readOnly": true
+          },
+          "manuallyAssigned": {
+            "type": "boolean",
+            "default": false,
+            "description": "The target line was assigned by the user and not determined on booking.",
+            "readOnly": true
+          },
+          "appliedMethod": {
+            "type": "string",
+            "description": "Distribution method applied on booking.",
+            "enum": [
+              "VALUE",
+              "WEIGHT",
+              "QUANTITY"
+            ],
+            "readOnly": true
+          },
+          "basis": {
+            "type": "number",
+            "description": "Basis of the target line: its value in base currency, its gross weight or its quantity.",
+            "readOnly": true
+          },
+          "amount": {
+            "type": "number",
+            "description": "Distributed amount in base currency.",
+            "readOnly": true
+          },
+          "stockBooked": {
+            "type": "boolean",
+            "default": false,
+            "description": "The share is booked as purchase price correction onto a goods receipt and affects the average purchase price. False if the target line has no goods receipt.",
+            "readOnly": true
+          },
+          "valueDate": {
+            "type": "string",
+            "format": "date",
+            "description": "Value date of the cost booking.",
+            "readOnly": true
+          }
+        },
+        "required": [
+          "targetLineRef"
         ]
       },
       "erp-document-DocumentLinePosDetail": {
@@ -83812,6 +84922,9 @@
           "currencyCode": {
             "type": "string",
             "description": "currency code  IsoAlpha3"
+          },
+          "accountingGroupRef": {
+            "$ref": "#/components/schemas/core-api-ApiObjectReference"
           },
           "hasActiveDuplicates": {
             "type": "boolean",
@@ -86163,6 +87276,7 @@
         },
         "required": [
           "crmPriorityType",
+          "label",
           "sortOrder"
         ]
       },
@@ -86797,6 +87911,49 @@
         "required": [
           "activityType",
           "billingArticleRef"
+        ]
+      },
+      "erp-document-CostDistributionSchema": {
+        "description": "Schema to distribute additional purchase costs onto purchase lines.",
+        "properties": {
+          "version": {
+            "type": "string",
+            "description": "Version Identifier for this Object (for PUT)"
+          },
+          "info": {
+            "$ref": "#/components/schemas/core-api-MetaInfo"
+          },
+          "id": {
+            "type": "string",
+            "description": "Unique identifier of the Object"
+          },
+          "label": {
+            "type": "string",
+            "description": "Label.",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string",
+            "description": "Description."
+          },
+          "method": {
+            "type": "string",
+            "description": "Distribution method, VALUE or WEIGHT. WEIGHT falls back to VALUE if not all lines have a convertible weight, both fall back to QUANTITY if the basis sums up to zero.",
+            "enum": [
+              "VALUE",
+              "WEIGHT",
+              "QUANTITY"
+            ]
+          },
+          "active": {
+            "type": "boolean",
+            "description": "Active.",
+            "readOnly": true
+          }
+        },
+        "required": [
+          "label",
+          "method"
         ]
       },
       "erp-account-ContactType": {
@@ -87830,6 +88987,9 @@
             "description": "gross sales prices"
           },
           "taxSchemaRef": {
+            "$ref": "#/components/schemas/core-api-ApiObjectReference"
+          },
+          "costDistributionSchemaRef": {
             "$ref": "#/components/schemas/core-api-ApiObjectReference"
           },
           "deliveryMethodRef": {
@@ -88984,6 +90144,73 @@
           "accountId",
           "active",
           "articleId"
+        ]
+      },
+      "erp-product-ArticleSubListing": {
+        "description": "Sub-listing of an article listing.",
+        "properties": {
+          "version": {
+            "type": "string",
+            "description": "Version Identifier for this Object (for PUT)"
+          },
+          "info": {
+            "$ref": "#/components/schemas/core-api-MetaInfo"
+          },
+          "id": {
+            "type": "string",
+            "description": "Unique identifier of the Object"
+          },
+          "listingRef": {
+            "$ref": "#/components/schemas/core-api-ApiObjectReference"
+          },
+          "listed": {
+            "type": "boolean",
+            "default": false,
+            "description": "Should the sub-listing be listed?"
+          },
+          "listingState": {
+            "type": "string",
+            "description": "Listing synchronization status.",
+            "enum": [
+              "DISABLED",
+              "NEED_SYNCHRONIZE",
+              "QUEUED_FOR_SYNCHRONIZE",
+              "SYNCHRONIZED",
+              "ERRONEOUS",
+              "NEED_DELETION",
+              "QUEUED_FOR_DELETION"
+            ],
+            "readOnly": true
+          },
+          "listingStateChangeTime": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Last listingState update.",
+            "readOnly": true
+          },
+          "custom": {
+            "type": "object",
+            "readOnly": true
+          },
+          "name": {
+            "type": "string",
+            "description": "Name in the requested language."
+          },
+          "alternativeName": {
+            "type": "string",
+            "description": "Alternative name in the requested language."
+          },
+          "description": {
+            "type": "string",
+            "description": "Description in the requested language."
+          },
+          "descriptionCustom": {
+            "type": "object",
+            "readOnly": true
+          }
+        },
+        "required": [
+          "listingRef"
         ]
       },
       "erp-product-ArticleCustomer": {
@@ -90724,6 +91951,11 @@
                 "MARKETPLACE"
               ]
             }
+          },
+          "subListingsEnabled": {
+            "type": "boolean",
+            "default": false,
+            "description": "are listings in this sales channel allowed to contain sublistings?"
           }
         },
         "required": [
@@ -97573,6 +98805,14 @@
             "type": "string",
             "description": "User input or scan."
           },
+          "chosenInputResultTypeToProcess": {
+            "type": "string",
+            "description": "Input type to process."
+          },
+          "chosenInputResultIdToProcess": {
+            "type": "string",
+            "description": "Input result to process."
+          },
           "stockTransferType": {
             "type": "string",
             "description": "Stock transfer types.",
@@ -97893,6 +99133,14 @@
           "inputData": {
             "type": "string",
             "description": "User input or scan."
+          },
+          "chosenInputResultTypeToProcess": {
+            "type": "string",
+            "description": "Input type to process."
+          },
+          "chosenInputResultIdToProcess": {
+            "type": "string",
+            "description": "Input result to process."
           },
           "processingType": {
             "type": "string",
@@ -98269,6 +99517,14 @@
           "inputData": {
             "type": "string",
             "description": "User input or scan."
+          },
+          "chosenInputResultTypeToProcess": {
+            "type": "string",
+            "description": "Input type to process."
+          },
+          "chosenInputResultIdToProcess": {
+            "type": "string",
+            "description": "Input result to process."
           },
           "processingAction": {
             "type": "string",
@@ -98911,6 +100167,14 @@
             "type": "string",
             "description": "User input or scan."
           },
+          "chosenInputResultTypeToProcess": {
+            "type": "string",
+            "description": "Input type to process."
+          },
+          "chosenInputResultIdToProcess": {
+            "type": "string",
+            "description": "Input result to process."
+          },
           "inventoryId": {
             "type": "string",
             "description": "Current inventory identifier."
@@ -99008,6 +100272,14 @@
           "inputData": {
             "type": "string",
             "description": "User input or scan."
+          },
+          "chosenInputResultTypeToProcess": {
+            "type": "string",
+            "description": "Input type to process."
+          },
+          "chosenInputResultIdToProcess": {
+            "type": "string",
+            "description": "Input result to process."
           },
           "returnReceivingId": {
             "type": "string",
@@ -99250,6 +100522,14 @@
           "inputData": {
             "type": "string",
             "description": "User input or scan."
+          },
+          "chosenInputResultTypeToProcess": {
+            "type": "string",
+            "description": "Input type to process."
+          },
+          "chosenInputResultIdToProcess": {
+            "type": "string",
+            "description": "Input result to process."
           },
           "returnReceivingId": {
             "type": "string",
@@ -99829,7 +101109,8 @@
                 "SUPPLIERS",
                 "TEXTS",
                 "PRICES",
-                "SERIAL_NUMBER"
+                "SERIAL_NUMBER",
+                "BILL_OF_MATERIALS"
               ]
             },
             "uniqueItems": true
@@ -100759,6 +102040,14 @@
             "type": "string",
             "description": "User input or scan."
           },
+          "chosenInputResultTypeToProcess": {
+            "type": "string",
+            "description": "Input type to process."
+          },
+          "chosenInputResultIdToProcess": {
+            "type": "string",
+            "description": "Input result to process."
+          },
           "lastProcessedLineId": {
             "type": "string",
             "description": "Last processed line."
@@ -100783,6 +102072,13 @@
           "message": {
             "$ref": "#/components/schemas/core-api-LocalizeableMessage"
           },
+          "processingState": {
+            "type": "string",
+            "description": "Document input processing state",
+            "enum": [
+              "MULTIPLE_INPUT_RESULTS_FOUND"
+            ]
+          },
           "document": {
             "$ref": "#/components/schemas/erp-document-Document"
           },
@@ -100796,6 +102092,54 @@
           },
           "validationHints": {
             "$ref": "#/components/schemas/erp-document-DocumentValidationHints"
+          },
+          "foundInputResults": {
+            "type": "array",
+            "description": "Multiple found results for given input data / input list.",
+            "items": {
+              "$ref": "#/components/schemas/erp-document-InputResultsToInput"
+            }
+          }
+        }
+      },
+      "erp-document-InputResultsToInput": {
+        "description": "Input results to processed input data.",
+        "properties": {
+          "processedInputData": {
+            "type": "string",
+            "description": "Processed input data."
+          },
+          "foundInputResults": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "description": "Multiple found results for given input data.",
+              "items": {
+                "$ref": "#/components/schemas/core-api-ApiObjectReference"
+              }
+            },
+            "description": "Multiple found results for given input data."
+          },
+          "followUpQuantityChangeInfos": {
+            "type": "array",
+            "description": "Found quantity change follow-ups.",
+            "items": {
+              "$ref": "#/components/schemas/erp-document-QuantityChangeInfoApi"
+            }
+          }
+        }
+      },
+      "erp-document-QuantityChangeInfoApi": {
+        "description": "Quantity change info.",
+        "properties": {
+          "quantity": {
+            "type": "number",
+            "description": "Quantity."
+          },
+          "absolute": {
+            "type": "boolean",
+            "default": false,
+            "description": "Absolute change?"
           }
         }
       },
@@ -104440,10 +105784,10 @@
               "METHOD"
             ]
           },
-          "dataTypeName": {
+          "dataType": {
             "type": "string"
           },
-          "dataType": {
+          "dataTypeName": {
             "type": "string"
           }
         }
@@ -104733,7 +106077,8 @@
               "BUNDLE_MERGE_OR_DISSOLVE",
               "DUMMY_TO_VALID_SERIAL_NUMBER",
               "FABRICATION_ARTICLE",
-              "FABRICATION_COMPONENT"
+              "FABRICATION_COMPONENT",
+              "COST_DISTRIBUTION"
             ]
           }
         }
@@ -104768,7 +106113,8 @@
               "BUNDLE_MERGE_OR_DISSOLVE",
               "DUMMY_TO_VALID_SERIAL_NUMBER",
               "FABRICATION_ARTICLE",
-              "FABRICATION_COMPONENT"
+              "FABRICATION_COMPONENT",
+              "COST_DISTRIBUTION"
             ]
           },
           "articleId": {
@@ -106273,6 +107619,10 @@
             "type": "number",
             "description": "net total price (NET)"
           },
+          "currencyCode": {
+            "type": "string",
+            "description": "Currency of the document (ISO code, Alpha-3)"
+          },
           "documentType": {
             "type": "string",
             "description": "type of this document"
@@ -106333,6 +107683,63 @@
               "$ref": "#/components/schemas/erp-document-DocumentLine"
             },
             "readOnly": true
+          }
+        }
+      },
+      "common-output-OutputPreview": {
+        "description": "Dry run of an output: resolved output type, consumer, matching rule and recipients",
+        "properties": {
+          "suppressed": {
+            "type": "boolean",
+            "default": false,
+            "description": "True if the output module script or output filter suppresses the output"
+          },
+          "outputType": {
+            "$ref": "#/components/schemas/core-api-ApiObjectReference"
+          },
+          "outputConsumer": {
+            "$ref": "#/components/schemas/core-api-ApiObjectReference"
+          },
+          "consumerRule": {
+            "$ref": "#/components/schemas/common-output-OutputRuleReference"
+          },
+          "recipientSources": {
+            "type": "array",
+            "description": "Keys of the extensions that added recipients in order of evaluation, e.g. DOCUMENT_MAIL_RECIPIENT or ACCOUNT_MAIL",
+            "items": {
+              "type": "string",
+              "description": "Keys of the extensions that added recipients in order of evaluation, e.g. DOCUMENT_MAIL_RECIPIENT or ACCOUNT_MAIL"
+            }
+          },
+          "mailRecipients": {
+            "type": "array",
+            "description": "Determined mail recipients (TO/CC/BCC), empty if no recipient was found",
+            "items": {
+              "$ref": "#/components/schemas/common-output-OutputRecipient.MailRecipient"
+            }
+          }
+        }
+      },
+      "common-output-OutputRuleReference": {
+        "description": "Reference to an output rule",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Identifier of the output rule"
+          },
+          "ruleType": {
+            "type": "string",
+            "description": "Type of the output rule: SYSTEM, DOMAIN or USER",
+            "enum": [
+              "SYSTEM",
+              "DOMAIN",
+              "USER"
+            ]
+          },
+          "priority": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Priority of the rule within the prioritized output type chain"
           }
         }
       },
@@ -108755,6 +110162,7 @@
               "SCRIPT_DEPRECATION",
               "MIGRATION_ERROR",
               "ERROR",
+              "BROWSER_ERROR",
               "TRACE"
             ]
           },
@@ -123730,30 +125138,6 @@
         }
       }
     },
-    "document.supplier_delivery_invoice.save_draft": {
-      "post": {
-        "tags": [
-          "webhook:document"
-        ],
-        "summary": "Triggered on document supplier_delivery_invoice save_draft",
-        "operationId": "webhook_document_supplier_delivery_invoice_save_draft",
-        "requestBody": {
-          "description": "Webhook payload",
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/common-system-WebhookEntityPayload"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Webhook received"
-          }
-        }
-      }
-    },
     "document.supplier_delivery_invoice.save_during_edit": {
       "post": {
         "tags": [
@@ -125513,30 +126897,6 @@
         ],
         "summary": "Triggered on document supplier_invoice save_accepted",
         "operationId": "webhook_document_supplier_invoice_save_accepted",
-        "requestBody": {
-          "description": "Webhook payload",
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/common-system-WebhookEntityPayload"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Webhook received"
-          }
-        }
-      }
-    },
-    "document.supplier_invoice.save_draft": {
-      "post": {
-        "tags": [
-          "webhook:document"
-        ],
-        "summary": "Triggered on document supplier_invoice save_draft",
-        "operationId": "webhook_document_supplier_invoice_save_draft",
         "requestBody": {
           "description": "Webhook payload",
           "content": {
