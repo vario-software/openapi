@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "OpenAPI definition",
-    "version": "2026.47.0"
+    "version": "2026.47.1"
   },
   "servers": [
     {
@@ -77604,6 +77604,11 @@
             "default": false,
             "description": "Should the text template content only be resolved when the document is transferred?"
           },
+          "notTransferableIntoFurtherDocuments": {
+            "type": "boolean",
+            "default": false,
+            "description": "The generated DocumentText appears in the document it is inserted or resolved in, but is not transferred into any further successor document."
+          },
           "id": {
             "type": "string",
             "description": "Unique identifier of the Object"
@@ -85161,6 +85166,11 @@
             "default": true,
             "description": "Does this text remain after transfer into a subsequent document"
           },
+          "notTransferableIntoFurtherDocuments": {
+            "type": "boolean",
+            "default": false,
+            "description": "The text stays in the document it was inserted or resolved in, but is not transferred into any further successor document."
+          },
           "deleted": {
             "type": "boolean",
             "default": false,
@@ -87730,6 +87740,15 @@
           "content": {
             "type": "string",
             "description": "text content"
+          },
+          "transferableIntoSubsequentDocuments": {
+            "type": "boolean",
+            "description": "Does this text remain after transfer into a subsequent document? If not set, it does not."
+          },
+          "notTransferableIntoFurtherDocuments": {
+            "type": "boolean",
+            "default": false,
+            "description": "The text stays in the document it was inserted or resolved in, but is not transferred into any further successor document."
           }
         }
       },
