@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "OpenAPI definition",
-    "version": "2026.47.2"
+    "version": "2026.47.3"
   },
   "servers": [
     {
@@ -99321,6 +99321,10 @@
             "type": "boolean",
             "default": false,
             "description": "Whether the import is skipped when the multi-part import is executed."
+          },
+          "haltOnError": {
+            "type": "boolean",
+            "description": "If this import run is erroneous, the multi-part import does not start any further step."
           }
         }
       },
@@ -99404,6 +99408,10 @@
             "type": "boolean",
             "default": false,
             "description": "Whether the import is skipped when the multi-part import is executed."
+          },
+          "haltOnError": {
+            "type": "boolean",
+            "description": "If this import run is erroneous, the multi-part import does not start any further step."
           },
           "id": {
             "type": "string",
@@ -106493,6 +106501,10 @@
             "type": "boolean",
             "default": false,
             "description": "Whether the import is skipped when the multi-part import is executed."
+          },
+          "haltOnError": {
+            "type": "boolean",
+            "description": "If this import run is erroneous, the multi-part import does not start any further step."
           }
         }
       },
@@ -110625,6 +110637,10 @@
             "type": "boolean",
             "default": false,
             "description": "Whether the import is skipped when the multi-part import is executed."
+          },
+          "haltOnError": {
+            "type": "boolean",
+            "description": "If this import run is erroneous, the multi-part import does not start any further step."
           },
           "id": {
             "type": "string",
