@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "OpenAPI definition",
-    "version": "2026.47.3"
+    "version": "2026.47.4"
   },
   "servers": [
     {
@@ -90414,6 +90414,11 @@
             "type": "boolean",
             "default": false,
             "description": "Shipping label printing."
+          },
+          "addToParcelContent": {
+            "type": "boolean",
+            "default": true,
+            "description": "Article will be added to content of created parcels."
           },
           "permissibleForOrderProposal": {
             "type": "boolean",
