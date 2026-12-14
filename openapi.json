@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "OpenAPI definition",
-    "version": "2026.47.4"
+    "version": "2026.48.0"
   },
   "servers": [
     {
@@ -12877,6 +12877,90 @@
         "parameters": [
           {
             "name": "documentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/erp-document-DocumentResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/erp/documents/additional-functions/{documentId}/lines/{lineId}/reopen": {
+      "put": {
+        "tags": [
+          "DocumentAdditionalFunctions"
+        ],
+        "summary": "Reopen an individually closed order line",
+        "description": "Reopens a closed line of a customer or supplier order whose remainder was neither delivered nor invoiced.",
+        "operationId": "reopenOrderLine",
+        "parameters": [
+          {
+            "name": "documentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "lineId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/erp-document-DocumentResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/erp/documents/additional-functions/{documentId}/lines/{lineId}/close": {
+      "put": {
+        "tags": [
+          "DocumentAdditionalFunctions"
+        ],
+        "summary": "Close an individual order line",
+        "description": "Closes the open remainder of a partially transferred line of a partially accepted customer or supplier order.",
+        "operationId": "closeOrderLine",
+        "parameters": [
+          {
+            "name": "documentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "lineId",
             "in": "path",
             "required": true,
             "schema": {
@@ -26882,6 +26966,53 @@
         }
       }
     },
+    "/erp/vouchers/{id}/print": {
+      "put": {
+        "tags": [
+          "Voucher"
+        ],
+        "summary": "Prints a voucher with the report of its voucher type",
+        "operationId": "print",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/common-output-OutputRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "type": "object"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/erp/voucher-types/{id}/deactivate": {
       "put": {
         "tags": [
@@ -38818,6 +38949,112 @@
         }
       }
     },
+    "/cmn/unit-types/{id}/deactivate": {
+      "put": {
+        "tags": [
+          "UnitType"
+        ],
+        "summary": "Deactivate an existing resource",
+        "operationId": "deactivate_68",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "identifier",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/common-masterdata-UnitType"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource was not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/core-error-ApiError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Resource was not valid to process",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/core-error-ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/cmn/unit-types/{id}/activate": {
+      "put": {
+        "tags": [
+          "UnitType"
+        ],
+        "summary": "Activate an existing resource",
+        "operationId": "activate_68",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "identifier",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/common-masterdata-UnitType"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource was not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/core-error-ApiError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Resource was not valid to process",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/core-error-ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/cmn/unit-type-ratio/{id}": {
       "get": {
         "tags": [
@@ -40065,7 +40302,7 @@
           "FreeSequencer"
         ],
         "summary": "Deactivate an existing resource",
-        "operationId": "deactivate_68",
+        "operationId": "deactivate_69",
         "parameters": [
           {
             "name": "id",
@@ -40118,7 +40355,7 @@
           "FreeSequencer"
         ],
         "summary": "Activate an existing resource",
-        "operationId": "activate_68",
+        "operationId": "activate_69",
         "parameters": [
           {
             "name": "id",
@@ -40836,7 +41073,7 @@
           "Output-Module"
         ],
         "summary": "Deactivate an existing resource",
-        "operationId": "deactivate_69",
+        "operationId": "deactivate_70",
         "parameters": [
           {
             "name": "id",
@@ -40889,7 +41126,7 @@
           "Output-Module"
         ],
         "summary": "Activate an existing resource",
-        "operationId": "activate_69",
+        "operationId": "activate_70",
         "parameters": [
           {
             "name": "id",
@@ -41614,7 +41851,7 @@
           "LanguageCode"
         ],
         "summary": "Deactivate an existing resource",
-        "operationId": "deactivate_70",
+        "operationId": "deactivate_71",
         "parameters": [
           {
             "name": "id",
@@ -41667,7 +41904,7 @@
           "LanguageCode"
         ],
         "summary": "Activate an existing resource",
-        "operationId": "activate_70",
+        "operationId": "activate_71",
         "parameters": [
           {
             "name": "id",
@@ -42727,7 +42964,7 @@
           "CustomsMeasure"
         ],
         "summary": "Deactivate an existing resource",
-        "operationId": "deactivate_71",
+        "operationId": "deactivate_72",
         "parameters": [
           {
             "name": "id",
@@ -42780,7 +43017,7 @@
           "CustomsMeasure"
         ],
         "summary": "Activate an existing resource",
-        "operationId": "activate_71",
+        "operationId": "activate_72",
         "parameters": [
           {
             "name": "id",
@@ -42988,7 +43225,7 @@
           "CurrencyCode"
         ],
         "summary": "Deactivate an existing resource",
-        "operationId": "deactivate_72",
+        "operationId": "deactivate_73",
         "parameters": [
           {
             "name": "id",
@@ -43041,7 +43278,7 @@
           "CurrencyCode"
         ],
         "summary": "Activate an existing resource",
-        "operationId": "activate_72",
+        "operationId": "activate_73",
         "parameters": [
           {
             "name": "id",
@@ -43714,7 +43951,7 @@
           "CountryRegion"
         ],
         "summary": "Deactivate an existing resource",
-        "operationId": "deactivate_73",
+        "operationId": "deactivate_74",
         "parameters": [
           {
             "name": "id",
@@ -43767,7 +44004,7 @@
           "CountryRegion"
         ],
         "summary": "Activate an existing resource",
-        "operationId": "activate_73",
+        "operationId": "activate_74",
         "parameters": [
           {
             "name": "id",
@@ -43924,7 +44161,7 @@
           "CountryCode"
         ],
         "summary": "Deactivate an existing resource",
-        "operationId": "deactivate_74",
+        "operationId": "deactivate_75",
         "parameters": [
           {
             "name": "id",
@@ -43977,7 +44214,7 @@
           "CountryCode"
         ],
         "summary": "Activate an existing resource",
-        "operationId": "activate_74",
+        "operationId": "activate_75",
         "parameters": [
           {
             "name": "id",
@@ -44185,7 +44422,7 @@
           "HTTP Whitelist"
         ],
         "summary": "Deactivate an existing resource",
-        "operationId": "deactivate_75",
+        "operationId": "deactivate_76",
         "parameters": [
           {
             "name": "id",
@@ -44238,7 +44475,7 @@
           "HTTP Whitelist"
         ],
         "summary": "Activate an existing resource",
-        "operationId": "activate_75",
+        "operationId": "activate_76",
         "parameters": [
           {
             "name": "id",
@@ -44867,7 +45104,7 @@
           "CommodityCode"
         ],
         "summary": "Deactivate an existing resource",
-        "operationId": "deactivate_76",
+        "operationId": "deactivate_77",
         "parameters": [
           {
             "name": "id",
@@ -44920,7 +45157,7 @@
           "CommodityCode"
         ],
         "summary": "Activate an existing resource",
-        "operationId": "activate_76",
+        "operationId": "activate_77",
         "parameters": [
           {
             "name": "id",
@@ -45128,7 +45365,7 @@
           "Category"
         ],
         "summary": "Deactivate an existing resource",
-        "operationId": "deactivate_77",
+        "operationId": "deactivate_78",
         "parameters": [
           {
             "name": "id",
@@ -45181,7 +45418,7 @@
           "Category"
         ],
         "summary": "Activate an existing resource",
-        "operationId": "activate_77",
+        "operationId": "activate_78",
         "parameters": [
           {
             "name": "id",
@@ -45389,7 +45626,7 @@
           "CategoryTree"
         ],
         "summary": "Deactivate an existing resource",
-        "operationId": "deactivate_78",
+        "operationId": "deactivate_79",
         "parameters": [
           {
             "name": "id",
@@ -45442,7 +45679,7 @@
           "CategoryTree"
         ],
         "summary": "Activate an existing resource",
-        "operationId": "activate_78",
+        "operationId": "activate_79",
         "parameters": [
           {
             "name": "id",
@@ -57028,7 +57265,7 @@
           "Voucher"
         ],
         "summary": "Deactivates a voucher",
-        "operationId": "deactivate_79",
+        "operationId": "deactivate_80",
         "parameters": [
           {
             "name": "id",
@@ -57100,7 +57337,7 @@
           "Voucher"
         ],
         "summary": "Activates a voucher for use",
-        "operationId": "activate_79",
+        "operationId": "activate_80",
         "parameters": [
           {
             "name": "id",
@@ -62535,7 +62772,7 @@
         "tags": [
           "computed-queries"
         ],
-        "operationId": "print",
+        "operationId": "print_1",
         "parameters": [
           {
             "name": "group-key",
@@ -63037,6 +63274,49 @@
               "*/*": {
                 "schema": {
                   "$ref": "#/components/schemas/core-error-ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/cmn/category-tree/{id}/app-ownership": {
+      "post": {
+        "tags": [
+          "CategoryTree"
+        ],
+        "summary": "Assign an existing category tree to the calling app",
+        "description": "Sets appIdentifier to the app of the calling user and sets appManagedOnly. Categories of the tree are not affected. Requests of users without an app are rejected.",
+        "operationId": "assignToCurrentApp",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Category tree identifier.",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "appManagedOnly",
+            "in": "query",
+            "description": "May only be modified by the owning app.",
+            "required": true,
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/common-masterdata-CategoryTree"
                 }
               }
             }
@@ -83014,7 +83294,8 @@
             "enum": [
               "ZUGFERD",
               "XRECHNUNG",
-              "NO_EN_PROFILE"
+              "NO_EN_PROFILE",
+              "NO_EINVOICE"
             ]
           },
           "importType": {
@@ -83202,6 +83483,7 @@
               "FROM_BILLING_ADDRESS",
               "FROM_DEFAULT_ADDRESS",
               "FROM_ACCOUNT_PARAMS",
+              "FROM_BUSINESS_RELATION",
               "USER_DEFINED"
             ],
             "readOnly": true
@@ -86239,7 +86521,8 @@
             "enum": [
               "ZUGFERD",
               "XRECHNUNG",
-              "NO_EN_PROFILE"
+              "NO_EN_PROFILE",
+              "NO_EINVOICE"
             ]
           },
           "taxIdentificationNumber": {
@@ -87850,6 +88133,8 @@
               "COMPLETED_WITH_UNDER_DELIVERY",
               "ORDER_REMAINDER_CLOSED",
               "ORDER_REOPENED",
+              "ORDER_LINE_CLOSED",
+              "ORDER_LINE_REOPENED",
               "REVERT_AFTER_WORKFLOW_FAILURE",
               "ORDER_DELIVERY_APPROVED",
               "ORDER_DELIVERY_UNAPPROVED",
@@ -92114,7 +92399,20 @@
           "duration": {
             "type": "integer",
             "format": "int32",
-            "description": "duration of storage (years)"
+            "deprecated": true,
+            "description": "duration of storage in years, corresponds to the year offset of removalDateCalculation\n\nDeprecated, supported up to and including API version 2027.04 and will be removed afterwards. Use removalDateCalculation instead.",
+            "x-vario-last-supported-version": "2027.04",
+            "x-vario-replacement": "removalDateCalculation"
+          },
+          "removalDateCalculation": {
+            "type": "string",
+            "description": "relative date expression to calculate the removal date based on the entry date, e.g. rd{1.1.+9} for 9 years from January 1st of the entry year. null if no automatic removals should be done.",
+            "example": "rd{1.1.+9}"
+          },
+          "allowManualDeletionBeforeRemovalDate": {
+            "type": "boolean",
+            "default": true,
+            "description": "Can documents of this type be marked for deletion manually before the removal date?"
           },
           "revisionStorageRule": {
             "type": "integer",
@@ -92634,7 +92932,7 @@
           "article": {
             "$ref": "#/components/schemas/core-api-ApiObjectReference"
           },
-          "report": {
+          "reportGroup": {
             "$ref": "#/components/schemas/core-api-ApiObjectReference"
           },
           "validityDays": {
@@ -96525,7 +96823,8 @@
               "LIMITED_DASHBOARD",
               "LIMITED_AGENT",
               "LIMITED_TECHNICIAN",
-              "APP_BUILTIN_USER"
+              "APP_BUILTIN_USER",
+              "LEGACY_DATA"
             ]
           },
           "roles": {
@@ -96880,6 +97179,12 @@
           },
           "uneceUnitOfMeasureRef": {
             "$ref": "#/components/schemas/core-api-ApiObjectReference"
+          },
+          "active": {
+            "type": "boolean",
+            "default": true,
+            "description": "Is this unit active? Can only be changed via the activate and deactivate endpoints.",
+            "readOnly": true
           },
           "id": {
             "type": "string",
@@ -99984,7 +100289,7 @@
           "description": {
             "type": "string",
             "description": "Description.",
-            "maxLength": 255,
+            "maxLength": 2147483647,
             "minLength": 0
           },
           "languageCode": {
@@ -102341,7 +102646,7 @@
             "description": "Relations to be copied",
             "items": {
               "type": "string",
-              "description": "Relations to be copied",
+              "description": "Article data that can be copied along when duplicating an article.",
               "enum": [
                 "CUSTOM",
                 "CUSTOMERS",
@@ -103644,6 +103949,16 @@
               "type": "string",
               "description": "Identifiers of the DocumentLines to add to the document as a source."
             }
+          },
+          "linkingType": {
+            "type": "string",
+            "default": "DONT_LINK_EXISTING_LINES",
+            "description": "How source lines are linked to lines already existing in the target document.",
+            "enum": [
+              "DONT_LINK_EXISTING_LINES",
+              "LINK_EXISTING_LINE_BY_ARTICLE",
+              "LINK_EXISTING_LINE_BY_ARTICLE_AND_QUANTITY"
+            ]
           }
         }
       },
