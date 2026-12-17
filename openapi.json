@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "OpenAPI definition",
-    "version": "2026.48.2"
+    "version": "2026.48.3"
   },
   "servers": [
     {
@@ -101743,14 +101743,6 @@
             "type": "number",
             "description": "Manual quantity change."
           },
-          "processedCountingIds": {
-            "type": "array",
-            "description": "Identifiers of the currently recorded counting list lines of an inventory.",
-            "items": {
-              "type": "string",
-              "description": "Identifiers of the currently recorded counting list lines of an inventory."
-            }
-          },
           "serialNumberId": {
             "type": "string",
             "description": "Identifier of the current serial number or lot."
@@ -101770,16 +101762,16 @@
             "type": "string",
             "description": "Inventory counting area to count."
           },
-          "inventoryCountings": {
-            "type": "array",
-            "description": "Currently recorded counting list lines of an inventory.",
-            "items": {
-              "$ref": "#/components/schemas/erp-wms-InventoryCounting"
-            }
-          },
           "lastProcessedCountingId": {
             "type": "string",
             "description": "Last processed line identifier of the counting list."
+          },
+          "inventoryCountings": {
+            "type": "array",
+            "description": "Last processed line of the counting list. Contains at most one entry.",
+            "items": {
+              "$ref": "#/components/schemas/erp-wms-InventoryCounting"
+            }
           },
           "articleRef": {
             "$ref": "#/components/schemas/core-api-ApiObjectReference"
