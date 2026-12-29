@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "OpenAPI definition",
-    "version": "2026.48.10"
+    "version": "2026.48.11"
   },
   "servers": [
     {
@@ -83523,6 +83523,9 @@
             ],
             "readOnly": true
           },
+          "sellerIdentifiers": {
+            "$ref": "#/components/schemas/erp-document-DocumentAdditionalInfo.SellerIdentifiers"
+          },
           "taxSituationOrigin": {
             "type": "string",
             "description": "Tax situation origin.",
@@ -83595,6 +83598,31 @@
           "content": {
             "type": "string",
             "description": "Translation."
+          }
+        }
+      },
+      "erp-document-DocumentAdditionalInfo.SellerIdentifiers": {
+        "description": "Identifiers of the seller as stated in an imported electronic invoice.",
+        "properties": {
+          "globalLocationNumber": {
+            "type": "string",
+            "description": "Global location number (GLN) of the seller."
+          },
+          "taxIdentificationNumber": {
+            "type": "string",
+            "description": "VAT identification number of the seller."
+          },
+          "taxNumber": {
+            "type": "string",
+            "description": "Tax number of the seller."
+          },
+          "ibans": {
+            "type": "array",
+            "description": "Normalized IBANs of the seller taken from the payment instructions.",
+            "items": {
+              "type": "string",
+              "description": "Normalized IBANs of the seller taken from the payment instructions."
+            }
           }
         }
       },
@@ -83944,7 +83972,8 @@
               "USER_DEFINED",
               "PRODUCT",
               "PREDECESSOR_DOCUMENT",
-              "PICKLIST"
+              "PICKLIST",
+              "E_INVOICE"
             ],
             "readOnly": true
           },
