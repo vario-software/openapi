@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "OpenAPI definition",
-    "version": "2026.48.11"
+    "version": "2026.48.12"
   },
   "servers": [
     {
@@ -88157,6 +88157,7 @@
               "CANCELLED",
               "DISSOLVED",
               "DOCUMENT_STATE_MANUALLY_CHANGED",
+              "DELIVERY_ADDRESS_CORRECTED",
               "DOCUMENT_MANUALLY_TRANSFERRED_FROM_WORKFLOW_STATE",
               "DOCUMENT_MAINTAINED",
               "COMPLETED_WITH_UNDER_DELIVERY",
