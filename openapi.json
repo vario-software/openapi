@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "OpenAPI definition",
-    "version": "2026.48.12"
+    "version": "2026.49.0"
   },
   "servers": [
     {
@@ -93,6 +93,10 @@
     {
       "name": "BankPaymentRun",
       "description": "Payment run."
+    },
+    {
+      "name": "BankPaymentSubmission",
+      "description": "SEPA orders"
     },
     {
       "name": "BankTransactions",
@@ -235,6 +239,10 @@
       "description": "Commission assignment."
     },
     {
+      "name": "CommissionFee",
+      "description": "Commission fee."
+    },
+    {
       "name": "CommissionRun",
       "description": "Commission run."
     },
@@ -333,6 +341,10 @@
     {
       "name": "DunningRun",
       "description": "Dunning run."
+    },
+    {
+      "name": "EInvoiceFieldMapping",
+      "description": "Field mappings between e-invoices and imported documents"
     },
     {
       "name": "EavGroup",
@@ -12386,6 +12398,265 @@
         }
       }
     },
+    "/erp/documents/e-invoice-field-mappings/{documentId}/supplier-mapping": {
+      "get": {
+        "tags": [
+          "EInvoiceFieldMapping"
+        ],
+        "summary": "Read the stored field mapping for the supplier of a document",
+        "description": "Returns the mapping applied when e-invoices from this supplier in the same syntax are imported, also if it is inactive. Returns no content if there is none, also if the document has no supplier or no e-invoice.",
+        "operationId": "getSupplierMapping",
+        "parameters": [
+          {
+            "name": "documentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/erp-document-EInvoiceFieldMapping"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "EInvoiceFieldMapping"
+        ],
+        "summary": "Store field mappings for the supplier of a document",
+        "description": "Future e-invoice imports from this supplier in the same syntax apply the mappings automatically while the mapping is active. An existing mapping is replaced.",
+        "operationId": "saveSupplierMapping",
+        "parameters": [
+          {
+            "name": "documentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/erp-document-EInvoiceImportMappingRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/erp-document-EInvoiceFieldMapping"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "EInvoiceFieldMapping"
+        ],
+        "summary": "Delete the stored field mapping for the supplier of a document",
+        "description": "Deletes the mapping for the supplier and the syntax of the e-invoice, if there is one. Does nothing if the document has no supplier or no e-invoice.",
+        "operationId": "deleteSupplierMapping",
+        "parameters": [
+          {
+            "name": "documentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/erp/documents/e-invoice-field-mappings/export-mapping": {
+      "get": {
+        "tags": [
+          "EInvoiceFieldMapping"
+        ],
+        "summary": "Read the default export field mapping",
+        "description": "Returns the mapping applied when e-invoices are generated for business partners without an export mapping of their own, also if it is inactive. Returns no content if there is none.",
+        "operationId": "getDefaultExportMapping",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/erp-document-EInvoiceFieldMapping"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "EInvoiceFieldMapping"
+        ],
+        "summary": "Store the default export field mapping",
+        "description": "E-invoices generated for business partners without an export mapping of their own apply the mapping while it is active. A mapping writing nodes that only exist in profile EXTENDED is not applied to XRechnung documents. An existing default mapping is replaced. The XML paths are checked against the CII schema.",
+        "operationId": "saveDefaultExportMapping",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/erp-document-EInvoiceExportMappingRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/erp-document-EInvoiceFieldMapping"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "EInvoiceFieldMapping"
+        ],
+        "summary": "Delete the default export field mapping",
+        "operationId": "deleteDefaultExportMapping",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/erp/documents/e-invoice-field-mappings/accounts/{accountId}/export-mapping": {
+      "get": {
+        "tags": [
+          "EInvoiceFieldMapping"
+        ],
+        "summary": "Read the export field mapping of a business partner",
+        "description": "Returns the mapping applied when e-invoices for this business partner are generated, also if it is inactive. Returns no content if there is none.",
+        "operationId": "getExportMapping",
+        "parameters": [
+          {
+            "name": "accountId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/erp-document-EInvoiceFieldMapping"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "EInvoiceFieldMapping"
+        ],
+        "summary": "Store the export field mapping of a business partner",
+        "description": "E-invoices generated for this business partner apply the mapping while it is active. As long as it exists, also inactive, the default export mapping is not applied to this business partner. An existing mapping is replaced. The XML paths are checked against the CII schema.",
+        "operationId": "saveExportMapping",
+        "parameters": [
+          {
+            "name": "accountId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/erp-document-EInvoiceExportMappingRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/erp-document-EInvoiceFieldMapping"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "EInvoiceFieldMapping"
+        ],
+        "summary": "Delete the export field mapping of a business partner",
+        "operationId": "deleteExportMapping",
+        "parameters": [
+          {
+            "name": "accountId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/erp/documents/document/{documentId}/line/{lineId}": {
       "put": {
         "tags": [
@@ -12720,6 +12991,48 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/erp-document-ContractDueDates"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/erp-document-DocumentResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/erp/documents/contract-additional-functions/{contractId}/close-call-off-contract": {
+      "put": {
+        "tags": [
+          "ContractAdditionalFunctions"
+        ],
+        "summary": "Close a call-off contract manually",
+        "operationId": "closeCallOffContract",
+        "parameters": [
+          {
+            "name": "contractId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/erp-document-CallOffContractClosing"
               }
             }
           },
@@ -20478,12 +20791,12 @@
         }
       }
     },
-    "/erp/bank/payments/{paymentId}/records/{recordId}": {
+    "/erp/bank/payments/{paymentId}/records/{positionId}": {
       "put": {
         "tags": [
           "BankPayment"
         ],
-        "operationId": "updateRecord",
+        "operationId": "updatePosition",
         "parameters": [
           {
             "name": "paymentId",
@@ -20496,7 +20809,7 @@
             }
           },
           {
-            "name": "recordId",
+            "name": "positionId",
             "in": "path",
             "description": "Record identifier.",
             "required": true,
@@ -20533,7 +20846,7 @@
         "tags": [
           "BankPayment"
         ],
-        "operationId": "deleteRecord",
+        "operationId": "deletePosition",
         "parameters": [
           {
             "name": "paymentId",
@@ -20546,7 +20859,7 @@
             }
           },
           {
-            "name": "recordId",
+            "name": "positionId",
             "in": "path",
             "description": "Record identifier.",
             "required": true,
@@ -20563,6 +20876,85 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/core-api-OperationMessage"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/erp/bank/payments/{paymentId}/advice": {
+      "get": {
+        "tags": [
+          "BankPayment"
+        ],
+        "description": "Preview of the payment advice. A preview does not assign the advice number.",
+        "operationId": "getAdvicePreview",
+        "parameters": [
+          {
+            "name": "paymentId",
+            "in": "path",
+            "description": "ID of the payment",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "BankPayment"
+        ],
+        "description": "Outputs the payment advice. The first output as PDF assigns the advice number if the payment requests an advice; the payment must then be ready for submission. Exports in other formats assign no number.",
+        "operationId": "printAdvice",
+        "parameters": [
+          {
+            "name": "paymentId",
+            "in": "path",
+            "description": "ID of the payment",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/common-output-OutputRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "type": "object"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "object"
                 }
               }
             }
@@ -49384,6 +49776,37 @@
         }
       }
     },
+    "/erp/finance/openitemsynchronization/{bankAccountId}/book_marked_results": {
+      "post": {
+        "tags": [
+          "OpenItemSynch"
+        ],
+        "operationId": "bookMarkedResults",
+        "parameters": [
+          {
+            "name": "bankAccountId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/erp-finance-OpenItemBookingResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/erp/finance/openitemsynchronization/mark_by_points": {
       "post": {
         "tags": [
@@ -49460,26 +49883,6 @@
           },
           "required": true
         },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "$ref": "#/components/schemas/core-api-OperationMessage"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/erp/finance/openitemsynchronization/book_marked_results": {
-      "post": {
-        "tags": [
-          "OpenItemSynch"
-        ],
-        "operationId": "bookMarkedResults",
         "responses": {
           "200": {
             "description": "OK",
@@ -51322,6 +51725,36 @@
         }
       }
     },
+    "/erp/fabrication/disassembly": {
+      "post": {
+        "tags": [
+          "Fabrication"
+        ],
+        "operationId": "disassemble",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/erp-fabrication-DisassemblyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/erp-fabrication-DisassemblyResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/erp/fabrication/create-picklist-to-restock-components": {
       "post": {
         "tags": [
@@ -51826,6 +52259,104 @@
               "*/*": {
                 "schema": {
                   "$ref": "#/components/schemas/core-api-OperationMessage"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/erp/documents/e-invoice-field-mappings/{documentId}/export-preview": {
+      "post": {
+        "tags": [
+          "EInvoiceFieldMapping"
+        ],
+        "summary": "Preview an export field mapping on a document",
+        "description": "Generates the e-invoice of the document, applies the given mapping instead of the stored one and validates the result. Neither the document nor any stored mapping is changed.",
+        "operationId": "previewExportMapping",
+        "parameters": [
+          {
+            "name": "documentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/erp-document-EInvoiceExportMappingRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/erp-document-EInvoiceExportPreview"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/erp/documents/e-invoice-field-mappings/{documentId}/apply": {
+      "post": {
+        "tags": [
+          "EInvoiceFieldMapping"
+        ],
+        "summary": "Apply field mappings to a document",
+        "description": "Evaluates the field mappings against the e-invoice linked to the document and converts the values to the data type of the target fields. Unless preview is false, the document stays unchanged and only the values found are returned, together with the current values of the target fields. Accepts the leasable lock headers of the document API, so a client holding the lock of the document keeps it while applying.",
+        "operationId": "applyMapping",
+        "parameters": [
+          {
+            "name": "documentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "preview",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": true
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/erp-document-EInvoiceFieldMappingRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/erp-document-EInvoiceFieldMappingResult"
+                  }
                 }
               }
             }
@@ -53739,6 +54270,37 @@
         }
       }
     },
+    "/erp/commission/fee/supplement": {
+      "post": {
+        "tags": [
+          "CommissionFee"
+        ],
+        "summary": "Adds a commission for a sales agent to a line of a saved order or published invoice",
+        "operationId": "addSupplement",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/erp-commission-RequestCommissionFeeSupplement"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/erp-commission-CommissionFee"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/erp/commission/commission-assignment": {
       "post": {
         "tags": [
@@ -54556,53 +55118,6 @@
         }
       }
     },
-    "/erp/bank/payments/{paymentId}/update_status/{status}": {
-      "post": {
-        "tags": [
-          "BankPayment"
-        ],
-        "operationId": "updateStatus_1",
-        "parameters": [
-          {
-            "name": "paymentId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int64"
-            }
-          },
-          {
-            "name": "status",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "enum": [
-                "READY_FOR_SUBMISSION",
-                "PREPARED",
-                "SENT",
-                "CANCELLED",
-                "UNKNOWN",
-                "ERRONEOUS"
-              ]
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/erp-bank-BankPayment"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/erp/bank/payments/{paymentId}/send": {
       "post": {
         "tags": [
@@ -54618,6 +55133,31 @@
             "schema": {
               "type": "integer",
               "format": "int64"
+            }
+          },
+          {
+            "name": "directDebitSequenceType",
+            "in": "query",
+            "description": "Overrides the direct debit sequence type that is otherwise derived from the SEPA mandate, for example to submit a one-off or final direct debit",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "OOFF",
+                "FRST",
+                "RCUR",
+                "FNAL"
+              ]
+            }
+          },
+          {
+            "name": "issueAdvice",
+            "in": "query",
+            "description": "Issues the payment advice through the output rules if the payment requires one and none has been issued for its current state yet",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false
             }
           }
         ],
@@ -54699,12 +55239,14 @@
         }
       }
     },
-    "/erp/bank/payments/{paymentId}/records/{recordId}/revalidate": {
+    "/erp/bank/payments/{paymentId}/records": {
       "post": {
         "tags": [
           "BankPayment"
         ],
-        "operationId": "revalidateRecord",
+        "summary": "Adds open items of the payment's counterpart as further positions",
+        "description": "Open items in the direction of the payment increase it, those of the opposite direction reduce it. Rejected if an open item belongs to another counterpart or currency, is no longer open, blocked or already in a payment, or if the payment amount would no longer be positive",
+        "operationId": "addPositions",
         "parameters": [
           {
             "name": "paymentId",
@@ -54715,18 +55257,18 @@
               "type": "integer",
               "format": "int64"
             }
-          },
-          {
-            "name": "recordId",
-            "in": "path",
-            "description": "Record identifier.",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int64"
-            }
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/erp-bank-BankPaymentPositionAddRequest"
+              }
+            }
+          },
+          "required": true
+        },
         "responses": {
           "200": {
             "description": "OK",
@@ -54734,6 +55276,55 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/erp-bank-BankPayment"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/erp/bank/payments/submissions/{submissionId}/update_status/{status}": {
+      "post": {
+        "tags": [
+          "BankPaymentSubmission"
+        ],
+        "description": "Sets the status of the order manually. ABORTED after an authorization aborted at the bank makes its payments sendable again; SENT lets a banking app report the completed transfer. Other target states are rejected",
+        "operationId": "updateStatus_1",
+        "parameters": [
+          {
+            "name": "submissionId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "status",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "READY_FOR_SUBMISSION",
+                "PREPARED",
+                "SENT",
+                "CANCELLED",
+                "ABORTED",
+                "UNKNOWN",
+                "ERRONEOUS"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/erp-bank-BankPaymentSubmission"
                 }
               }
             }
@@ -54772,13 +55363,13 @@
         }
       }
     },
-    "/erp/bank/payment_runs/{runId}/process": {
+    "/erp/bank/payment_runs/{runId}/send": {
       "post": {
         "tags": [
           "BankPaymentRun"
         ],
-        "description": "Processes the payment run — releases all non-ERRONEOUS collectors for submission.",
-        "operationId": "processBankPaymentRun",
+        "description": "Submits selected or all pending payments of the run. The selection is grouped into SEPA orders by payment type, direct debit sequence type, execution date and batch booking; each order has its own authorization URL. The direct debit sequence type is derived from the SEPA mandate unless the request overrides it. If an order cannot be submitted, no further order is submitted; the result lists the orders submitted so far and the failed one with its errorMessage. If the first order already fails, the error is returned as the response.",
+        "operationId": "sendPayments",
         "parameters": [
           {
             "name": "runId",
@@ -54790,13 +55381,25 @@
             }
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/erp-bank-BankPaymentSendRequest"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "OK",
             "content": {
               "*/*": {
                 "schema": {
-                  "$ref": "#/components/schemas/erp-finance-PaymentCreationResponse"
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/erp-bank-BankPaymentSendResult"
+                  }
                 }
               }
             }
@@ -61605,6 +62208,36 @@
         }
       }
     },
+    "/cmn/scripting/modules/create-signature": {
+      "post": {
+        "tags": [
+          "Script Module"
+        ],
+        "operationId": "createScriptSignature",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/common-scripting-ScriptModule"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/common-scripting-ScriptSignatureResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/cmn/scripting/module-groups": {
       "post": {
         "tags": [
@@ -67606,6 +68239,212 @@
         }
       }
     },
+    "/erp/documents/e-invoice-field-mappings/{documentId}/xml-tree": {
+      "get": {
+        "tags": [
+          "EInvoiceFieldMapping"
+        ],
+        "summary": "Read the e-invoice linked to a document as a tree",
+        "description": "The tree offers the XML paths to choose source fields for a field mapping from.",
+        "operationId": "getXmlTree",
+        "parameters": [
+          {
+            "name": "documentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/erp-document-EInvoiceXmlTreeNode"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/erp/documents/e-invoice-field-mappings/target-fields": {
+      "get": {
+        "tags": [
+          "EInvoiceFieldMapping"
+        ],
+        "summary": "Read the fields a field mapping may write to",
+        "description": "Selected standard fields and the custom fields of documents and document lines. The path of a field is the document path to use in a mapping rule.",
+        "operationId": "getTargetFields",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/erp-document-EInvoiceFieldMappingTargetField"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/erp/documents/e-invoice-field-mappings/export-xml-tree": {
+      "get": {
+        "tags": [
+          "EInvoiceFieldMapping"
+        ],
+        "summary": "Read the nodes an export field mapping may write to",
+        "description": "All elements and attributes the e-invoice schema (profile EXTENDED) provides, as a tree. Every offered path is accepted when an export mapping is stored. Writing a node marked extendedOnly switches the e-invoice to profile EXTENDED automatically. The guideline ID is not offered, the profile follows from the written nodes instead.",
+        "operationId": "getExportXmlTree",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/erp-document-EInvoiceXmlSchemaTreeNode"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/erp/documents/contract-additional-functions/call-off-contract-lines": {
+      "get": {
+        "tags": [
+          "ContractAdditionalFunctions"
+        ],
+        "summary": "Find call-off or supplier order contract lines an order line can be assigned to",
+        "operationId": "findCallOffContractLineCandidates",
+        "parameters": [
+          {
+            "name": "accountId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "articleId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "date",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "orderId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "contractCategory",
+            "in": "query",
+            "description": "Contract category. If missing, derived from the order: supplier order contracts for a supplier order, otherwise call-off contracts.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Document categories.",
+              "enum": [
+                "CUSTOMER_OFFER",
+                "CUSTOMER_ORDER",
+                "CUSTOMER_DELIVERY_DOCUMENT",
+                "CUSTOMER_INVOICE",
+                "CUSTOMER_PROFORMA_INVOICE",
+                "CUSTOMER_DELIVERY_INVOICE",
+                "CUSTOMER_PROGRESS_INVOICE",
+                "CUSTOMER_FINAL_INVOICE",
+                "CUSTOMER_PARTIAL_INVOICE",
+                "CUSTOMER_INVOICE_CANCELLATION",
+                "CUSTOMER_DELIVERY_INVOICE_CANCELLATION",
+                "CUSTOMER_PROGRESS_INVOICE_CANCELLATION",
+                "CUSTOMER_FINAL_INVOICE_CANCELLATION",
+                "CUSTOMER_PARTIAL_INVOICE_CANCELLATION",
+                "CUSTOMER_DEPOSIT_INVOICE",
+                "CUSTOMER_DEPOSIT_INVOICE_CANCELLATION",
+                "CUSTOMER_CREDIT_NOTE_WITH_STOCK",
+                "CUSTOMER_CREDIT_NOTE_WITHOUT_STOCK",
+                "CUSTOMER_CREDIT_NOTE_WITHOUT_STOCK_CANCELLATION",
+                "CUSTOMER_CREDIT_NOTE_WITH_STOCK_CANCELLATION",
+                "CUSTOMER_RETURN_ANNOUNCEMENT",
+                "CUSTOMER_GOODS_RETURN",
+                "SUPPLIER_PRICE_REQUEST",
+                "SUPPLIER_ORDER",
+                "SUPPLIER_DELIVERY_DOCUMENT",
+                "SUPPLIER_INVOICE",
+                "SUPPLIER_DELIVERY_INVOICE",
+                "SUPPLIER_CREDIT_NOTE_WITH_STOCK",
+                "SUPPLIER_CREDIT_NOTE_WITHOUT_STOCK",
+                "SUPPLIER_DEPOSIT_INVOICE",
+                "SUPPLIER_PROGRESS_INVOICE",
+                "SUPPLIER_PARTIAL_INVOICE",
+                "SUPPLIER_FINAL_INVOICE",
+                "COMMISSION_SETTLEMENT",
+                "COMMISSION_SETTLEMENT_CANCELLATION",
+                "COMMISSION_STATEMENT",
+                "SUPPLIER_COMMISSION_CREDIT_NOTE",
+                "SUPPLIER_COMMISSION_CREDIT_NOTE_CANCELLATION",
+                "CUSTOMER_SUBSCRIPTION_CONTRACT",
+                "CUSTOMER_CALL_OFF_CONTRACT",
+                "SUPPLIER_ORDER_CONTRACT",
+                "POS_CASH_JOURNAL_OPENING",
+                "POS_CASH_RECEIPT",
+                "POS_RETURN_CASH_RECEIPT",
+                "POS_CASH_JOURNAL_DEPOSIT",
+                "POS_CASH_JOURNAL_EXPENSE",
+                "POS_CASH_JOURNAL_DEPOSIT_CANCELLATION",
+                "POS_CASH_JOURNAL_EXPENSE_CANCELLATION",
+                "POS_CASH_JOURNAL_WITHDRAWAL_CANCELLATION",
+                "POS_CASH_JOURNAL_WITHDRAWAL",
+                "POS_CASH_JOURNAL_CLOSING",
+                "FABRICATION_ORDER"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/erp-document-CallOffContractLineCandidate"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/erp/documents/additional-functions/{documentId}/price-request-responses": {
       "get": {
         "tags": [
@@ -68334,13 +69173,125 @@
         }
       }
     },
+    "/erp/bank/payments/submissions/{submissionId}/checkStatus": {
+      "get": {
+        "tags": [
+          "BankPaymentSubmission"
+        ],
+        "description": "Checks the status of the order at the bank and updates the open items accordingly",
+        "operationId": "checkStatus_1",
+        "parameters": [
+          {
+            "name": "submissionId",
+            "in": "path",
+            "description": "ID of the SEPA order",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/erp-bank-BankPaymentSubmission"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/erp/bank/payments/submissions/{submissionId}/actions": {
+      "get": {
+        "tags": [
+          "BankPaymentSubmission"
+        ],
+        "description": "Pending user actions for the order, such as an authorization that is not completed yet",
+        "operationId": "getActions",
+        "parameters": [
+          {
+            "name": "submissionId",
+            "in": "path",
+            "description": "ID of the SEPA order",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/erp-bank-BankPaymentAction"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/erp/bank/payments/submissions/{id}": {
+      "get": {
+        "tags": [
+          "BankPaymentSubmission"
+        ],
+        "summary": "Find an existing Resource by identifier",
+        "operationId": "getById_166",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "an identifier",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/erp-bank-BankPaymentSubmission"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource with given ID was not found",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/core-error-ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/erp/bank/payment_runs/{id}": {
       "get": {
         "tags": [
           "BankPaymentRun"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_166",
+        "operationId": "getById_167",
         "parameters": [
           {
             "name": "id",
@@ -69233,7 +70184,7 @@
           "account"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_167",
+        "operationId": "getById_168",
         "parameters": [
           {
             "name": "id",
@@ -70128,7 +71079,7 @@
         "tags": [
           "FinanceBooking"
         ],
-        "operationId": "getById_168",
+        "operationId": "getById_169",
         "parameters": [
           {
             "name": "id",
@@ -71429,7 +72380,7 @@
           "Output-Queue"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_169",
+        "operationId": "getById_170",
         "parameters": [
           {
             "name": "id",
@@ -71764,7 +72715,7 @@
         "tags": [
           "WorkflowInstance"
         ],
-        "operationId": "getById_170",
+        "operationId": "getById_171",
         "parameters": [
           {
             "name": "id",
@@ -73249,7 +74200,7 @@
           "Output-Module"
         ],
         "summary": "Find an existing Resource by identifier",
-        "operationId": "getById_171",
+        "operationId": "getById_172",
         "parameters": [
           {
             "name": "id",
@@ -74891,6 +75842,49 @@
         }
       }
     },
+    "/rma/returns/receiving/{id}": {
+      "delete": {
+        "tags": [
+          "Return Handling"
+        ],
+        "summary": "Delete a concluded return receiving that is no longer linked to a goods return",
+        "operationId": "deleteReceiving",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Unique identifier of the return receiving.",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/core-api-OperationMessage"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Return receiving is still in receiving or still linked to a goods return",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/core-error-ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/erp/finance/dunning_run/{id}/dunnings": {
       "delete": {
         "tags": [
@@ -74918,6 +75912,32 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "/erp/commission/fee/supplement/{id}": {
+      "delete": {
+        "tags": [
+          "CommissionFee"
+        ],
+        "summary": "Reverts a commission supplement: deletes it if not yet settled, otherwise books a reversal",
+        "operationId": "revertSupplement",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "id of the commission supplement",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
           }
         }
       }
@@ -75367,9 +76387,12 @@
               "SUPPLIER_FINAL_INVOICE",
               "COMMISSION_SETTLEMENT",
               "COMMISSION_SETTLEMENT_CANCELLATION",
+              "COMMISSION_STATEMENT",
               "SUPPLIER_COMMISSION_CREDIT_NOTE",
               "SUPPLIER_COMMISSION_CREDIT_NOTE_CANCELLATION",
               "CUSTOMER_SUBSCRIPTION_CONTRACT",
+              "CUSTOMER_CALL_OFF_CONTRACT",
+              "SUPPLIER_ORDER_CONTRACT",
               "POS_CASH_JOURNAL_OPENING",
               "POS_CASH_RECEIPT",
               "POS_RETURN_CASH_RECEIPT",
@@ -76273,6 +77296,7 @@
             "enum": [
               "FAST_ORDER_PICKING",
               "SINGLE_ORDER_PICKING",
+              "WMS_LITE_SINGLE_ORDER_PICKING",
               "COLLECTIVE_ORDER_PICKING",
               "ROLLING_ORDER_PICKING",
               "CONSOLIDATION",
@@ -76558,6 +77582,11 @@
             "type": "boolean",
             "default": true,
             "description": "Block exceeding the maximum parcel weight?"
+          },
+          "confirmProcessingErrorsManually": {
+            "type": "boolean",
+            "default": false,
+            "description": "Must processing errors first be confirmed manually by the user?"
           },
           "deviatingQuantity": {
             "type": "string",
@@ -77484,6 +78513,11 @@
           "trackingNumber": {
             "type": "string",
             "description": "tracking number of the parcel"
+          },
+          "shippingCosts": {
+            "type": "number",
+            "description": "Shipping costs of this parcel in document currency. Only set if the shipping costs of the document were calculated per parcel from the parcels of the shipment.",
+            "readOnly": true
           },
           "lines": {
             "type": "array",
@@ -79024,6 +80058,10 @@
             "type": "boolean",
             "description": "Default purchase storage."
           },
+          "defaultReturnOrderStorage": {
+            "type": "boolean",
+            "description": "Default return storage."
+          },
           "modifiedByUser": {
             "type": "boolean",
             "description": "Edited by a user.",
@@ -80504,10 +81542,15 @@
             "default": false,
             "description": "Set the execution date manually."
           },
-          "offsetCreditNotesBeforeDirectDebit": {
-            "type": "boolean",
-            "default": false,
-            "description": "Offset open credit notes against the invoices before creating the direct debit (only allowed for template type DIRECT_DEBIT)."
+          "adviceMode": {
+            "type": "string",
+            "default": "NONE",
+            "description": "Whether a payment advice is created for each payment of the run. Without an advice the purpose is filled with the references and overflows into further payments",
+            "enum": [
+              "NONE",
+              "ALWAYS",
+              "ON_PURPOSE_OVERFLOW"
+            ]
           },
           "paymentTemplateType": {
             "type": "string",
@@ -80540,6 +81583,7 @@
           }
         },
         "required": [
+          "adviceMode",
           "label",
           "paymentTemplateType"
         ]
@@ -82830,11 +83874,21 @@
             "default": true,
             "description": "Taxable or tax free."
           },
+          "taxableInDestinationCountry": {
+            "type": "boolean",
+            "default": false,
+            "description": "For a non-EU place of performance the document is taxed with the tax of that country instead of as a tax-free export, because the own company is registered for VAT there."
+          },
           "taxIdentificationNumber": {
             "type": "string",
             "description": "VAT identification number.",
             "maxLength": 255,
             "minLength": 0
+          },
+          "sellerTaxIdentificationNumber": {
+            "type": "string",
+            "description": "Deviating VAT identification number of the own company under which the document is invoiced; empty if the one of the company address applies.",
+            "readOnly": true
           },
           "taxIdVerificationState": {
             "type": "string",
@@ -82915,9 +83969,12 @@
               "SUPPLIER_FINAL_INVOICE",
               "COMMISSION_SETTLEMENT",
               "COMMISSION_SETTLEMENT_CANCELLATION",
+              "COMMISSION_STATEMENT",
               "SUPPLIER_COMMISSION_CREDIT_NOTE",
               "SUPPLIER_COMMISSION_CREDIT_NOTE_CANCELLATION",
               "CUSTOMER_SUBSCRIPTION_CONTRACT",
+              "CUSTOMER_CALL_OFF_CONTRACT",
+              "SUPPLIER_ORDER_CONTRACT",
               "POS_CASH_JOURNAL_OPENING",
               "POS_CASH_RECEIPT",
               "POS_RETURN_CASH_RECEIPT",
@@ -83333,6 +84390,22 @@
             ],
             "readOnly": true
           },
+          "callOffContractState": {
+            "type": "string",
+            "description": "State of the call-off contract, calculated from closing, contract end and called-off quantities (call-off contract only).",
+            "enum": [
+              "OPEN",
+              "FULFILLED",
+              "EXPIRED",
+              "CLOSED"
+            ],
+            "readOnly": true
+          },
+          "callOffFulfillment": {
+            "type": "number",
+            "description": "Fulfillment of the call-off contract in percent. Per line at most the contract quantity counts (call-off contract only).",
+            "readOnly": true
+          },
           "processedByWorkflow": {
             "type": "boolean",
             "description": "Is this processed by the workflow?",
@@ -83539,6 +84612,14 @@
               "FROM_DEFAULT_ADDRESS",
               "FROM_OWN_ADDRESS",
               "FROM_TAX_ID"
+            ]
+          },
+          "taxableOrigin": {
+            "type": "string",
+            "description": "Origin of the taxable settings of the document.",
+            "enum": [
+              "FROM_ACCOUNT",
+              "USER_DEFINED"
             ]
           },
           "translations": {
@@ -83763,8 +84844,7 @@
           },
           "dueDateCalculation": {
             "type": "string",
-            "description": "Cron expression for calculating the due date.",
-            "minLength": 1
+            "description": "Cron expression for calculating the due date. Required for subscription contracts."
           },
           "dueDate": {
             "type": "string",
@@ -83816,6 +84896,37 @@
             "description": "Due date for which the last task was created. A task is created again as soon as the due date differs from it.",
             "readOnly": true
           },
+          "excessCallOffRule": {
+            "type": "string",
+            "description": "Rule for call-offs beyond the contract quantity. On the header the default for all lines, on a line a deviating rule (call-off contract).",
+            "enum": [
+              "NOT_ALLOWED",
+              "WITH_WARNING",
+              "WITHOUT_CHECK"
+            ]
+          },
+          "excessCallOffTolerance": {
+            "type": "number",
+            "description": "Permitted excess call-off in percent of the contract quantity. On the header the default for all lines, on a line a deviating value (call-off contract)."
+          },
+          "shortfallTolerance": {
+            "type": "number",
+            "description": "Permitted shortfall in percent of the contract quantity. On the header the default for all lines, on a line a deviating value (call-off contract)."
+          },
+          "closedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Time at which the contract was closed manually (header only, call-off contract).",
+            "readOnly": true
+          },
+          "closedByUserRef": {
+            "$ref": "#/components/schemas/core-api-ApiObjectReference"
+          },
+          "closingReason": {
+            "type": "string",
+            "description": "Reason for closing the contract before the contract quantity was reached (header only, call-off contract).",
+            "readOnly": true
+          },
           "id": {
             "type": "string",
             "description": "Unique identifier of the Object"
@@ -83827,10 +84938,7 @@
             "type": "string",
             "description": "Version Identifier for this Object (for PUT)"
           }
-        },
-        "required": [
-          "dueDateCalculation"
-        ]
+        }
       },
       "erp-document-DocumentFinanceBooking": {
         "description": "Finance booking.",
@@ -83973,6 +85081,7 @@
               "PRODUCT",
               "PREDECESSOR_DOCUMENT",
               "PICKLIST",
+              "PACKING_STATION",
               "E_INVOICE"
             ],
             "readOnly": true
@@ -84158,6 +85267,13 @@
             "minLength": 0,
             "readOnly": true
           },
+          "externalLineNumber": {
+            "type": "string",
+            "description": "Line number in the business partner's document, e.g. the invoice line identifier (BT-126) of an imported e-invoice.",
+            "maxLength": 255,
+            "minLength": 0,
+            "readOnly": true
+          },
           "externalArticleName": {
             "type": "string",
             "description": "External article name.",
@@ -84321,6 +85437,21 @@
             "description": "Preset value for the price calculation.",
             "readOnly": true
           },
+          "calledOffQuantity": {
+            "type": "number",
+            "description": "Quantity called off so far by orders (call-off contract only).",
+            "readOnly": true
+          },
+          "openCallOffQuantity": {
+            "type": "number",
+            "description": "Quantity not yet called off, 0 on excess call-off (call-off contract only).",
+            "readOnly": true
+          },
+          "callOffFulfillment": {
+            "type": "number",
+            "description": "Called-off quantity in percent of the contract quantity, above 100 on excess call-off (call-off contract only).",
+            "readOnly": true
+          },
           "calculationData": {
             "type": "string",
             "description": "Calculation structure."
@@ -84444,6 +85575,21 @@
           },
           "onGoodsArrivalConvertIntoBundleArticleRef": {
             "$ref": "#/components/schemas/core-api-ApiObjectReference"
+          },
+          "fabricationArticle": {
+            "type": "boolean",
+            "default": false,
+            "description": "Whether the article of this line is a fabrication article.",
+            "readOnly": true
+          },
+          "disassemblyOnGoodsArrival": {
+            "type": "boolean",
+            "description": "Whether the fabrication article is disassembled into its components on goods arrival."
+          },
+          "disassemblyQuantity": {
+            "type": "number",
+            "description": "Quantity of the fabrication article that is disassembled into its components on goods arrival. Empty means the whole line quantity.",
+            "minimum": 0
           },
           "insertTerm": {
             "type": "string",
@@ -84580,6 +85726,14 @@
           "value": {
             "type": "number",
             "description": "Commission percentage or value."
+          },
+          "commissionBasis": {
+            "type": "string",
+            "description": "Basis of a percentage commission: net line value after or before the document discount",
+            "enum": [
+              "NET_AFTER_DOCUMENT_DISCOUNT",
+              "NET_BEFORE_DOCUMENT_DISCOUNT"
+            ]
           },
           "origin": {
             "type": "string",
@@ -84935,9 +86089,12 @@
               "SUPPLIER_FINAL_INVOICE",
               "COMMISSION_SETTLEMENT",
               "COMMISSION_SETTLEMENT_CANCELLATION",
+              "COMMISSION_STATEMENT",
               "SUPPLIER_COMMISSION_CREDIT_NOTE",
               "SUPPLIER_COMMISSION_CREDIT_NOTE_CANCELLATION",
               "CUSTOMER_SUBSCRIPTION_CONTRACT",
+              "CUSTOMER_CALL_OFF_CONTRACT",
+              "SUPPLIER_ORDER_CONTRACT",
               "POS_CASH_JOURNAL_OPENING",
               "POS_CASH_RECEIPT",
               "POS_RETURN_CASH_RECEIPT",
@@ -86256,17 +87413,21 @@
           },
           "addresses": {
             "type": "array",
-            "description": "All addresses except the default address.",
+            "deprecated": true,
+            "description": "All addresses except the default address. Use the endpoints under /erp/accounts/{id}/addresses to read and maintain the addresses of an account.\n\nDeprecated, supported up to and including API version 2027.02 and will be removed afterwards.",
             "items": {
               "$ref": "#/components/schemas/erp-account-AccountAddress"
-            }
+            },
+            "x-vario-last-supported-version": "2027.02"
           },
           "persons": {
             "type": "array",
-            "description": "Contact person.",
+            "deprecated": true,
+            "description": "Contact persons. Use the endpoints under /erp/accounts/{id}/persons to read and maintain the contact persons of an account.\n\nDeprecated, supported up to and including API version 2027.02 and will be removed afterwards.",
             "items": {
               "$ref": "#/components/schemas/erp-account-AccountPerson"
-            }
+            },
+            "x-vario-last-supported-version": "2027.02"
           },
           "customer": {
             "$ref": "#/components/schemas/erp-account-Customer"
@@ -86424,6 +87585,15 @@
               "VERTICAL"
             ]
           },
+          "paymentAdviceMode": {
+            "type": "string",
+            "description": "Payment advice handling that overrides the payment template. Without a value the setting of the payment template applies",
+            "enum": [
+              "NONE",
+              "ALWAYS",
+              "ON_PURPOSE_OVERFLOW"
+            ]
+          },
           "currencyCode": {
             "type": "string",
             "description": "currency code  IsoAlpha3"
@@ -86463,7 +87633,7 @@
         ]
       },
       "erp-account-AccountAddress": {
-        "description": "All addresses except the default address.",
+        "description": "All addresses except the default address. Use the endpoints under /erp/accounts/{id}/addresses to read and maintain the addresses of an account.",
         "properties": {
           "salutationRef": {
             "$ref": "#/components/schemas/core-api-ApiObjectReference"
@@ -86761,7 +87931,7 @@
         ]
       },
       "erp-account-AccountPerson": {
-        "description": "Contact person.",
+        "description": "Contact persons. Use the endpoints under /erp/accounts/{id}/persons to read and maintain the contact persons of an account.",
         "properties": {
           "label": {
             "type": "string",
@@ -87015,6 +88185,11 @@
             "default": true,
             "description": "Taxable or tax free."
           },
+          "taxableInDestinationCountry": {
+            "type": "boolean",
+            "default": false,
+            "description": "Deliveries to a non-EU country are taxed with the tax of the destination country instead of as a tax-free export, because the own company is registered for VAT there."
+          },
           "deliveryBlocked": {
             "type": "boolean",
             "default": false,
@@ -87151,6 +88326,19 @@
               "INVOICE",
               "ORDER",
               "PAYMENT"
+            ]
+          },
+          "considerValueDate": {
+            "type": "boolean",
+            "default": false,
+            "description": "Only for commission type invoice: the commission of an invoice is settled in the month of its value date, without value date in the month of its document date"
+          },
+          "settlementVariant": {
+            "type": "string",
+            "description": "Document created by the commission run: settlement with open item or statement without open item, the sales agent then issues the invoice",
+            "enum": [
+              "SETTLEMENT",
+              "STATEMENT"
             ]
           },
           "paymentTermRef": {
@@ -87437,9 +88625,12 @@
               "SUPPLIER_FINAL_INVOICE",
               "COMMISSION_SETTLEMENT",
               "COMMISSION_SETTLEMENT_CANCELLATION",
+              "COMMISSION_STATEMENT",
               "SUPPLIER_COMMISSION_CREDIT_NOTE",
               "SUPPLIER_COMMISSION_CREDIT_NOTE_CANCELLATION",
               "CUSTOMER_SUBSCRIPTION_CONTRACT",
+              "CUSTOMER_CALL_OFF_CONTRACT",
+              "SUPPLIER_ORDER_CONTRACT",
               "POS_CASH_JOURNAL_OPENING",
               "POS_CASH_RECEIPT",
               "POS_RETURN_CASH_RECEIPT",
@@ -87761,6 +88952,14 @@
             "type": "string",
             "description": "Bundle article the received goods of this line are converted into (optional)."
           },
+          "disassemblyOnGoodsArrival": {
+            "type": "boolean",
+            "description": "Whether the fabrication article is disassembled into its components on goods arrival (optional, overrides the value of the source line)."
+          },
+          "disassemblyQuantity": {
+            "type": "number",
+            "description": "Quantity of the fabrication article that is disassembled into its components on goods arrival (optional, overrides the value of the source line; empty means the whole line quantity)."
+          },
           "externalId": {
             "type": "string",
             "description": "Reference to the corresponding line in an external system."
@@ -87962,6 +89161,14 @@
             "type": "number",
             "description": "Commission percentage or value."
           },
+          "commissionBasis": {
+            "type": "string",
+            "description": "Basis of a percentage commission: net line value after or before the document discount",
+            "enum": [
+              "NET_AFTER_DOCUMENT_DISCOUNT",
+              "NET_BEFORE_DOCUMENT_DISCOUNT"
+            ]
+          },
           "origin": {
             "type": "string",
             "description": "Origin.",
@@ -88153,6 +89360,7 @@
               "RESET_FROM_PICKING",
               "COPIED",
               "ELECTRONIC_INVOICE_VALIDATED",
+              "ELECTRONIC_INVOICE_EXPORT_MAPPING",
               "FINANCE_BOOKING",
               "CANCELLED",
               "DISSOLVED",
@@ -88171,6 +89379,7 @@
               "DOCUMENT_PRINTED",
               "MANUAL_DUE_DATE_CHANGE",
               "MANUAL_NEXT_DUE_DATE_CHANGE",
+              "CALL_OFF_CONTRACT_CLOSED",
               "DROP_SHIPPING_DELIVERY_APPROVED_FOR_INVOICE_DUE_TO_SUPPLIER_DELIVERY",
               "DROP_SHIPPING_DELIVERY_UNAPPROVED_FOR_INVOICE_DUE_TO_DELETION_SUPPLIER_DELIVERY",
               "FABRICATION_PLANNED",
@@ -88305,6 +89514,11 @@
             "description": "Tracking number.",
             "readOnly": true
           },
+          "shippingCosts": {
+            "type": "number",
+            "description": "Shipping costs of this parcel in document currency. Only set if the shipping costs of the document were calculated per parcel from the parcels of the shipment.",
+            "readOnly": true
+          },
           "lines": {
             "type": "array",
             "description": "Parcel content.",
@@ -88362,6 +89576,129 @@
           }
         }
       },
+      "erp-document-EInvoiceFieldMappingRule": {
+        "description": "Mapping of one e-invoice value to one document field.",
+        "properties": {
+          "scope": {
+            "type": "string",
+            "description": "Level of an e-invoice field mapping: DOCUMENT uses an absolute XML path and a document field, LINE uses an XML path relative to the invoice line and a field of the matching document line.",
+            "enum": [
+              "DOCUMENT",
+              "LINE"
+            ]
+          },
+          "xmlPath": {
+            "type": "string",
+            "description": "XPath in the e-invoice using the prefixes rsm, ram, udt, qdt (CII) or inv, cn, cac, cbc, ext (UBL). Relative to the invoice line on level LINE. Export mappings only allow CII element names with an optional index from 1 per segment, e.g. ram:IncludedNote[2], and an optional final attribute segment such as @currencyID.",
+            "maxLength": 1000,
+            "minLength": 0
+          },
+          "documentPath": {
+            "type": "string",
+            "description": "Path of the target field in the document or document line as in the REST API, segments separated by dots, e.g. custom.group.field. Export mappings use a fixed value or a text with placeholders instead, e.g. [(${document$.number})]; an empty value or an empty result removes the XML node.",
+            "maxLength": 1000,
+            "minLength": 0
+          },
+          "id": {
+            "type": "string",
+            "description": "Unique identifier of the Object"
+          },
+          "info": {
+            "$ref": "#/components/schemas/core-api-MetaInfo"
+          },
+          "version": {
+            "type": "string",
+            "description": "Version Identifier for this Object (for PUT)"
+          }
+        },
+        "required": [
+          "documentPath",
+          "scope",
+          "xmlPath"
+        ]
+      },
+      "erp-document-EInvoiceImportMappingRequest": {
+        "description": "Import field mapping to store for the supplier of a document.",
+        "properties": {
+          "active": {
+            "type": "boolean",
+            "default": true,
+            "description": "Whether the mapping is applied when e-invoices from this supplier are imported."
+          },
+          "rules": {
+            "type": "array",
+            "description": "Field mappings in their order.",
+            "items": {
+              "$ref": "#/components/schemas/erp-document-EInvoiceFieldMappingRule"
+            }
+          }
+        },
+        "required": [
+          "rules"
+        ]
+      },
+      "erp-document-EInvoiceFieldMapping": {
+        "description": "Stored field mapping for the e-invoices of a business partner.",
+        "properties": {
+          "accountId": {
+            "type": "string",
+            "description": "ID of the business partner; empty for the default export mapping.",
+            "readOnly": true
+          },
+          "syntax": {
+            "type": "string",
+            "description": "XML syntax of an e-invoice.",
+            "enum": [
+              "CII",
+              "UBL"
+            ],
+            "readOnly": true
+          },
+          "active": {
+            "type": "boolean",
+            "description": "Whether the mapping is applied automatically on import or when the e-invoice is generated.",
+            "readOnly": true
+          },
+          "rules": {
+            "type": "array",
+            "description": "Field mappings in their order.",
+            "items": {
+              "$ref": "#/components/schemas/erp-document-EInvoiceFieldMappingRule"
+            }
+          },
+          "id": {
+            "type": "string",
+            "description": "Unique identifier of the Object"
+          },
+          "info": {
+            "$ref": "#/components/schemas/core-api-MetaInfo"
+          },
+          "version": {
+            "type": "string",
+            "description": "Version Identifier for this Object (for PUT)"
+          }
+        }
+      },
+      "erp-document-EInvoiceExportMappingRequest": {
+        "description": "Export field mapping to store for a business partner or to preview on a document.",
+        "properties": {
+          "active": {
+            "type": "boolean",
+            "default": true,
+            "description": "Whether the mapping is applied when the e-invoice is generated. Ignored by the preview."
+          },
+          "rules": {
+            "type": "array",
+            "description": "Field mappings in their order. The document path holds a fixed value or a text with placeholders, the XML path the CII node to write it to. If a rule writes a node that only exists in profile EXTENDED, the e-invoice is switched to EXTENDED automatically; this is not allowed for documents with the e-invoice profile XRECHNUNG.",
+            "items": {
+              "$ref": "#/components/schemas/erp-document-EInvoiceFieldMappingRule"
+            }
+          }
+        },
+        "required": [
+          "rules"
+        ]
+      },
       "erp-document-DocumentPartialUpdateRequest": {
         "properties": {
           "documentLine": {
@@ -88396,6 +89733,17 @@
         "required": [
           "dueDate"
         ]
+      },
+      "erp-document-CallOffContractClosing": {
+        "description": "Manual closing of a call-off contract.",
+        "properties": {
+          "reason": {
+            "type": "string",
+            "description": "Reason for closing. Required if the permitted shortfall has not been reached.",
+            "maxLength": 1000,
+            "minLength": 0
+          }
+        }
       },
       "erp-document-DocumentTypeChain": {
         "description": "Management for maintaining the document chains.",
@@ -89579,6 +90927,10 @@
           "productGroupRef": {
             "$ref": "#/components/schemas/core-api-ApiObjectReference"
           },
+          "appliesWithoutSalesAgentRelation": {
+            "type": "boolean",
+            "description": "Article commission applies to the sales agent even if the customer has no relation to this sales agent"
+          },
           "validFrom": {
             "type": "string",
             "format": "date",
@@ -89599,6 +90951,14 @@
             "enum": [
               "PERCENT",
               "FIX"
+            ]
+          },
+          "commissionBasis": {
+            "type": "string",
+            "description": "Basis of a percentage commission: net line value after or before the document discount",
+            "enum": [
+              "NET_AFTER_DOCUMENT_DISCOUNT",
+              "NET_BEFORE_DOCUMENT_DISCOUNT"
             ]
           },
           "valueCurrencyCode": {
@@ -90009,50 +91369,9 @@
             "type": "string",
             "description": "id of the payment"
           },
-          "name": {
-            "type": "string",
-            "description": "counterpart name"
-          },
-          "iban": {
-            "type": "string",
-            "description": "counterpart IBAN"
-          },
-          "bic": {
-            "type": "string",
-            "description": "counterpart BIC"
-          },
           "amount": {
             "type": "number",
             "description": "payment/debit amount"
-          },
-          "purpose": {
-            "type": "string",
-            "description": "purpose"
-          },
-          "purposeCode": {
-            "type": "string",
-            "description": "purpose code"
-          },
-          "mandateReference": {
-            "type": "string",
-            "description": "mandate reference number (for direct debit)"
-          },
-          "mandateDate": {
-            "type": "string",
-            "format": "date",
-            "description": "mandate date (for direct debit)"
-          },
-          "creditorId": {
-            "type": "string",
-            "description": "creditor id (for direct debit)"
-          },
-          "address": {
-            "type": "string",
-            "description": "address of counterpart (only for direct debit outside EU)"
-          },
-          "country": {
-            "type": "string",
-            "description": "country code of counterpart (only for direct debit outside EU)"
           },
           "comment": {
             "type": "string",
@@ -90061,12 +91380,35 @@
           "openItem": {
             "$ref": "#/components/schemas/core-api-ApiObjectReference"
           },
-          "messages": {
-            "type": "array",
-            "description": "Validation messages for this record (read-only).",
-            "items": {
-              "$ref": "#/components/schemas/core-api-LocalizeableMessage"
-            },
+          "purposeReference": {
+            "type": "string",
+            "description": "Reference of this open item within the purpose",
+            "readOnly": true
+          },
+          "documentNumber": {
+            "type": "string",
+            "description": "Document number at the time of the payment run",
+            "readOnly": true
+          },
+          "documentDate": {
+            "type": "string",
+            "format": "date",
+            "description": "Document date at the time of the payment run",
+            "readOnly": true
+          },
+          "invoiceTotalAmount": {
+            "type": "number",
+            "description": "Invoice amount at the time of the payment run",
+            "readOnly": true
+          },
+          "paidAmount": {
+            "type": "number",
+            "description": "Amount already paid at the time of the payment run",
+            "readOnly": true
+          },
+          "discountAmount": {
+            "type": "number",
+            "description": "Cash discount taken with this position",
             "readOnly": true
           },
           "id": {
@@ -90082,9 +91424,7 @@
           }
         },
         "required": [
-          "amount",
-          "name",
-          "purpose"
+          "amount"
         ]
       },
       "erp-bank-BankPayment": {
@@ -90108,49 +91448,111 @@
           },
           "status": {
             "type": "string",
-            "description": "payment status",
+            "description": "Status: the validation status until submission, afterwards the status of the SEPA order",
             "enum": [
               "READY_FOR_SUBMISSION",
               "PREPARED",
               "SENT",
               "CANCELLED",
+              "ABORTED",
               "UNKNOWN",
               "ERRONEOUS"
             ],
             "readOnly": true
-          },
-          "batchBookingPreferred": {
-            "type": "boolean",
-            "description": "batch booked preferred"
-          },
-          "directDebitSequenceType": {
-            "type": "string",
-            "description": "direct debit sequence type",
-            "enum": [
-              "OOFF",
-              "FRST",
-              "RCUR",
-              "FNAL"
-            ]
           },
           "executionDateTime": {
             "type": "string",
             "format": "date-time",
             "description": "execution date and time"
           },
-          "requestDate": {
-            "type": "string",
-            "format": "date-time",
-            "description": "request date",
-            "readOnly": true
-          },
           "endToEndId": {
             "type": "string",
             "description": "End-to-end identifier; can be used by apps."
           },
+          "adviceNumber": {
+            "type": "string",
+            "description": "Number of the payment advice, assigned when the advice is printed or the payment is submitted. It takes the place of the position references in the purpose",
+            "readOnly": true
+          },
+          "adviceMode": {
+            "type": "string",
+            "description": "Whether a payment advice is created for this payment. Resolved from counterpart and payment template when the run is built and changeable until the advice number is assigned; omitted keeps the current value",
+            "enum": [
+              "NONE",
+              "ALWAYS",
+              "ON_PURPOSE_OVERFLOW"
+            ]
+          },
+          "billingAccountRef": {
+            "$ref": "#/components/schemas/core-api-ApiObjectReference"
+          },
+          "name": {
+            "type": "string",
+            "description": "counterpart name"
+          },
+          "iban": {
+            "type": "string",
+            "description": "counterpart IBAN"
+          },
+          "bic": {
+            "type": "string",
+            "description": "counterpart BIC"
+          },
+          "mandateReference": {
+            "type": "string",
+            "description": "mandate reference number (for direct debit)"
+          },
+          "mandateDate": {
+            "type": "string",
+            "format": "date",
+            "description": "mandate date (for direct debit)"
+          },
+          "creditorId": {
+            "type": "string",
+            "description": "creditor id (for direct debit)"
+          },
+          "address": {
+            "type": "string",
+            "description": "address of counterpart (only for direct debit outside EU)"
+          },
+          "country": {
+            "type": "string",
+            "description": "country code of counterpart (only for direct debit outside EU)"
+          },
+          "amount": {
+            "type": "number",
+            "description": "Payment amount: the sum of the positions"
+          },
+          "purpose": {
+            "type": "string",
+            "description": "purpose"
+          },
+          "purposeCode": {
+            "type": "string",
+            "description": "purpose code"
+          },
+          "submissionId": {
+            "type": "string",
+            "description": "The SEPA order this payment was submitted with",
+            "readOnly": true
+          },
+          "requestDate": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Point in time the SEPA order was placed",
+            "readOnly": true
+          },
+          "messages": {
+            "type": "array",
+            "description": "Validation messages of this payment (read-only)",
+            "items": {
+              "$ref": "#/components/schemas/core-api-LocalizeableMessage"
+            },
+            "readOnly": true
+          },
           "records": {
             "type": "array",
-            "description": "payment records",
+            "description": "Payment positions",
             "items": {
               "$ref": "#/components/schemas/erp-bank-BankPaymentRecord"
             }
@@ -90169,6 +91571,8 @@
         },
         "required": [
           "accountRef",
+          "name",
+          "purpose",
           "type"
         ]
       },
@@ -90775,6 +92179,10 @@
             "type": "number",
             "description": "Predefined production costs."
           },
+          "disassemblyOnGoodsArrivalDefault": {
+            "type": "boolean",
+            "description": "Default for fabrication articles whether they get disassembled into their components on goods arrival."
+          },
           "printLabelSettings": {
             "$ref": "#/components/schemas/erp-product-ArticlePrintLabelSettings"
           },
@@ -91261,6 +92669,12 @@
           "deviatingUnitPrice": {
             "type": "number",
             "description": "Deviating production costs."
+          },
+          "disassemblyValueRatio": {
+            "type": "number",
+            "description": "Fixed percentage (0-100) of the fabrication article's value transferred to this component on disassembly. If not set, the ratio is calculated via the average purchase price.",
+            "maximum": 100,
+            "minimum": 0
           },
           "name": {
             "type": "string",
@@ -97746,7 +99160,8 @@
           "appIdentifier": {
             "type": "string",
             "format": "uuid",
-            "description": "App identifier."
+            "description": "App identifier.",
+            "readOnly": true
           },
           "script": {
             "type": "string",
@@ -97777,6 +99192,11 @@
           },
           "permissionAggregation": {
             "$ref": "#/components/schemas/common-user-ObjectSpecificPermissionAggregation"
+          },
+          "signature": {
+            "type": "string",
+            "description": "Signature to validate the script in this module.",
+            "writeOnly": true
           },
           "id": {
             "type": "string",
@@ -101016,6 +102436,10 @@
           "unpackagedWeightUnitTypeRef": {
             "$ref": "#/components/schemas/common-masterdata-UnitTypeReference"
           },
+          "confirmProcessingErrorsManually": {
+            "type": "boolean",
+            "description": "Must processing errors first be confirmed manually by the user?"
+          },
           "message": {
             "$ref": "#/components/schemas/core-api-LocalizeableMessage"
           }
@@ -101555,6 +102979,7 @@
             "enum": [
               "FAST_ORDER_PICKING",
               "SINGLE_ORDER_PICKING",
+              "WMS_LITE_SINGLE_ORDER_PICKING",
               "COLLECTIVE_ORDER_PICKING",
               "ROLLING_ORDER_PICKING",
               "CONSOLIDATION",
@@ -101792,16 +103217,8 @@
             "type": "string",
             "description": "Inventory counting area to count."
           },
-          "lastProcessedCountingId": {
-            "type": "string",
-            "description": "Last processed line identifier of the counting list."
-          },
-          "inventoryCountings": {
-            "type": "array",
-            "description": "Last processed line of the counting list. Contains at most one entry.",
-            "items": {
-              "$ref": "#/components/schemas/erp-wms-InventoryCounting"
-            }
+          "lastProcessedCounting": {
+            "$ref": "#/components/schemas/erp-wms-InventoryCounting"
           },
           "articleRef": {
             "$ref": "#/components/schemas/core-api-ApiObjectReference"
@@ -101984,7 +103401,10 @@
           },
           "returnType": {
             "type": "string",
-            "description": "Return type (MONEY, GOODS, UNDECIDED)."
+            "description": "Return type (MONEY, GOODS, UNDECIDED), taken from the goods return line once it exists."
+          },
+          "returnDocumentRef": {
+            "$ref": "#/components/schemas/erp-document-DocumentRef"
           }
         }
       },
@@ -102000,6 +103420,10 @@
           },
           "sourceComponentRef": {
             "$ref": "#/components/schemas/core-api-ApiObjectReference"
+          },
+          "returnable": {
+            "type": "boolean",
+            "description": "Whether the component article may be returned individually."
           },
           "id": {
             "type": "string",
@@ -102938,6 +104362,49 @@
           }
         }
       },
+      "erp-finance-OpenItemBookingFailedPosition": {
+        "description": "Position marked for booking that could not be booked",
+        "properties": {
+          "positionId": {
+            "type": "string",
+            "description": "Identifier of the position that could not be booked"
+          },
+          "transactionId": {
+            "type": "string",
+            "description": "Identifier of the bank transaction of the position"
+          },
+          "openItemId": {
+            "type": "string",
+            "description": "Identifier of the open item of the position"
+          },
+          "errorMessage": {
+            "type": "string",
+            "description": "Reason why the position could not be booked"
+          }
+        }
+      },
+      "erp-finance-OpenItemBookingResult": {
+        "description": "Result of booking the open item assignments marked for booking",
+        "properties": {
+          "bookedCount": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Number of successfully booked positions"
+          },
+          "failedCount": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Number of positions that could not be booked"
+          },
+          "failedPositions": {
+            "type": "array",
+            "description": "Positions that could not be booked, including the reason",
+            "items": {
+              "$ref": "#/components/schemas/erp-finance-OpenItemBookingFailedPosition"
+            }
+          }
+        }
+      },
       "erp-finance-SyncMarkRequest": {
         "properties": {
           "bankAccountId": {
@@ -103453,6 +104920,92 @@
           }
         }
       },
+      "erp-fabrication-DisassemblyRequest": {
+        "description": "Request for disassembling a fabrication article into its components.",
+        "properties": {
+          "articleId": {
+            "type": "string",
+            "description": "Identifier of the fabrication article to disassemble."
+          },
+          "storageBinId": {
+            "type": "string",
+            "description": "Identifier of the storage bin the fabrication article is taken from and the components are booked into."
+          },
+          "serialNumberId": {
+            "type": "string",
+            "description": "Identifier of the serial number or lot of the fabrication article (mandatory for serial articles)."
+          },
+          "quantity": {
+            "type": "number",
+            "description": "Quantity of the fabrication article to disassemble.",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "articleId",
+          "quantity",
+          "storageBinId"
+        ]
+      },
+      "erp-fabrication-DisassembledComponent": {
+        "description": "Component booked into stock by a disassembly.",
+        "properties": {
+          "articleRef": {
+            "$ref": "#/components/schemas/core-api-ApiObjectReference"
+          },
+          "quantity": {
+            "type": "number",
+            "description": "Quantity booked into stock."
+          },
+          "value": {
+            "type": "number",
+            "description": "Share of the fabrication article's value assigned to the component."
+          },
+          "valueRatio": {
+            "type": "number",
+            "description": "Effective share of the fabrication article's value in percent. Without a total value only a fixed value ratio is given."
+          },
+          "fixedValueRatio": {
+            "type": "boolean",
+            "default": false,
+            "description": "Whether the share results from a fixed value ratio of the component (otherwise derived from average purchase prices)."
+          }
+        }
+      },
+      "erp-fabrication-DisassemblyResult": {
+        "description": "Result of disassembling a fabrication article into its components.",
+        "properties": {
+          "pairingToken": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Pairing token shared by all stock journal entries of this disassembly."
+          },
+          "articleRef": {
+            "$ref": "#/components/schemas/core-api-ApiObjectReference"
+          },
+          "storageBinRef": {
+            "$ref": "#/components/schemas/erp-stock-StorageBinRef"
+          },
+          "serialNumberRef": {
+            "$ref": "#/components/schemas/core-api-ApiObjectReference"
+          },
+          "quantity": {
+            "type": "number",
+            "description": "Disassembled quantity of the fabrication article."
+          },
+          "totalValue": {
+            "type": "number",
+            "description": "Value of the fabrication article that was distributed to the components."
+          },
+          "components": {
+            "type": "array",
+            "description": "Components booked into stock.",
+            "items": {
+              "$ref": "#/components/schemas/erp-fabrication-DisassembledComponent"
+            }
+          }
+        }
+      },
       "erp-document-DocumentTypeTransitionRequest": {
         "properties": {
           "transitionId": {
@@ -103759,6 +105312,122 @@
             "type": "boolean",
             "default": false,
             "description": "Should this be printed?"
+          }
+        }
+      },
+      "erp-document-EInvoiceBusinessTerm": {
+        "description": "Business term of EN16931 or ZUGFeRD/Factur-X EXTENDED located at an e-invoice node.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Business term identifier, e.g. BT-42 or BT-X-107."
+          },
+          "name": {
+            "type": "string",
+            "description": "German name of the business term, preceded by the names of its parent nodes, e.g. Verkäufer › Kontakt › Telefon."
+          }
+        }
+      },
+      "erp-document-EInvoiceExportPreview": {
+        "description": "E-invoice of a document with an export field mapping applied, together with its validation result.",
+        "properties": {
+          "xml": {
+            "type": "string",
+            "description": "Generated e-invoice XML after applying the mapping."
+          },
+          "valid": {
+            "type": "boolean",
+            "description": "Whether the validation reports no errors."
+          },
+          "errors": {
+            "type": "array",
+            "description": "Validation errors.",
+            "items": {
+              "type": "string",
+              "description": "Validation errors."
+            }
+          },
+          "warnings": {
+            "type": "array",
+            "description": "Validation warnings.",
+            "items": {
+              "type": "string",
+              "description": "Validation warnings."
+            }
+          },
+          "businessTermsByPath": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "description": "Business terms applying to the elements of the generated e-invoice, keyed by the absolute XPath of the element. From the second element of the same name below the same parent on, the step carries its position, e.g. ram:IncludedNote[2]; the first one has none. Unlike the business terms of the export XML tree, terms sharing a node are already narrowed down to the one that applies. Elements without a business term and attributes are not contained.",
+              "items": {
+                "$ref": "#/components/schemas/erp-document-EInvoiceBusinessTerm"
+              }
+            },
+            "description": "Business terms applying to the elements of the generated e-invoice, keyed by the absolute XPath of the element. From the second element of the same name below the same parent on, the step carries its position, e.g. ram:IncludedNote[2]; the first one has none. Unlike the business terms of the export XML tree, terms sharing a node are already narrowed down to the one that applies. Elements without a business term and attributes are not contained."
+          }
+        }
+      },
+      "erp-document-EInvoiceFieldMappingRequest": {
+        "description": "Field mappings to apply to a document.",
+        "properties": {
+          "rules": {
+            "type": "array",
+            "description": "Field mappings in their order.",
+            "items": {
+              "$ref": "#/components/schemas/erp-document-EInvoiceFieldMappingRule"
+            }
+          }
+        },
+        "required": [
+          "rules"
+        ]
+      },
+      "erp-document-EInvoiceFieldMappingResult": {
+        "description": "Value an e-invoice field mapping found for a document or document line.",
+        "properties": {
+          "scope": {
+            "type": "string",
+            "description": "Level of an e-invoice field mapping: DOCUMENT uses an absolute XML path and a document field, LINE uses an XML path relative to the invoice line and a field of the matching document line.",
+            "enum": [
+              "DOCUMENT",
+              "LINE"
+            ]
+          },
+          "xmlPath": {
+            "type": "string",
+            "description": "Evaluated XPath."
+          },
+          "documentPath": {
+            "type": "string",
+            "description": "Target field in the document or document line."
+          },
+          "documentLineId": {
+            "type": "string",
+            "description": "ID of the document line, only on level LINE."
+          },
+          "externalLineNumber": {
+            "type": "string",
+            "description": "Invoice line identifier (BT-126), only on level LINE."
+          },
+          "value": {
+            "type": "string",
+            "description": "Value found in the e-invoice, raw as in the XML, empty if the XPath matches nothing."
+          },
+          "convertedValue": {
+            "type": "string",
+            "description": "Value found in the e-invoice after converting it to the data type of the target field, written like currentValue so both can be compared. Empty if nothing was found or the conversion failed."
+          },
+          "currentValue": {
+            "type": "string",
+            "description": "Value of the target field before applying the mapping, empty if the field is empty. Applying the mapping overwrites it if changed is true."
+          },
+          "changed": {
+            "type": "boolean",
+            "description": "Whether applying the mapping changes the target field: a value was found, could be converted and differs from the current value."
+          },
+          "error": {
+            "$ref": "#/components/schemas/core-api-LocalizeableMessage"
           }
         }
       },
@@ -104257,7 +105926,9 @@
               "USER_DEFINED",
               "USER_DEFINED_REVERTED",
               "SALES_DOCUMENT",
-              "SALES_DOCUMENT_REVERTED"
+              "SALES_DOCUMENT_REVERTED",
+              "SALES_DOCUMENT_SUPPLEMENT",
+              "SALES_DOCUMENT_SUPPLEMENT_REVERTED"
             ]
           },
           "valueOrigin": {
@@ -104361,6 +106032,14 @@
               "PAYMENT"
             ]
           },
+          "settlementVariant": {
+            "type": "string",
+            "description": "Document the run created for the sales agent: settlement with open item or statement without open item",
+            "enum": [
+              "SETTLEMENT",
+              "STATEMENT"
+            ]
+          },
           "taxRateRef": {
             "$ref": "#/components/schemas/core-api-ApiObjectReference"
           },
@@ -104432,6 +106111,181 @@
           "numberTo": {
             "type": "string",
             "description": "SalesAgent number to"
+          }
+        }
+      },
+      "erp-commission-RequestCommissionFeeSupplement": {
+        "properties": {
+          "documentLineId": {
+            "type": "string",
+            "description": "Line of the saved order or published invoice the commission is added to"
+          },
+          "salesAgentAccountId": {
+            "type": "string",
+            "description": "Account of the sales agent receiving the commission"
+          },
+          "valueType": {
+            "type": "string",
+            "description": "Value type.",
+            "enum": [
+              "PERCENT",
+              "FIX"
+            ]
+          },
+          "value": {
+            "type": "number",
+            "description": "Commission amount or percentage"
+          },
+          "reason": {
+            "type": "string",
+            "description": "Reason for adding the commission, stored as comment of the commission fee",
+            "maxLength": 255,
+            "minLength": 0
+          }
+        },
+        "required": [
+          "documentLineId",
+          "reason",
+          "salesAgentAccountId",
+          "value",
+          "valueType"
+        ]
+      },
+      "erp-commission-CommissionFee": {
+        "properties": {
+          "salesAgentAccountRef": {
+            "$ref": "#/components/schemas/core-api-ApiObjectReference"
+          },
+          "accountRef": {
+            "$ref": "#/components/schemas/core-api-ApiObjectReference"
+          },
+          "articleRef": {
+            "$ref": "#/components/schemas/core-api-ApiObjectReference"
+          },
+          "commissionDate": {
+            "type": "string",
+            "format": "date",
+            "description": "Commission Date"
+          },
+          "description": {
+            "type": "string",
+            "description": "Description"
+          },
+          "comment": {
+            "type": "string",
+            "description": "User comment"
+          },
+          "feeOrigin": {
+            "type": "string",
+            "description": "Fee origin type",
+            "enum": [
+              "USER_DEFINED",
+              "USER_DEFINED_REVERTED",
+              "SALES_DOCUMENT",
+              "SALES_DOCUMENT_REVERTED",
+              "SALES_DOCUMENT_SUPPLEMENT",
+              "SALES_DOCUMENT_SUPPLEMENT_REVERTED"
+            ]
+          },
+          "valueType": {
+            "type": "string",
+            "description": "Value type.",
+            "enum": [
+              "PERCENT",
+              "FIX"
+            ]
+          },
+          "value": {
+            "type": "number",
+            "description": "Commission Value"
+          },
+          "valueOrigin": {
+            "type": "string",
+            "description": "value origin",
+            "enum": [
+              "NOT_COMMISSIONABLE",
+              "USER_DEFINED",
+              "AUTOMATIC",
+              "PREDECESSOR",
+              "RECALCULATE"
+            ]
+          },
+          "valueCurrencyCode": {
+            "type": "string",
+            "description": "the currency-code IsoAlpha3 for the fee value"
+          },
+          "originReference": {
+            "$ref": "#/components/schemas/core-api-ApiObjectReference"
+          },
+          "taxRateRef": {
+            "$ref": "#/components/schemas/core-api-ApiObjectReference"
+          },
+          "commissionableNetPrice": {
+            "type": "number",
+            "description": "commissionable Net Price"
+          },
+          "commissionableGrossPrice": {
+            "type": "number",
+            "description": "commissionable Gross Price"
+          },
+          "commissionableCurrencyCode": {
+            "type": "string",
+            "description": "the Commissionable currency-code IsoAlpha3"
+          },
+          "commissionableExchangeRate": {
+            "type": "number",
+            "description": "Commissionable Exchange rate"
+          },
+          "baseCommissionableCurrencyCode": {
+            "type": "string",
+            "description": "the Commissionable base currency-code IsoAlpha3"
+          },
+          "baseCommissionableNetPrice": {
+            "type": "number",
+            "description": "commissionable base Net Price"
+          },
+          "baseCommissionableGrossPrice": {
+            "type": "number",
+            "description": "commissionable base Gross Price"
+          },
+          "commissionNetPrice": {
+            "type": "number",
+            "description": "Commission Net Price"
+          },
+          "commissionGrossPrice": {
+            "type": "number",
+            "description": "Commission Gross Price"
+          },
+          "commissionCurrencyCode": {
+            "type": "string",
+            "description": "the Commission currency-code IsoAlpha3"
+          },
+          "baseCommissionCurrencyCode": {
+            "type": "string",
+            "description": "the Commission base currency-code IsoAlpha3"
+          },
+          "commissionExchangeRate": {
+            "type": "number",
+            "description": "Commission Exchange rate"
+          },
+          "baseCommissionNetPrice": {
+            "type": "number",
+            "description": "Commission Base Net Price"
+          },
+          "baseCommissionGrossPrice": {
+            "type": "number",
+            "description": "Commission Base Gross Price"
+          },
+          "id": {
+            "type": "string",
+            "description": "Unique identifier of the Object"
+          },
+          "info": {
+            "$ref": "#/components/schemas/core-api-MetaInfo"
+          },
+          "version": {
+            "type": "string",
+            "description": "Version Identifier for this Object (for PUT)"
           }
         }
       },
@@ -104629,7 +106483,8 @@
             "enum": [
               "PAYMENT",
               "DUNNING",
-              "FEE"
+              "FEE",
+              "OFFSET"
             ]
           },
           "businessTransactionId": {
@@ -104638,7 +106493,7 @@
           },
           "amount": {
             "type": "number",
-            "description": "Dunning amount or fee to book."
+            "description": "Amount to book on the open item. For OFFSET it is the unsigned, positive amount by which the counter item is offset; for the other line types the sign is ignored and the direction follows the transaction."
           },
           "discountOrFeeAmount": {
             "type": "number",
@@ -104784,6 +106639,106 @@
           }
         }
       },
+      "erp-bank-BankPaymentPositionAddRequest": {
+        "properties": {
+          "openItemIds": {
+            "type": "array",
+            "description": "IDs of the open items of the payment's counterpart to add as positions; items in the direction of the payment increase it, the others reduce it",
+            "items": {
+              "type": "string",
+              "description": "IDs of the open items of the payment's counterpart to add as positions; items in the direction of the payment increase it, the others reduce it"
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "openItemIds"
+        ]
+      },
+      "erp-bank-BankPaymentSubmission": {
+        "properties": {
+          "accountRef": {
+            "$ref": "#/components/schemas/core-api-ApiObjectReference"
+          },
+          "type": {
+            "type": "string",
+            "description": "Payment type",
+            "enum": [
+              "MONEY_TRANSFER",
+              "REALTIME_MONEY_TRANSFER",
+              "SEPA_CORE_DIRECT_DEBIT",
+              "SEPA_B2B_DIRECT_DEBIT",
+              "CLEARING",
+              "CLEARING_WITH_PREDECESSOR_DOCUMENT",
+              "FACTORING",
+              "OTHER"
+            ],
+            "readOnly": true
+          },
+          "status": {
+            "type": "string",
+            "description": "Status of the order at the bank",
+            "enum": [
+              "READY_FOR_SUBMISSION",
+              "PREPARED",
+              "SENT",
+              "CANCELLED",
+              "ABORTED",
+              "UNKNOWN",
+              "ERRONEOUS"
+            ],
+            "readOnly": true
+          },
+          "directDebitSequenceType": {
+            "type": "string",
+            "description": "Direct debit sequence type",
+            "enum": [
+              "OOFF",
+              "FRST",
+              "RCUR",
+              "FNAL"
+            ],
+            "readOnly": true
+          },
+          "executionDateTime": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Execution date",
+            "readOnly": true
+          },
+          "batchBookingPreferred": {
+            "type": "boolean",
+            "description": "Batch booking: the bank books the order as a single bank statement line",
+            "readOnly": true
+          },
+          "requestDate": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Point in time the order was placed",
+            "readOnly": true
+          },
+          "paymentIds": {
+            "type": "array",
+            "description": "IDs of the payments of this order",
+            "items": {
+              "type": "string",
+              "description": "IDs of the payments of this order"
+            },
+            "readOnly": true
+          },
+          "id": {
+            "type": "string",
+            "description": "Unique identifier of the Object"
+          },
+          "info": {
+            "$ref": "#/components/schemas/core-api-MetaInfo"
+          },
+          "version": {
+            "type": "string",
+            "description": "Version Identifier for this Object (for PUT)"
+          }
+        }
+      },
       "erp-bank-BankPaymentRunBuildRequest": {
         "description": "Request for creating a BankPaymentRun from specific open item identifiers and/or a CUnit selection.",
         "properties": {
@@ -104835,23 +106790,62 @@
           "bankAccountId"
         ]
       },
-      "erp-finance-PaymentCreationResponse": {
+      "erp-bank-BankPaymentSendRequest": {
         "properties": {
-          "openItemCount": {
-            "type": "integer",
-            "format": "int32",
-            "description": "Number of open items."
-          },
-          "totalAmount": {
-            "type": "number",
-            "description": "Total amount of the open items."
-          },
-          "responseDetails": {
+          "paymentIds": {
             "type": "array",
-            "description": "Created payments.",
+            "description": "IDs of the payments to submit; empty or omitted submits every payment of the run that has not been submitted yet",
             "items": {
-              "$ref": "#/components/schemas/erp-finance-PaymentCreationResponseDetail"
+              "type": "string",
+              "description": "IDs of the payments to submit; empty or omitted submits every payment of the run that has not been submitted yet"
             }
+          },
+          "directDebitSequenceType": {
+            "type": "string",
+            "description": "Overrides the direct debit sequence type that is otherwise derived from the SEPA mandate, for example to submit a one-off or final direct debit. Omitted means derive it",
+            "enum": [
+              "OOFF",
+              "FRST",
+              "RCUR",
+              "FNAL"
+            ]
+          },
+          "batchBooking": {
+            "type": "boolean",
+            "description": "Requests SEPA batch booking: the bank books each order as a single statement line instead of one line per payment. Omitted means the default of the payment template. Ignored by banking backends without batch booking support"
+          },
+          "issueAdvices": {
+            "type": "boolean",
+            "description": "Issues the payment advice of every submitted payment that requires one through the output rules, unless an advice for its current state has already been issued. Omitted means no advice is issued; it can always be issued manually"
+          }
+        }
+      },
+      "erp-bank-BankPaymentSendResult": {
+        "properties": {
+          "submissionId": {
+            "type": "string",
+            "description": "ID of the SEPA order; missing if the order could not be submitted"
+          },
+          "paymentIds": {
+            "type": "array",
+            "description": "IDs of the payments of this order",
+            "items": {
+              "type": "string",
+              "description": "IDs of the payments of this order"
+            }
+          },
+          "urlToOpen": {
+            "type": "string",
+            "description": "URL for the authorization"
+          },
+          "expirationTime": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Expiration date of the authorization URL"
+          },
+          "errorMessage": {
+            "type": "string",
+            "description": "Why the order could not be submitted. Its payments were not sent and can be sent again; no further order was submitted after it."
           }
         }
       },
@@ -106703,6 +108697,18 @@
           "value"
         ]
       },
+      "common-scripting-ScriptSignatureResponse": {
+        "description": "Create signature response",
+        "properties": {
+          "scriptModule": {
+            "$ref": "#/components/schemas/common-scripting-ScriptModule"
+          },
+          "signature": {
+            "type": "string",
+            "description": "Created signature"
+          }
+        }
+      },
       "common-output-OutputReportCreateRequest": {
         "properties": {
           "copyFromId": {
@@ -107676,7 +109682,10 @@
               "DUMMY_TO_VALID_SERIAL_NUMBER",
               "FABRICATION_ARTICLE",
               "FABRICATION_COMPONENT",
-              "COST_DISTRIBUTION"
+              "COST_DISTRIBUTION",
+              "DISASSEMBLY_ARTICLE",
+              "DISASSEMBLY_COMPONENT",
+              "DISASSEMBLY_PRICE_ADJUSTMENT"
             ]
           }
         }
@@ -107701,6 +109710,9 @@
               "DUMMY_TO_VALID_SERIAL_NUMBER",
               "FABRICATION_ARTICLE",
               "FABRICATION_COMPONENT",
+              "DISASSEMBLY_ARTICLE",
+              "DISASSEMBLY_COMPONENT",
+              "DISASSEMBLY_PRICE_ADJUSTMENT",
               "COST_DISTRIBUTION"
             ]
           },
@@ -108454,9 +110466,12 @@
               "SUPPLIER_FINAL_INVOICE",
               "COMMISSION_SETTLEMENT",
               "COMMISSION_SETTLEMENT_CANCELLATION",
+              "COMMISSION_STATEMENT",
               "SUPPLIER_COMMISSION_CREDIT_NOTE",
               "SUPPLIER_COMMISSION_CREDIT_NOTE_CANCELLATION",
               "CUSTOMER_SUBSCRIPTION_CONTRACT",
+              "CUSTOMER_CALL_OFF_CONTRACT",
+              "SUPPLIER_ORDER_CONTRACT",
               "POS_CASH_JOURNAL_OPENING",
               "POS_CASH_RECEIPT",
               "POS_RETURN_CASH_RECEIPT",
@@ -109140,9 +111155,12 @@
               "SUPPLIER_FINAL_INVOICE",
               "COMMISSION_SETTLEMENT",
               "COMMISSION_SETTLEMENT_CANCELLATION",
+              "COMMISSION_STATEMENT",
               "SUPPLIER_COMMISSION_CREDIT_NOTE",
               "SUPPLIER_COMMISSION_CREDIT_NOTE_CANCELLATION",
               "CUSTOMER_SUBSCRIPTION_CONTRACT",
+              "CUSTOMER_CALL_OFF_CONTRACT",
+              "SUPPLIER_ORDER_CONTRACT",
               "POS_CASH_JOURNAL_OPENING",
               "POS_CASH_RECEIPT",
               "POS_RETURN_CASH_RECEIPT",
@@ -109522,6 +111540,14 @@
             "default": false,
             "description": "Label printing preset."
           },
+          "disassemblyOnGoodsArrival": {
+            "type": "boolean",
+            "description": "Whether the fabrication article is disassembled into its components on goods arrival."
+          },
+          "disassemblyQuantity": {
+            "type": "number",
+            "description": "Quantity of the fabrication article that is disassembled into its components on goods arrival."
+          },
           "deliveryDate": {
             "type": "string",
             "format": "date",
@@ -109637,6 +111663,211 @@
           "orderedQuantity": {
             "type": "number",
             "description": "Ordered quantity."
+          }
+        }
+      },
+      "erp-document-EInvoiceXmlTreeNode": {
+        "description": "Element or attribute of an e-invoice, used to pick source fields for a field mapping.",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name with prefix, attributes start with @."
+          },
+          "xmlPath": {
+            "type": "string",
+            "description": "Absolute XPath matching exactly this node. Repeated elements are addressed by a predicate on a key field such as SubjectCode, TypeCode or @schemeID if it is unique among them, otherwise by their position."
+          },
+          "linePath": {
+            "type": "string",
+            "description": "XPath relative to the surrounding invoice line, empty outside of invoice lines."
+          },
+          "externalLineNumber": {
+            "type": "string",
+            "description": "Invoice line identifier (BT-126) of the surrounding invoice line, empty outside of invoice lines."
+          },
+          "value": {
+            "type": "string",
+            "description": "Text content of nodes without child elements."
+          },
+          "businessTerms": {
+            "type": "array",
+            "description": "Business terms located at this node. Only filled for elements of e-invoices in CII syntax, not for attributes.",
+            "items": {
+              "$ref": "#/components/schemas/erp-document-EInvoiceBusinessTerm"
+            }
+          },
+          "children": {
+            "type": "array",
+            "description": "Child elements and attributes.",
+            "items": {
+              "$ref": "#/components/schemas/erp-document-EInvoiceXmlTreeNode"
+            }
+          }
+        }
+      },
+      "common-data_import-BatchProcessingTargetFieldApi": {
+        "description": "Target field. Its path is the document path of a mapping rule, relative to the document line on level LINE.",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Path relevant for the mapping."
+          },
+          "displayName": {
+            "type": "string",
+            "description": "Field display name."
+          },
+          "dataType": {
+            "$ref": "#/components/schemas/core-cunit-CuAttributeDataType"
+          },
+          "constraint": {
+            "$ref": "#/components/schemas/core-cunit-CuAttributeConstraint"
+          },
+          "modelType": {
+            "type": "string",
+            "description": "Is this a dynamic or a static field?",
+            "enum": [
+              "STATIC",
+              "DYNAMIC"
+            ]
+          }
+        }
+      },
+      "erp-document-EInvoiceFieldMappingTargetField": {
+        "description": "Field an e-invoice field mapping may write values to.",
+        "properties": {
+          "scope": {
+            "type": "string",
+            "description": "Level of an e-invoice field mapping: DOCUMENT uses an absolute XML path and a document field, LINE uses an XML path relative to the invoice line and a field of the matching document line.",
+            "enum": [
+              "DOCUMENT",
+              "LINE"
+            ]
+          },
+          "field": {
+            "$ref": "#/components/schemas/common-data_import-BatchProcessingTargetFieldApi"
+          }
+        }
+      },
+      "erp-document-EInvoiceXmlSchemaTreeNode": {
+        "description": "Element or attribute the e-invoice schema provides, used to pick target nodes for an export field mapping.",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name with prefix, attributes start with @."
+          },
+          "xmlPath": {
+            "type": "string",
+            "description": "Absolute path of the node without indexes, to use as XML path of a rule on level DOCUMENT. Below ram:IncludedSupplyChainTradeLineItem the path is applied to every invoice line. A repeatable node can be addressed by an index from 1, e.g. ram:IncludedNote[2]."
+          },
+          "linePath": {
+            "type": "string",
+            "description": "Path relative to the surrounding invoice line, to use as XML path of a rule on level LINE. Empty outside of invoice lines."
+          },
+          "required": {
+            "type": "boolean",
+            "description": "Whether the schema requires the node as soon as its parent exists. An empty value for a required node removes it and makes the e-invoice invalid."
+          },
+          "repeatable": {
+            "type": "boolean",
+            "description": "Whether the node may occur several times below its parent."
+          },
+          "valueType": {
+            "type": "string",
+            "description": "Kind of value an e-invoice node holds. DATE values are written in format 102 (YYYYMMDD), numbers with a dot as decimal separator, INDICATOR as true or false.",
+            "enum": [
+              "TEXT",
+              "CODE",
+              "IDENTIFIER",
+              "DATE",
+              "AMOUNT",
+              "QUANTITY",
+              "PERCENT",
+              "NUMBER",
+              "INDICATOR",
+              "BINARY"
+            ]
+          },
+          "extendedOnly": {
+            "type": "boolean",
+            "description": "Whether the node is only allowed in profile EXTENDED, not in EN16931 or XRECHNUNG. An export mapping writing it must switch the profile to EXTENDED."
+          },
+          "businessTerms": {
+            "type": "array",
+            "description": "Business terms located at this node, empty for attributes. Several if they only differ by a condition, e.g. seller VAT identifier (BT-31) and tax registration identifier (BT-32).",
+            "items": {
+              "$ref": "#/components/schemas/erp-document-EInvoiceBusinessTerm"
+            }
+          },
+          "children": {
+            "type": "array",
+            "description": "Attributes and child elements in schema order.",
+            "items": {
+              "$ref": "#/components/schemas/erp-document-EInvoiceXmlSchemaTreeNode"
+            }
+          }
+        }
+      },
+      "erp-document-CallOffContractLineCandidate": {
+        "description": "Line of a call-off contract that an order line can be assigned to.",
+        "properties": {
+          "contractId": {
+            "type": "string",
+            "description": "Identifier of the call-off contract."
+          },
+          "contractNumber": {
+            "type": "string",
+            "description": "Number of the call-off contract."
+          },
+          "contractLineId": {
+            "type": "string",
+            "description": "Identifier of the contract line. An order line is assigned by setting it as sourceLineRef."
+          },
+          "name": {
+            "type": "string",
+            "description": "Name of the contract line."
+          },
+          "startDate": {
+            "type": "string",
+            "format": "date",
+            "description": "Start of the contract period."
+          },
+          "endDate": {
+            "type": "string",
+            "format": "date",
+            "description": "End of the contract period."
+          },
+          "contractQuantity": {
+            "type": "number",
+            "description": "Contract quantity."
+          },
+          "calledOffQuantity": {
+            "type": "number",
+            "description": "Quantity called off so far, without the order given in the request."
+          },
+          "openQuantity": {
+            "type": "number",
+            "description": "Quantity still open, without the order given in the request."
+          },
+          "price": {
+            "type": "number",
+            "description": "Unit price of the contract line, taken over unchanged on assignment."
+          },
+          "excessCallOffRule": {
+            "type": "string",
+            "description": "Rule for call-offs beyond the contract quantity.",
+            "enum": [
+              "NOT_ALLOWED",
+              "WITH_WARNING",
+              "WITHOUT_CHECK"
+            ]
+          },
+          "termsDifferFromOrder": {
+            "type": "boolean",
+            "description": "Do payment and delivery terms or methods of the contract differ from those of the order? Only set if an order is given."
+          },
+          "exchangeRateDiffersFromOrder": {
+            "type": "boolean",
+            "description": "Does the contract fix an exchange rate that differs from the one of the order? Only set if an order is given."
           }
         }
       },
@@ -109807,24 +112038,32 @@
             "format": "date-time",
             "description": "Manually set execution time."
           },
-          "processed": {
-            "type": "boolean",
-            "description": "Was this proposal processed?",
-            "readOnly": true
-          },
           "canceled": {
             "type": "boolean",
             "description": "Was this proposal cancelled?",
             "readOnly": true
           },
-          "processedAt": {
-            "type": "string",
-            "format": "date-time",
-            "description": "Processing date.",
-            "readOnly": true
-          },
           "bankAccount": {
             "$ref": "#/components/schemas/core-api-ApiObjectReference"
+          },
+          "grouping": {
+            "type": "string",
+            "description": "Grouping of the open items into payments",
+            "enum": [
+              "PER_OPEN_ITEM",
+              "PER_RECIPIENT"
+            ],
+            "readOnly": true
+          },
+          "adviceMode": {
+            "type": "string",
+            "description": "Whether the run creates a payment advice for each payment",
+            "enum": [
+              "NONE",
+              "ALWAYS",
+              "ON_PURPOSE_OVERFLOW"
+            ],
+            "readOnly": true
           },
           "id": {
             "type": "string",
@@ -109945,6 +112184,14 @@
           "articleId": {
             "type": "string",
             "description": "Article."
+          },
+          "openCallOffContractQuantity": {
+            "type": "number",
+            "description": "Quantity not yet called off from running call-off contracts in the sales storages. Informational only, does not affect stock or order proposals."
+          },
+          "openSupplierOrderContractQuantity": {
+            "type": "number",
+            "description": "Quantity not yet ordered from running supplier order contracts in the sales storages. Informational only, does not affect stock or order proposals."
           },
           "orderedQuantity": {
             "type": "number",
@@ -111039,32 +113286,6 @@
           "version": {
             "type": "string",
             "description": "Version Identifier for this Object (for PUT)"
-          }
-        }
-      },
-      "common-data_import-BatchProcessingTargetFieldApi": {
-        "properties": {
-          "path": {
-            "type": "string",
-            "description": "Path relevant for the mapping."
-          },
-          "displayName": {
-            "type": "string",
-            "description": "Field display name."
-          },
-          "dataType": {
-            "$ref": "#/components/schemas/core-cunit-CuAttributeDataType"
-          },
-          "constraint": {
-            "$ref": "#/components/schemas/core-cunit-CuAttributeConstraint"
-          },
-          "modelType": {
-            "type": "string",
-            "description": "Is this a dynamic or a static field?",
-            "enum": [
-              "STATIC",
-              "DYNAMIC"
-            ]
           }
         }
       },
@@ -112396,7 +114617,7 @@
         "tags": [
           "webhook:article"
         ],
-        "summary": "Triggered when a new article has been created for the default sales-channel",
+        "summary": "Triggered when a new article has been created for the system sales-channel",
         "operationId": "webhook_article_create",
         "requestBody": {
           "description": "Webhook payload",
@@ -112420,7 +114641,7 @@
         "tags": [
           "webhook:article"
         ],
-        "summary": "Triggered when an article has been updated for the default sales-channel",
+        "summary": "Triggered when an article has been updated for the system sales-channel",
         "operationId": "webhook_article_update",
         "requestBody": {
           "description": "Webhook payload",
@@ -113334,6 +115555,486 @@
         ],
         "summary": "Triggered on document commission_settlement unblock_predecessor",
         "operationId": "webhook_document_commission_settlement_unblock_predecessor",
+        "requestBody": {
+          "description": "Webhook payload",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/common-system-WebhookEntityPayload"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Webhook received"
+          }
+        }
+      }
+    },
+    "document.commission_statement.after_workflow_on_create": {
+      "post": {
+        "tags": [
+          "webhook:document"
+        ],
+        "summary": "Triggered on document commission_statement after_workflow_on_create",
+        "operationId": "webhook_document_commission_statement_after_workflow_on_create",
+        "requestBody": {
+          "description": "Webhook payload",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/common-system-WebhookEntityPayload"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Webhook received"
+          }
+        }
+      }
+    },
+    "document.commission_statement.begin_editing": {
+      "post": {
+        "tags": [
+          "webhook:document"
+        ],
+        "summary": "Triggered on document commission_statement begin_editing",
+        "operationId": "webhook_document_commission_statement_begin_editing",
+        "requestBody": {
+          "description": "Webhook payload",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/common-system-WebhookEntityPayload"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Webhook received"
+          }
+        }
+      }
+    },
+    "document.commission_statement.block_predecessor": {
+      "post": {
+        "tags": [
+          "webhook:document"
+        ],
+        "summary": "Triggered on document commission_statement block_predecessor",
+        "operationId": "webhook_document_commission_statement_block_predecessor",
+        "requestBody": {
+          "description": "Webhook payload",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/common-system-WebhookEntityPayload"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Webhook received"
+          }
+        }
+      }
+    },
+    "document.commission_statement.cancel_accepted": {
+      "post": {
+        "tags": [
+          "webhook:document"
+        ],
+        "summary": "Triggered on document commission_statement cancel_accepted",
+        "operationId": "webhook_document_commission_statement_cancel_accepted",
+        "requestBody": {
+          "description": "Webhook payload",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/common-system-WebhookEntityPayload"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Webhook received"
+          }
+        }
+      }
+    },
+    "document.commission_statement.cancel_editing": {
+      "post": {
+        "tags": [
+          "webhook:document"
+        ],
+        "summary": "Triggered on document commission_statement cancel_editing",
+        "operationId": "webhook_document_commission_statement_cancel_editing",
+        "requestBody": {
+          "description": "Webhook payload",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/common-system-WebhookEntityPayload"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Webhook received"
+          }
+        }
+      }
+    },
+    "document.commission_statement.cancel_editing_accepted": {
+      "post": {
+        "tags": [
+          "webhook:document"
+        ],
+        "summary": "Triggered on document commission_statement cancel_editing_accepted",
+        "operationId": "webhook_document_commission_statement_cancel_editing_accepted",
+        "requestBody": {
+          "description": "Webhook payload",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/common-system-WebhookEntityPayload"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Webhook received"
+          }
+        }
+      }
+    },
+    "document.commission_statement.cancel_saved": {
+      "post": {
+        "tags": [
+          "webhook:document"
+        ],
+        "summary": "Triggered on document commission_statement cancel_saved",
+        "operationId": "webhook_document_commission_statement_cancel_saved",
+        "requestBody": {
+          "description": "Webhook payload",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/common-system-WebhookEntityPayload"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Webhook received"
+          }
+        }
+      }
+    },
+    "document.commission_statement.copy": {
+      "post": {
+        "tags": [
+          "webhook:document"
+        ],
+        "summary": "Triggered on document commission_statement copy",
+        "operationId": "webhook_document_commission_statement_copy",
+        "requestBody": {
+          "description": "Webhook payload",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/common-system-WebhookEntityPayload"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Webhook received"
+          }
+        }
+      }
+    },
+    "document.commission_statement.create": {
+      "post": {
+        "tags": [
+          "webhook:document"
+        ],
+        "summary": "Triggered on document commission_statement create",
+        "operationId": "webhook_document_commission_statement_create",
+        "requestBody": {
+          "description": "Webhook payload",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/common-system-WebhookEntityPayload"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Webhook received"
+          }
+        }
+      }
+    },
+    "document.commission_statement.delete": {
+      "post": {
+        "tags": [
+          "webhook:document"
+        ],
+        "summary": "Triggered on document commission_statement delete",
+        "operationId": "webhook_document_commission_statement_delete",
+        "requestBody": {
+          "description": "Webhook payload",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/common-system-WebhookEntityPayload"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Webhook received"
+          }
+        }
+      }
+    },
+    "document.commission_statement.edit_accepted": {
+      "post": {
+        "tags": [
+          "webhook:document"
+        ],
+        "summary": "Triggered on document commission_statement edit_accepted",
+        "operationId": "webhook_document_commission_statement_edit_accepted",
+        "requestBody": {
+          "description": "Webhook payload",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/common-system-WebhookEntityPayload"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Webhook received"
+          }
+        }
+      }
+    },
+    "document.commission_statement.edit_accepted_without_follow_up": {
+      "post": {
+        "tags": [
+          "webhook:document"
+        ],
+        "summary": "Triggered on document commission_statement edit_accepted_without_follow_up",
+        "operationId": "webhook_document_commission_statement_edit_accepted_without_follow_up",
+        "requestBody": {
+          "description": "Webhook payload",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/common-system-WebhookEntityPayload"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Webhook received"
+          }
+        }
+      }
+    },
+    "document.commission_statement.editing_accepted": {
+      "post": {
+        "tags": [
+          "webhook:document"
+        ],
+        "summary": "Triggered on document commission_statement editing_accepted",
+        "operationId": "webhook_document_commission_statement_editing_accepted",
+        "requestBody": {
+          "description": "Webhook payload",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/common-system-WebhookEntityPayload"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Webhook received"
+          }
+        }
+      }
+    },
+    "document.commission_statement.end_editing": {
+      "post": {
+        "tags": [
+          "webhook:document"
+        ],
+        "summary": "Triggered on document commission_statement end_editing",
+        "operationId": "webhook_document_commission_statement_end_editing",
+        "requestBody": {
+          "description": "Webhook payload",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/common-system-WebhookEntityPayload"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Webhook received"
+          }
+        }
+      }
+    },
+    "document.commission_statement.publish": {
+      "post": {
+        "tags": [
+          "webhook:document"
+        ],
+        "summary": "Triggered on document commission_statement publish",
+        "operationId": "webhook_document_commission_statement_publish",
+        "requestBody": {
+          "description": "Webhook payload",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/common-system-WebhookEntityPayload"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Webhook received"
+          }
+        }
+      }
+    },
+    "document.commission_statement.save_accepted": {
+      "post": {
+        "tags": [
+          "webhook:document"
+        ],
+        "summary": "Triggered on document commission_statement save_accepted",
+        "operationId": "webhook_document_commission_statement_save_accepted",
+        "requestBody": {
+          "description": "Webhook payload",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/common-system-WebhookEntityPayload"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Webhook received"
+          }
+        }
+      }
+    },
+    "document.commission_statement.save_during_edit": {
+      "post": {
+        "tags": [
+          "webhook:document"
+        ],
+        "summary": "Triggered on document commission_statement save_during_edit",
+        "operationId": "webhook_document_commission_statement_save_during_edit",
+        "requestBody": {
+          "description": "Webhook payload",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/common-system-WebhookEntityPayload"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Webhook received"
+          }
+        }
+      }
+    },
+    "document.commission_statement.ui_hint_create_and_print_shipment_label": {
+      "post": {
+        "tags": [
+          "webhook:document"
+        ],
+        "summary": "Triggered on document commission_statement ui_hint_create_and_print_shipment_label",
+        "operationId": "webhook_document_commission_statement_ui_hint_create_and_print_shipment_label",
+        "requestBody": {
+          "description": "Webhook payload",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/common-system-WebhookEntityPayload"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Webhook received"
+          }
+        }
+      }
+    },
+    "document.commission_statement.ui_hint_create_shipment": {
+      "post": {
+        "tags": [
+          "webhook:document"
+        ],
+        "summary": "Triggered on document commission_statement ui_hint_create_shipment",
+        "operationId": "webhook_document_commission_statement_ui_hint_create_shipment",
+        "requestBody": {
+          "description": "Webhook payload",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/common-system-WebhookEntityPayload"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Webhook received"
+          }
+        }
+      }
+    },
+    "document.commission_statement.unblock_predecessor": {
+      "post": {
+        "tags": [
+          "webhook:document"
+        ],
+        "summary": "Triggered on document commission_statement unblock_predecessor",
+        "operationId": "webhook_document_commission_statement_unblock_predecessor",
         "requestBody": {
           "description": "Webhook payload",
           "content": {
@@ -118926,6 +121627,30 @@
         ],
         "summary": "Triggered on document customer_order create_new_version",
         "operationId": "webhook_document_customer_order_create_new_version",
+        "requestBody": {
+          "description": "Webhook payload",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/common-system-WebhookEntityPayload"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Webhook received"
+          }
+        }
+      }
+    },
+    "document.customer_order.customer_call_off_contract_to_order": {
+      "post": {
+        "tags": [
+          "webhook:document"
+        ],
+        "summary": "Triggered on document customer_order customer_call_off_contract_to_order",
+        "operationId": "webhook_document_customer_order_customer_call_off_contract_to_order",
         "requestBody": {
           "description": "Webhook payload",
           "content": {
@@ -128351,6 +131076,30 @@
         }
       }
     },
+    "document.supplier_invoice.commission_statement_to_supplier_invoice": {
+      "post": {
+        "tags": [
+          "webhook:document"
+        ],
+        "summary": "Triggered on document supplier_invoice commission_statement_to_supplier_invoice",
+        "operationId": "webhook_document_supplier_invoice_commission_statement_to_supplier_invoice",
+        "requestBody": {
+          "description": "Webhook payload",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/common-system-WebhookEntityPayload"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Webhook received"
+          }
+        }
+      }
+    },
     "document.supplier_invoice.copy": {
       "post": {
         "tags": [
@@ -129414,6 +132163,30 @@
         ],
         "summary": "Triggered on document supplier_order save_during_edit",
         "operationId": "webhook_document_supplier_order_save_during_edit",
+        "requestBody": {
+          "description": "Webhook payload",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/common-system-WebhookEntityPayload"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Webhook received"
+          }
+        }
+      }
+    },
+    "document.supplier_order.supplier_order_contract_to_order": {
+      "post": {
+        "tags": [
+          "webhook:document"
+        ],
+        "summary": "Triggered on document supplier_order supplier_order_contract_to_order",
+        "operationId": "webhook_document_supplier_order_supplier_order_contract_to_order",
         "requestBody": {
           "description": "Webhook payload",
           "content": {
